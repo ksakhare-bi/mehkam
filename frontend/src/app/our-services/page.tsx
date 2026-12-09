@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { PageHero } from "@/components/layout/PageHero";
-import { SectionHeader } from "@/components/layout/SectionHeader";
+import { PreFooterCTA } from "@/components/layout/PreFooterCTA";
 import { Reveal } from "@/components/layout/Reveal";
-import { ArchMask } from "@/components/ornaments/ArchMask";
 import { HERO_FALLBACK_IMAGES } from "@/lib/site-defaults";
 import { getServices } from "@/lib/content-service";
 
@@ -24,25 +23,25 @@ const APPROACH_STEPS = [
     number: "01",
     title: "How It Works",
     description:
-      "We begin by understanding your celebration, guest flow, venue layout, and the emotional atmosphere you wish to evoke.",
+      "We understand your celebration, venue layout, and the atmosphere you wish to create.",
   },
   {
     number: "02",
     title: "Fragrance Selection",
     description:
-      "Our specialists guide you through curated fragrance families—pairing notes that harmonize with your florals, cuisine, and time of day.",
+      "Our specialists guide you through curated fragrance families suited to your decor and timing.",
   },
   {
     number: "03",
     title: "Event Planning",
     description:
-      "We map fragrance zones across entrances, mandaps, dining areas, and lounges so every transition feels natural and unhurried.",
+      "We map fragrance zones across entrances, ceremonies, and lounges for seamless flow.",
   },
   {
     number: "04",
-    title: "Fragrance Setup & Installation",
+    title: "Fragrance Setup and Installation",
     description:
-      "Our team discreetly installs and calibrates modern diffusion solutions ahead of guest arrival, blending invisibly into your decor.",
+      "Our team discreetly installs and calibrates diffusion ahead of guest arrival.",
   },
 ];
 
@@ -54,128 +53,142 @@ export default async function OurServicesPage() {
       <PageHero
         eyebrow="Our Services"
         title="Fragrance Experiences for Every Occasion."
-        subtitle="Thoughtfully curated scent atmospheres tailored to weddings, corporate gatherings, festivals, and private celebrations."
         imageUrl={HERO_FALLBACK_IMAGES.servicesHero}
       />
 
-      {/* Alternating Service Detail Sections */}
-      <section className="bg-cream section-band">
-        <div className="max-w-[1280px] mx-auto space-y-24">
-          {services.map((service, index) => {
-            const isEven = index % 2 === 1;
-            return (
-              <Reveal key={service.id}>
-                <div
-                  id={service.slug}
-                  className="scroll-mt-28 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center"
-                >
-                <div
-                  className={`lg:col-span-5 flex justify-center ${
-                    isEven ? "lg:order-2" : ""
-                  }`}
-                >
-                  <ArchMask className="max-w-md aspect-[4/5]">
-                    <Image
-                      src={service.imageUrl}
-                      alt={service.title}
-                      fill
-                      className="object-cover"
-                      sizes="(max-width: 1024px) 100vw, 40vw"
-                    />
-                  </ArchMask>
-                </div>
+      {/* Service Jump Navigation Strip */}
+      <nav
+        aria-label="Service sections"
+        className="bg-ivory/75 border-b border-royal/15 px-6 py-4"
+      >
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center gap-x-8 gap-y-2">
+          {services.map((service, idx) => (
+            <a
+              key={service.id}
+              href={`#${service.slug}`}
+              className="text-[11px] uppercase tracking-[0.2em] text-royal/80 hover:text-gold-text transition-colors"
+            >
+              <span className="text-gold-text mr-2">0{idx + 1}</span>
+              {service.title}
+            </a>
+          ))}
+        </div>
+      </nav>
 
-                <div className={`lg:col-span-7 ${isEven ? "lg:order-1" : ""}`}>
-                  <p className="eyebrow">{service.numberLabel}</p>
-                  <h2 className="mt-3 font-display heading-h2 text-royal">
+      {/* 4 Stacked Service Detail Sections (2-col split separated by 1px dividers) */}
+      <section className="bg-cream px-6">
+        <div className="max-w-7xl mx-auto divide-y divide-royal/15">
+          {services.map((service, idx) => (
+            <Reveal key={service.id}>
+              <div
+                id={service.slug}
+                className="scroll-mt-24 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start"
+              >
+                <div className="lg:col-span-5">
+                  <span className="font-display text-4xl text-gold/75">
+                    0{idx + 1}
+                  </span>
+                  <h2 className="mt-2 font-display text-4xl md:text-5xl text-royal leading-[1.08]">
                     {service.title}
                   </h2>
-                  <div
-                    className="flex items-center gap-3 my-5 text-gold"
-                    aria-hidden="true"
-                  >
-                    <span className="h-px w-12 bg-current opacity-60" />
-                    <span className="text-xs leading-none">◆</span>
-                  </div>
-                  <p className="text-base text-charcoal/90 leading-relaxed max-w-[65ch]">
+                </div>
+
+                <div className="lg:col-span-7 max-w-2xl">
+                  <p className="text-base text-charcoal/90 leading-relaxed font-light">
                     {service.fullDescription}
                   </p>
-
-                  {service.highlights.length > 0 ? (
-                    <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl">
-                      {service.highlights.map((h) => (
-                        <li
-                          key={h}
-                          className="flex items-center gap-2.5 text-sm text-charcoal/85"
-                        >
-                          <span className="h-5 w-5 rounded-full border border-gold flex items-center justify-center text-royal shrink-0">
-                            <Check className="h-3 w-3" />
-                          </span>
-                          <span>{h}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-
                   <div className="mt-8">
                     <Link
                       href={`/contact-us?service=${encodeURIComponent(
                         service.title
                       )}`}
-                      className="btn-royal"
+                      className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.24em] text-royal border-b border-gold pb-1.5 hover:text-gold-text transition-colors"
                     >
-                      Enquire About This
+                      <span>Enquire About This</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
                 </div>
-                </div>
-              </Reveal>
-            );
-          })}
+              </div>
+            </Reveal>
+          ))}
         </div>
       </section>
 
-      {/* Our Approach / Process */}
-      <section className="bg-charcoal text-cream section-band border-t border-gold/30 section-jaali">
-        <div className="relative z-10 max-w-[1280px] mx-auto">
-          <SectionHeader
-            eyebrow="Our Approach"
-            title="From Vision to Atmosphere"
-            subtitle="Every celebration follows a calm, structured process from initial consultation to discreet setup."
-            light
-          />
+      {/* Occasions We Scent — 4-Column Card Grid */}
+      <section className="bg-ivory/75 py-20 md:py-28 px-6 border-t border-royal/15">
+        <div className="max-w-7xl mx-auto">
+          <Reveal className="text-center max-w-2xl mx-auto mb-14">
+            <p className="eyebrow">Event Scenting</p>
+            <h2 className="mt-3 font-display text-4xl md:text-5xl text-royal">
+              Occasions we scent
+            </h2>
+          </Reveal>
 
-          <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {services.slice(0, 4).map((service, idx) => (
+              <Reveal key={`card-${service.id}`} delay={idx * 80} className="h-full">
+                <Link
+                  href={`/contact-us?service=${encodeURIComponent(
+                    service.title
+                  )}`}
+                  className="group block bg-cream h-full border border-royal/10 hover:border-gold transition-colors"
+                >
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-charcoal">
+                    <Image
+                      src={service.imageUrl}
+                      alt={service.title}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    />
+                  </div>
+                  <div className="p-6">
+                    <h3 className="font-display text-2xl text-royal group-hover:text-gold-text transition-colors">
+                      {service.title}
+                    </h3>
+                    <p className="mt-2 text-xs text-charcoal/75 font-light leading-relaxed">
+                      {service.shortDescription}
+                    </p>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Our Approach — Dark Charcoal 4-Column Grid */}
+      <section className="bg-charcoal text-cream py-20 md:py-28 px-6">
+        <div className="max-w-7xl mx-auto">
+          <Reveal className="text-center max-w-2xl mx-auto mb-16">
+            <p className="eyebrow-light">Our Approach</p>
+            <h2 className="mt-3 font-display text-4xl md:text-5xl text-cream">
+              From vision to atmosphere
+            </h2>
+          </Reveal>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {APPROACH_STEPS.map((step, idx) => (
-              <Reveal key={step.number} delay={idx * 90}>
-                <div className="border-t border-gold/50 pt-6">
-                <span className="font-accent italic text-3xl text-gold">
-                  {step.number}
-                </span>
-                <h3 className="mt-3 font-display text-2xl text-cream">
-                  {step.title}
-                </h3>
-                <p className="mt-3 text-sm text-ivory/85 leading-relaxed">
-                  {step.description}
-                </p>
+              <Reveal key={step.number} delay={idx * 80}>
+                <div className="border-t border-gold/40 pt-6">
+                  <span className="text-xs tracking-[0.22em] text-gold">
+                    {step.number}
+                  </span>
+                  <h3 className="mt-3 font-display text-2xl text-cream">
+                    {step.title}
+                  </h3>
+                  <p className="mt-3 text-sm text-ivory/75 font-light leading-relaxed">
+                    {step.description}
+                  </p>
                 </div>
               </Reveal>
             ))}
           </div>
-
-          <div className="mt-16 text-center border-t border-gold/25 pt-14">
-            <p className="eyebrow-light">Request a Consultation</p>
-            <h3 className="mt-3 font-display text-3xl md:text-4xl text-cream">
-              Let Us Design Your Event&apos;s Signature Atmosphere
-            </h3>
-            <div className="mt-7">
-              <Link href="/contact-us" className="btn-royal">
-                Book a Consultation
-              </Link>
-            </div>
-          </div>
         </div>
       </section>
+
+      <PreFooterCTA heading="Request a Consultation." />
     </PublicShell>
   );
 }

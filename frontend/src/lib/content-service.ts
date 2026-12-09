@@ -74,7 +74,7 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
       "Sangeet & Reception Experiences",
       "Discreet Venue-Wide Diffusion",
     ],
-    imageUrl: "/images/service-weddings.jpg",
+    imageUrl: "/images/pexels-jonathanborba-12031176.jpg",
   },
   {
     id: "corporate",
@@ -91,7 +91,7 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
       "Exhibitions & Brand Pavilions",
       "Gala Dinners & Award Evenings",
     ],
-    imageUrl: "/images/service-corporate.jpg",
+    imageUrl: "/images/pexels-reiez-35042459.jpg",
   },
   {
     id: "festivals",
@@ -108,7 +108,7 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
       "Courtyard & Mandap Celebrations",
       "Curated Traditional Scent Profiles",
     ],
-    imageUrl: "/images/service-festivals.jpg",
+    imageUrl: "/images/pexels-quang-nguyen-vinh-222549-13760395.jpg",
   },
   {
     id: "private",
@@ -125,7 +125,7 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
       "Bespoke Host Scent Consultation",
       "Seamless & Quiet Setup",
     ],
-    imageUrl: "/images/service-private.jpg",
+    imageUrl: "/images/pexels-antonio-lorenzana-bermejo-353570724-18090414.jpg",
   },
 ];
 
@@ -139,7 +139,7 @@ export const DEFAULT_EXPERIENCES: ExperienceItem[] = [
     suitableEvents: ["Palace Weddings", "Heritage Havelis", "Destination Resorts"],
     selectionApproach:
       "Matched to floral decor, time of day, and open-air or indoor airflow.",
-    imageUrl: "/images/hero-palace-wedding.jpg",
+    imageUrl: "/images/pexels-jonathanborba-12031176.jpg",
   },
   {
     id: "wedding-entrance",
@@ -150,7 +150,7 @@ export const DEFAULT_EXPERIENCES: ExperienceItem[] = [
     suitableEvents: ["Baraat Welcome", "Mehendi Entryways", "VIP Arrival Lounges"],
     selectionApproach:
       "Bright, uplifting top notes paired with gracious traditional warmth.",
-    imageUrl: "/images/service-weddings.jpg",
+    imageUrl: "/images/pexels-jonathanborba-12031176.jpg",
   },
   {
     id: "reception-celebration",
@@ -161,7 +161,7 @@ export const DEFAULT_EXPERIENCES: ExperienceItem[] = [
     suitableEvents: ["Wedding Receptions", "Sangeet Nights", "Cocktail Galas"],
     selectionApproach:
       "Deep amber, rose, and sandalwood accords suited for evening glamour.",
-    imageUrl: "/images/service-private.jpg",
+    imageUrl: "/images/pexels-antonio-lorenzana-bermejo-353570724-18090414.jpg",
   },
   {
     id: "corporate-venue",
@@ -171,7 +171,7 @@ export const DEFAULT_EXPERIENCES: ExperienceItem[] = [
       "Understated, contemporary scent atmospheres designed to enhance brand identity, guest focus, and hospitality in professional environments.",
     suitableEvents: ["Product Launches", "Conferences", "Luxury Exhibitions"],
     selectionApproach: "Clean citrus, green tea, and refined cedarwood profiles.",
-    imageUrl: "/images/service-corporate.jpg",
+    imageUrl: "/images/pexels-reiez-35042459.jpg",
   },
   {
     id: "festival-special",
@@ -181,7 +181,7 @@ export const DEFAULT_EXPERIENCES: ExperienceItem[] = [
       "Celebratory atmospheres infused with timeless Indian heritage—creating warmth, reverence, and joy for cultural and festive gatherings.",
     suitableEvents: ["Diwali Galas", "Cultural Evenings", "Housewarmings"],
     selectionApproach: "Rich saffron, mogra, oud, and warm spice harmonies.",
-    imageUrl: "/images/service-festivals.jpg",
+    imageUrl: "/images/pexels-quang-nguyen-vinh-222549-13760395.jpg",
   },
   {
     id: "personalised",
@@ -286,7 +286,7 @@ export const DEFAULT_GALLERY: GalleryItem[] = [
     title: "Palace Courtyard Mandap",
     category: "Weddings",
     mediaType: "image",
-    mediaUrl: "/images/hero-palace-wedding.jpg",
+    mediaUrl: "/images/pexels-jonathanborba-12031176.jpg",
     thumbnailUrl: "",
     caption: "Layered floral & sandalwood atmosphere for a dusk palace ceremony.",
     location: "Udaipur (Illustrative Showcase)",
@@ -297,7 +297,7 @@ export const DEFAULT_GALLERY: GalleryItem[] = [
     title: "Royal Reception Ballroom",
     category: "Weddings",
     mediaType: "image",
-    mediaUrl: "/images/service-weddings.jpg",
+    mediaUrl: "/images/pexels-jonathanborba-12031176.jpg",
     thumbnailUrl: "",
     caption: "Warm amber & rose diffusion curated for an evening reception.",
     location: "Jaipur (Illustrative Showcase)",
@@ -308,7 +308,7 @@ export const DEFAULT_GALLERY: GalleryItem[] = [
     title: "Executive Brand Launch",
     category: "Corporate Events",
     mediaType: "image",
-    mediaUrl: "/images/service-corporate.jpg",
+    mediaUrl: "/images/pexels-reiez-35042459.jpg",
     thumbnailUrl: "",
     caption: "Crisp citrus & green tea welcome atmosphere for a luxury showcase.",
     location: "Mumbai (Illustrative Showcase)",
@@ -319,7 +319,7 @@ export const DEFAULT_GALLERY: GalleryItem[] = [
     title: "Diwali Heritage Soirée",
     category: "Festivals",
     mediaType: "image",
-    mediaUrl: "/images/service-festivals.jpg",
+    mediaUrl: "/images/pexels-quang-nguyen-vinh-222549-13760395.jpg",
     thumbnailUrl: "",
     caption: "Sacred mogra, saffron, and oud harmonies for festive evenings.",
     location: "Delhi NCR (Illustrative Showcase)",
@@ -330,7 +330,7 @@ export const DEFAULT_GALLERY: GalleryItem[] = [
     title: "Intimate Garden Anniversary",
     category: "Private Celebrations",
     mediaType: "image",
-    mediaUrl: "/images/service-private.jpg",
+    mediaUrl: "/images/pexels-antonio-lorenzana-bermejo-353570724-18090414.jpg",
     thumbnailUrl: "",
     caption: "Personalised vanilla & white floral notes for a private dinner.",
     location: "Goa (Illustrative Showcase)",

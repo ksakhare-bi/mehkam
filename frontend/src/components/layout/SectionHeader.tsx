@@ -1,5 +1,3 @@
-import { Divider } from "@/components/ornaments/Divider";
-
 interface SectionHeaderProps {
   eyebrow: string;
   title: string;
@@ -31,16 +29,23 @@ export function SectionHeader({
         {title}
       </h2>
       {isCentered ? (
-        <Divider light={light} />
+        <div
+          className="flex items-center justify-center gap-3 my-5"
+          aria-hidden="true"
+        >
+          <span className="h-px w-10 bg-gold/60" />
+          <span className="text-gold text-xs leading-none">◆</span>
+          <span className="h-px w-10 bg-gold/60" />
+        </div>
       ) : (
-        <div className="flex items-center gap-3 my-5 text-gold" aria-hidden="true">
-          <span className="h-px w-12 bg-current opacity-60" />
-          <span className="text-xs leading-none">◆</span>
+        <div className="flex items-center gap-3 my-5" aria-hidden="true">
+          <span className="h-px w-10 bg-gold/60" />
+          <span className="text-gold text-xs leading-none">◆</span>
         </div>
       )}
       {subtitle ? (
         <p
-          className={`text-base leading-relaxed max-w-[65ch] ${
+          className={`text-sm md:text-base leading-relaxed max-w-[65ch] ${
             isCentered ? "mx-auto" : ""
           } ${light ? "text-ivory/85" : "text-charcoal/85"}`}
         >

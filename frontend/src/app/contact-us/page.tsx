@@ -9,7 +9,6 @@ import {
 import { InstagramIcon } from "@/components/layout/InstagramIcon";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { PageHero } from "@/components/layout/PageHero";
-import { SectionHeader } from "@/components/layout/SectionHeader";
 import { ContactFormClient } from "@/components/public/ContactFormClient";
 import { HERO_FALLBACK_IMAGES } from "@/lib/site-defaults";
 import { getSiteContact } from "@/lib/content-service";
@@ -43,20 +42,19 @@ export default async function ContactUsPage({
       <PageHero
         eyebrow="Contact Us"
         title="Let's Create Something Memorable."
-        subtitle="Share your celebration details and our fragrance specialists will be in touch."
+        subtitle="Tell us about your space or celebration and we will be in touch."
         imageUrl={HERO_FALLBACK_IMAGES.contactHero}
       />
 
-      <section className="bg-cream section-band">
-        <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left: Enquiry Form */}
+      <section className="bg-cream py-20 md:py-28 px-6">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left ~60%: Enquiry Form */}
           <div className="lg:col-span-7">
-            <SectionHeader
-              eyebrow="Enquiry"
-              title="Request a Consultation"
-              align="left"
-            />
-            <div className="mt-8">
+            <p className="eyebrow">Enquiry</p>
+            <h2 className="mt-3 font-display text-4xl md:text-5xl text-royal leading-[1.08]">
+              Request a consultation
+            </h2>
+            <div className="mt-10">
               <ContactFormClient
                 whatsappNumber={contact.whatsappNumber}
                 initialService={resolvedParams.service || ""}
@@ -64,21 +62,23 @@ export default async function ContactUsPage({
             </div>
           </div>
 
-          {/* Right: Contact Details */}
-          <div className="lg:col-span-5">
-            <SectionHeader
-              eyebrow="Connect"
-              title="Get in Touch"
-              align="left"
-            />
+          {/* Right ~40%: Warm Ivory Connect Card */}
+          <div className="lg:col-span-5 bg-ivory/75 p-8 sm:p-10 space-y-6">
+            <div>
+              <p className="eyebrow">Connect</p>
+              <h2 className="mt-3 font-display text-3xl md:text-4xl text-royal">
+                Get in touch
+              </h2>
+            </div>
 
-            <div className="mt-8 jharokha-card p-8 space-y-6">
+            <div className="space-y-5 pt-2">
               <div className="flex items-start gap-4">
-                <div className="h-10 w-10 rounded-full border border-gold flex items-center justify-center text-royal shrink-0">
-                  <Phone className="h-4 w-4" strokeWidth={1.6} />
-                </div>
+                <Phone
+                  className="h-4 w-4 text-gold-text shrink-0 mt-1"
+                  strokeWidth={1.6}
+                />
                 <div>
-                  <p className="text-[11px] uppercase tracking-[0.18em] text-gold-text font-medium">
+                  <p className="text-[10.5px] uppercase tracking-[0.18em] text-gold-text font-medium">
                     Business Phone
                   </p>
                   <a
@@ -91,11 +91,12 @@ export default async function ContactUsPage({
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="h-10 w-10 rounded-full border border-gold flex items-center justify-center text-royal shrink-0">
-                  <MessageCircle className="h-4 w-4" strokeWidth={1.6} />
-                </div>
+                <MessageCircle
+                  className="h-4 w-4 text-gold-text shrink-0 mt-1"
+                  strokeWidth={1.6}
+                />
                 <div>
-                  <p className="text-[11px] uppercase tracking-[0.18em] text-gold-text font-medium">
+                  <p className="text-[10.5px] uppercase tracking-[0.18em] text-gold-text font-medium">
                     WhatsApp Concierge
                   </p>
                   <a
@@ -110,11 +111,12 @@ export default async function ContactUsPage({
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="h-10 w-10 rounded-full border border-gold flex items-center justify-center text-royal shrink-0">
-                  <Mail className="h-4 w-4" strokeWidth={1.6} />
-                </div>
+                <Mail
+                  className="h-4 w-4 text-gold-text shrink-0 mt-1"
+                  strokeWidth={1.6}
+                />
                 <div>
-                  <p className="text-[11px] uppercase tracking-[0.18em] text-gold-text font-medium">
+                  <p className="text-[10.5px] uppercase tracking-[0.18em] text-gold-text font-medium">
                     Business Email
                   </p>
                   <a
@@ -127,11 +129,9 @@ export default async function ContactUsPage({
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="h-10 w-10 rounded-full border border-gold flex items-center justify-center text-royal shrink-0">
-                  <InstagramIcon className="h-4 w-4" />
-                </div>
+                <InstagramIcon className="h-4 w-4 text-gold-text shrink-0 mt-1" />
                 <div>
-                  <p className="text-[11px] uppercase tracking-[0.18em] text-gold-text font-medium">
+                  <p className="text-[10.5px] uppercase tracking-[0.18em] text-gold-text font-medium">
                     Instagram
                   </p>
                   <a
@@ -146,28 +146,30 @@ export default async function ContactUsPage({
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="h-10 w-10 rounded-full border border-gold flex items-center justify-center text-royal shrink-0">
-                  <MapPin className="h-4 w-4" strokeWidth={1.6} />
-                </div>
+                <MapPin
+                  className="h-4 w-4 text-gold-text shrink-0 mt-1"
+                  strokeWidth={1.6}
+                />
                 <div>
-                  <p className="text-[11px] uppercase tracking-[0.18em] text-gold-text font-medium">
+                  <p className="text-[10.5px] uppercase tracking-[0.18em] text-gold-text font-medium">
                     Business Address
                   </p>
-                  <p className="mt-1 text-sm text-charcoal/90">
+                  <p className="mt-1 text-sm text-charcoal/85">
                     {contact.businessAddress}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-4 pt-4 border-t border-gold/25">
-                <div className="h-10 w-10 rounded-full border border-gold flex items-center justify-center text-royal shrink-0">
-                  <Compass className="h-4 w-4" strokeWidth={1.6} />
-                </div>
+              <div className="flex items-start gap-4 pt-4 border-t border-royal/15">
+                <Compass
+                  className="h-4 w-4 text-gold-text shrink-0 mt-1"
+                  strokeWidth={1.6}
+                />
                 <div>
-                  <p className="text-[11px] uppercase tracking-[0.18em] text-gold-text font-medium">
+                  <p className="text-[10.5px] uppercase tracking-[0.18em] text-gold-text font-medium">
                     Service Locations
                   </p>
-                  <p className="mt-1 text-sm text-charcoal/85 leading-relaxed">
+                  <p className="mt-1 text-xs text-charcoal/80 leading-relaxed">
                     {contact.serviceLocations}
                   </p>
                 </div>

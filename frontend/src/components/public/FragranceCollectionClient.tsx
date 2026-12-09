@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { FragranceItem } from "@/lib/content-service";
 
 const FAMILIES = [
@@ -46,11 +46,11 @@ export function FragranceCollectionClient({
 
   return (
     <div>
-      {/* Family Filter Tabs */}
+      {/* Minimalist Underline Filter Tabs */}
       <div
         role="tablist"
         aria-label="Filter fragrances by family"
-        className="flex flex-wrap items-center justify-center gap-3 mb-10"
+        className="flex flex-wrap items-center justify-center gap-6 sm:gap-8 mb-14 border-b border-royal/15 pb-4"
       >
         {FAMILIES.map((family) => {
           const active = selectedFamily === family;
@@ -61,10 +61,10 @@ export function FragranceCollectionClient({
               role="tab"
               aria-selected={active}
               onClick={() => handleSelectFamily(family)}
-              className={`min-h-[44px] px-6 py-2.5 text-xs font-medium uppercase tracking-[0.18em] border rounded-[2px] transition-all duration-300 ${
+              className={`min-h-[40px] py-1 text-[11px] uppercase tracking-[0.22em] transition-colors border-b ${
                 active
-                  ? "bg-gold text-charcoal border-gold"
-                  : "bg-transparent text-royal border-gold/50 hover:border-gold hover:bg-ivory/50"
+                  ? "text-charcoal font-medium border-gold"
+                  : "text-charcoal/65 border-transparent hover:text-charcoal"
               }`}
             >
               {family}
@@ -73,21 +73,19 @@ export function FragranceCollectionClient({
         })}
       </div>
 
-      {/* Screen-reader live announcement */}
       <p className="sr-only" aria-live="polite">
         Showing {filtered.length} fragrance{filtered.length === 1 ? "" : "s"}
         {selectedFamily === "All" ? "" : ` in ${selectedFamily}`}
       </p>
 
-      {/* Fragrance Cards */}
       {filtered.length === 0 ? (
-        <div className="text-center py-16 border border-gold/30 bg-ivory/40">
+        <div className="text-center py-16 border border-royal/15 bg-ivory/40">
           <p className="font-display text-2xl text-royal">
             No fragrances in this family yet.
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
           {filtered.map((item) => {
             const hasConfirmedNotes = Boolean(
               item.topNotes || item.middleNotes || item.baseNotes
@@ -95,63 +93,60 @@ export function FragranceCollectionClient({
             return (
               <article
                 key={item.id}
-                className="jharokha-card flex flex-col overflow-hidden"
+                className="flex flex-col border border-royal/15 bg-cream hover:border-gold transition-colors"
               >
                 {item.imageUrl ? (
-                  <div className="relative h-64 w-full bg-ivory overflow-hidden">
+                  <div className="relative aspect-[4/3] w-full bg-ivory overflow-hidden">
                     <Image
                       src={item.imageUrl}
                       alt={item.name}
                       fill
-                      className="object-cover transition-transform duration-500 hover:scale-[1.03]"
+                      className="object-cover transition-transform duration-500 hover:scale-105"
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     />
-                    <span className="absolute top-4 left-4 bg-charcoal/90 text-gold px-3 py-1 text-[11px] uppercase tracking-[0.2em] border border-gold/50">
-                      {item.family}
-                    </span>
                   </div>
                 ) : null}
 
                 <div className="p-7 flex-1 flex flex-col justify-between">
                   <div>
-                    {!item.imageUrl ? (
-                      <span className="eyebrow">{item.family}</span>
-                    ) : null}
-                    <h3 className="mt-1 font-display text-3xl text-royal">
+                    <p className="text-[10.5px] uppercase tracking-[0.22em] text-gold-text font-medium">
+                      {item.family}
+                    </p>
+                    <h3 className="mt-1.5 font-display text-3xl text-royal">
                       {item.name}
                     </h3>
-                    <p className="mt-3 text-sm text-charcoal/85 leading-relaxed">
+                    <p className="mt-3 text-sm text-charcoal/80 font-light leading-relaxed">
                       {item.scentProfile}
                     </p>
 
                     {hasConfirmedNotes ? (
-                      <dl className="mt-5 pt-4 border-t border-gold/25 space-y-2 text-xs">
+                      <dl className="mt-5 pt-4 border-t border-royal/15 space-y-2 text-xs">
                         {item.topNotes ? (
                           <div className="flex justify-between gap-4">
-                            <dt className="uppercase tracking-[0.15em] text-gold-text font-medium text-[11px]">
+                            <dt className="uppercase tracking-[0.15em] text-gold-text text-[10.5px]">
                               Top Notes
                             </dt>
-                            <dd className="text-charcoal/90 text-right">
+                            <dd className="text-charcoal/85 text-right font-light">
                               {item.topNotes}
                             </dd>
                           </div>
                         ) : null}
                         {item.middleNotes ? (
                           <div className="flex justify-between gap-4">
-                            <dt className="uppercase tracking-[0.15em] text-gold-text font-medium text-[11px]">
+                            <dt className="uppercase tracking-[0.15em] text-gold-text text-[10.5px]">
                               Heart Notes
                             </dt>
-                            <dd className="text-charcoal/90 text-right">
+                            <dd className="text-charcoal/85 text-right font-light">
                               {item.middleNotes}
                             </dd>
                           </div>
                         ) : null}
                         {item.baseNotes ? (
                           <div className="flex justify-between gap-4">
-                            <dt className="uppercase tracking-[0.15em] text-gold-text font-medium text-[11px]">
+                            <dt className="uppercase tracking-[0.15em] text-gold-text text-[10.5px]">
                               Base Notes
                             </dt>
-                            <dd className="text-charcoal/90 text-right">
+                            <dd className="text-charcoal/85 text-right font-light">
                               {item.baseNotes}
                             </dd>
                           </div>
@@ -160,22 +155,12 @@ export function FragranceCollectionClient({
                     ) : null}
 
                     {item.eventApplications.length > 0 ? (
-                      <div className="mt-5 pt-4 border-t border-gold/25">
-                        <p className="text-[11px] uppercase tracking-[0.18em] text-gold-text font-medium flex items-center gap-1.5">
-                          <Sparkles className="h-3.5 w-3.5" />
-                          <span>Suggested Applications</span>
-                        </p>
-                        <div className="mt-2 flex flex-wrap gap-1.5">
-                          {item.eventApplications.map((app) => (
-                            <span
-                              key={app}
-                              className="text-xs px-2.5 py-1 bg-ivory/70 border border-gold/35 text-royal"
-                            >
-                              {app}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
+                      <p className="mt-4 pt-4 border-t border-royal/15 text-xs text-charcoal/75 font-light">
+                        <span className="uppercase tracking-[0.16em] text-gold-text mr-2">
+                          Ideal for:
+                        </span>
+                        {item.eventApplications.join(" · ")}
+                      </p>
                     ) : null}
                   </div>
 
@@ -184,9 +169,10 @@ export function FragranceCollectionClient({
                       href={`/contact-us?service=${encodeURIComponent(
                         `Fragrance: ${item.name}`
                       )}`}
-                      className="btn-royal w-full"
+                      className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.22em] text-royal border-b border-gold pb-1 hover:text-gold-text transition-colors"
                     >
-                      Enquire About This Fragrance
+                      <span>Enquire About This</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
                 </div>

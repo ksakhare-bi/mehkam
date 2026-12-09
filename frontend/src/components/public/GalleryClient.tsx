@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, MapPin, Play, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import { InstagramIcon } from "@/components/layout/InstagramIcon";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import type { GalleryItem } from "@/lib/content-service";
@@ -77,12 +77,12 @@ export function GalleryClient({
 
   return (
     <div className="space-y-24">
-      {/* Category Filters */}
+      {/* Minimalist Underline Filter Tabs */}
       <div>
         <div
           role="tablist"
           aria-label="Filter gallery by event category"
-          className="flex flex-wrap items-center justify-center gap-3 mb-12"
+          className="flex flex-wrap items-center justify-center gap-6 sm:gap-8 mb-14 border-b border-royal/15 pb-4"
         >
           {CATEGORIES.map((category) => {
             const active = activeCategory === category;
@@ -96,10 +96,10 @@ export function GalleryClient({
                   setActiveCategory(category);
                   setLightboxIndex(null);
                 }}
-                className={`min-h-[44px] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.18em] border rounded-[2px] transition-all duration-300 ${
+                className={`min-h-[40px] py-1 text-[11px] uppercase tracking-[0.22em] transition-colors border-b ${
                   active
-                    ? "bg-gold text-charcoal border-gold"
-                    : "bg-transparent text-royal border-gold/50 hover:border-gold hover:bg-ivory/50"
+                    ? "text-charcoal font-medium border-gold"
+                    : "text-charcoal/65 border-transparent hover:text-charcoal"
                 }`}
               >
                 {category}
@@ -108,83 +108,61 @@ export function GalleryClient({
           })}
         </div>
 
-        {/* Masonry Image Grid */}
+        {/* Borderless 3-Column Editorial Photo Grid */}
         {filteredImages.length === 0 ? (
-          <div className="text-center py-16 border border-gold/30 bg-ivory/40">
+          <div className="text-center py-16 border border-royal/15 bg-ivory/40">
             <p className="font-display text-2xl text-royal">
               No photographs in this category yet.
             </p>
           </div>
         ) : (
-          <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
-            {filteredImages.map((item, idx) => {
-              const aspectClass =
-                idx % 3 === 0
-                  ? "aspect-[4/5]"
-                  : idx % 3 === 1
-                  ? "aspect-square"
-                  : "aspect-[4/3]";
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setLightboxIndex(idx)}
-                  className="break-inside-avoid w-full text-left jharokha-card overflow-hidden group block"
-                >
-                  <div
-                    className={`relative w-full ${aspectClass} bg-ivory overflow-hidden`}
-                  >
-                    <Image
-                      src={item.mediaUrl}
-                      alt={item.title}
-                      fill
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    />
-                  </div>
-                  <div className="p-5">
-                    <p className="text-[11px] uppercase tracking-[0.18em] text-gold-text font-medium">
-                      {item.category}
-                    </p>
-                    <h3 className="mt-1 font-display text-2xl text-royal">
-                      {item.title}
-                    </h3>
-                    {item.caption ? (
-                      <p className="mt-2 text-sm text-charcoal/80 leading-relaxed">
-                        {item.caption}
-                      </p>
-                    ) : null}
-                    {item.location ? (
-                      <p className="mt-2.5 flex items-center gap-1 text-xs text-royal/80">
-                        <MapPin className="h-3.5 w-3.5 text-gold-text" />
-                        <span>{item.location}</span>
-                      </p>
-                    ) : null}
-                  </div>
-                </button>
-              );
-            })}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+            {filteredImages.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setLightboxIndex(idx)}
+                className="w-full text-left group block"
+              >
+                <div className="relative aspect-[4/3] w-full bg-ivory overflow-hidden">
+                  <Image
+                    src={item.mediaUrl}
+                    alt={item.title}
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  />
+                </div>
+                <p className="mt-4 text-[10.5px] uppercase tracking-[0.22em] text-gold-text font-medium">
+                  {item.category}
+                </p>
+                <h3 className="mt-1 font-display text-2xl text-royal group-hover:text-gold-text transition-colors">
+                  {item.title}
+                </h3>
+                {item.caption ? (
+                  <p className="mt-1.5 text-xs text-charcoal/75 font-light leading-relaxed">
+                    {item.caption}
+                  </p>
+                ) : null}
+              </button>
+            ))}
           </div>
         )}
       </div>
 
       {/* Video Gallery Section */}
-      <div className="border-t border-gold/30 pt-20">
+      <div className="border-t border-royal/15 pt-20">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <p className="eyebrow">Motion &amp; Atmosphere</p>
-          <h2 className="mt-3 font-display heading-h2 text-royal">
+          <h2 className="mt-3 font-display text-4xl md:text-5xl text-royal">
             Video Gallery
           </h2>
-          <p className="mt-3 text-base text-charcoal/85">
-            Experience the ambiance of our fragrance installations and
-            celebrations in motion.
-          </p>
         </div>
 
         {videoItems.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {videoItems.map((vid) => (
-              <div key={vid.id} className="jharokha-card overflow-hidden p-4">
+              <div key={vid.id} className="bg-cream">
                 <div className="relative aspect-video bg-charcoal overflow-hidden">
                   <video
                     src={vid.mediaUrl}
@@ -194,42 +172,34 @@ export function GalleryClient({
                     className="h-full w-full object-cover"
                   />
                 </div>
-                <div className="pt-4 px-2">
-                  <p className="text-[11px] uppercase tracking-[0.18em] text-gold-text font-medium">
-                    {vid.category}
-                  </p>
-                  <h3 className="mt-1 font-display text-2xl text-royal">
-                    {vid.title}
-                  </h3>
-                  {vid.caption ? (
-                    <p className="mt-1.5 text-sm text-charcoal/80">
-                      {vid.caption}
-                    </p>
-                  ) : null}
-                </div>
+                <p className="mt-4 text-[10.5px] uppercase tracking-[0.22em] text-gold-text font-medium">
+                  {vid.category}
+                </p>
+                <h3 className="mt-1 font-display text-2xl text-royal">
+                  {vid.title}
+                </h3>
               </div>
             ))}
           </div>
         ) : (
-          <div className="border border-gold/40 bg-ivory/45 p-10 text-center max-w-2xl mx-auto rounded-[2px]">
-            <Play className="h-8 w-8 text-gold-text mx-auto" strokeWidth={1.4} />
+          <div className="border border-royal/15 bg-ivory/45 p-10 text-center max-w-2xl mx-auto">
+            <Play className="h-7 w-7 text-gold-text mx-auto" strokeWidth={1.4} />
             <h3 className="mt-4 font-display text-2xl text-royal">
               Event Reels &amp; Installation Films
             </h3>
-            <p className="mt-2 text-sm text-charcoal/80">
-              New celebration films uploaded via the MEHKAM LUXE Admin Panel will
-              appear here automatically.
+            <p className="mt-2 text-sm text-charcoal/75 font-light">
+              Films uploaded via the MEHKAM LUXE Admin Panel will appear here.
             </p>
           </div>
         )}
       </div>
 
       {/* Instagram Feed Integration */}
-      <div className="border-t border-gold/30 pt-20">
+      <div className="border-t border-royal/15 pt-20">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
             <p className="eyebrow">Social Journal</p>
-            <h2 className="mt-2 font-display heading-h2 text-royal">
+            <h2 className="mt-2 font-display text-4xl text-royal">
               On Instagram · {instagramHandle}
             </h2>
           </div>
@@ -244,33 +214,28 @@ export function GalleryClient({
           </a>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
           {instagramItems.map((post) => (
             <a
               key={`ig-${post.id}`}
               href={instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative aspect-square overflow-hidden border border-gold/35 bg-charcoal rounded-[2px]"
+              className="group relative aspect-square overflow-hidden bg-charcoal"
             >
               <Image
                 src={post.mediaUrl}
                 alt={post.title}
                 fill
-                className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
                 sizes="(max-width: 768px) 50vw, 25vw"
               />
-              <div className="absolute inset-0 bg-charcoal/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-4 text-center">
-                <span className="text-xs uppercase tracking-[0.18em] text-cream border border-gold px-3 py-1.5">
-                  View on Instagram
-                </span>
-              </div>
             </a>
           ))}
         </div>
       </div>
 
-      {/* Lightbox Dialog (Keyboard + Touch Swipe) */}
+      {/* Lightbox Dialog */}
       <Dialog
         open={Boolean(activeItem)}
         onOpenChange={(open) => {

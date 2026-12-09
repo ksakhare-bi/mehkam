@@ -26,6 +26,9 @@ const SERVICE_OPTIONS = [
 const INDIA_MOBILE_REGEX = /^(?:\+91[\s-]?)?[6-9]\d{9}$/;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+const underlineFieldClass =
+  "rounded-none border-0 border-b border-royal/25 bg-transparent px-0 shadow-none focus-visible:ring-0 focus-visible:border-gold text-charcoal placeholder:text-charcoal/45";
+
 export function ContactFormClient({
   whatsappNumber,
   initialService = "",
@@ -104,7 +107,9 @@ export function ContactFormClient({
       mobile: validateField("mobile", mobile),
       email: validateField("email", email),
       eventLocation: validateField("eventLocation", eventLocation),
-      consent: consent ? "" : "Please agree to be contacted regarding your enquiry.",
+      consent: consent
+        ? ""
+        : "Please agree to be contacted regarding your enquiry.",
     };
 
     const hasErrors = Object.values(nextErrors).some(Boolean);
@@ -151,7 +156,7 @@ export function ContactFormClient({
 
   if (submittedWhatsappUrl) {
     return (
-      <div className="jharokha-card p-8 sm:p-10 text-center">
+      <div className="bg-ivory/50 border border-royal/15 p-8 sm:p-10 text-center">
         <CheckCircle2
           className="h-12 w-12 text-gold-text mx-auto"
           strokeWidth={1.5}
@@ -159,7 +164,7 @@ export function ContactFormClient({
         <h3 className="mt-4 font-display text-3xl text-royal">
           Thank You, {fullName}
         </h3>
-        <p className="mt-3 text-sm text-charcoal/85 leading-relaxed max-w-md mx-auto">
+        <p className="mt-3 text-sm text-charcoal/80 font-light leading-relaxed max-w-md mx-auto">
           Your consultation request has been recorded. You can also continue
           directly with our fragrance concierge on WhatsApp.
         </p>
@@ -199,11 +204,7 @@ export function ContactFormClient({
     : [serviceRequired, ...SERVICE_OPTIONS];
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      noValidate
-      className="jharokha-card p-7 sm:p-10 space-y-5"
-    >
+    <form onSubmit={handleSubmit} noValidate className="space-y-7">
       {/* Honeypot anti-spam field */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="website">Website</label>
@@ -218,11 +219,11 @@ export function ContactFormClient({
         />
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <div className="space-y-2">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
+        <div className="space-y-1.5">
           <Label
             htmlFor="fullName"
-            className="text-xs uppercase tracking-[0.16em] text-royal"
+            className="text-[11px] uppercase tracking-[0.18em] text-royal/80"
           >
             Full Name *
           </Label>
@@ -235,7 +236,7 @@ export function ContactFormClient({
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             onBlur={(e) => handleBlur("fullName", e.target.value)}
-            className="rounded-[2px] bg-white border-gold/50 text-charcoal placeholder:text-charcoal/55"
+            className={underlineFieldClass}
           />
           {errors.fullName ? (
             <p id="err-fullName" className="text-xs text-red-700">
@@ -244,10 +245,10 @@ export function ContactFormClient({
           ) : null}
         </div>
 
-        <div className="space-y-2">
+        <div className="space-y-1.5">
           <Label
             htmlFor="mobile"
-            className="text-xs uppercase tracking-[0.16em] text-royal"
+            className="text-[11px] uppercase tracking-[0.18em] text-royal/80"
           >
             Mobile Number *
           </Label>
@@ -261,7 +262,7 @@ export function ContactFormClient({
             value={mobile}
             onChange={(e) => setMobile(e.target.value)}
             onBlur={(e) => handleBlur("mobile", e.target.value)}
-            className="rounded-[2px] bg-white border-gold/50 text-charcoal placeholder:text-charcoal/55"
+            className={underlineFieldClass}
           />
           {errors.mobile ? (
             <p id="err-mobile" className="text-xs text-red-700">
@@ -271,11 +272,11 @@ export function ContactFormClient({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <div className="space-y-2">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
+        <div className="space-y-1.5">
           <Label
             htmlFor="email"
-            className="text-xs uppercase tracking-[0.16em] text-royal"
+            className="text-[11px] uppercase tracking-[0.18em] text-royal/80"
           >
             Email Address *
           </Label>
@@ -289,7 +290,7 @@ export function ContactFormClient({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             onBlur={(e) => handleBlur("email", e.target.value)}
-            className="rounded-[2px] bg-white border-gold/50 text-charcoal placeholder:text-charcoal/55"
+            className={underlineFieldClass}
           />
           {errors.email ? (
             <p id="err-email" className="text-xs text-red-700">
@@ -298,10 +299,10 @@ export function ContactFormClient({
           ) : null}
         </div>
 
-        <div className="space-y-2">
+        <div className="space-y-1.5">
           <Label
             htmlFor="eventDate"
-            className="text-xs uppercase tracking-[0.16em] text-royal"
+            className="text-[11px] uppercase tracking-[0.18em] text-royal/80"
           >
             Event Date
           </Label>
@@ -311,16 +312,16 @@ export function ContactFormClient({
             min={today}
             value={eventDate}
             onChange={(e) => setEventDate(e.target.value)}
-            className="rounded-[2px] bg-white border-gold/50 text-charcoal"
+            className={underlineFieldClass}
           />
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <div className="space-y-2">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
+        <div className="space-y-1.5">
           <Label
             htmlFor="eventType"
-            className="text-xs uppercase tracking-[0.16em] text-royal"
+            className="text-[11px] uppercase tracking-[0.18em] text-royal/80"
           >
             Event Type *
           </Label>
@@ -329,7 +330,7 @@ export function ContactFormClient({
             required
             value={eventType}
             onChange={(e) => setEventType(e.target.value)}
-            className="w-full h-10 px-3 text-sm bg-white border border-gold/50 text-charcoal rounded-[2px]"
+            className="w-full h-10 px-0 text-sm bg-transparent border-0 border-b border-royal/25 text-charcoal focus:outline-none focus:border-gold"
           >
             {EVENT_TYPES.map((t) => (
               <option key={t} value={t}>
@@ -339,10 +340,10 @@ export function ContactFormClient({
           </select>
         </div>
 
-        <div className="space-y-2">
+        <div className="space-y-1.5">
           <Label
             htmlFor="serviceRequired"
-            className="text-xs uppercase tracking-[0.16em] text-royal"
+            className="text-[11px] uppercase tracking-[0.18em] text-royal/80"
           >
             Service Required *
           </Label>
@@ -351,7 +352,7 @@ export function ContactFormClient({
             required
             value={serviceRequired}
             onChange={(e) => setServiceRequired(e.target.value)}
-            className="w-full h-10 px-3 text-sm bg-white border border-gold/50 text-charcoal rounded-[2px]"
+            className="w-full h-10 px-0 text-sm bg-transparent border-0 border-b border-royal/25 text-charcoal focus:outline-none focus:border-gold"
           >
             {serviceList.map((s) => (
               <option key={s} value={s}>
@@ -362,10 +363,10 @@ export function ContactFormClient({
         </div>
       </div>
 
-      <div className="space-y-2">
+      <div className="space-y-1.5">
         <Label
           htmlFor="eventLocation"
-          className="text-xs uppercase tracking-[0.16em] text-royal"
+          className="text-[11px] uppercase tracking-[0.18em] text-royal/80"
         >
           Event Location / Venue City *
         </Label>
@@ -380,7 +381,7 @@ export function ContactFormClient({
           value={eventLocation}
           onChange={(e) => setEventLocation(e.target.value)}
           onBlur={(e) => handleBlur("eventLocation", e.target.value)}
-          className="rounded-[2px] bg-white border-gold/50 text-charcoal placeholder:text-charcoal/55"
+          className={underlineFieldClass}
         />
         {errors.eventLocation ? (
           <p id="err-eventLocation" className="text-xs text-red-700">
@@ -389,25 +390,25 @@ export function ContactFormClient({
         ) : null}
       </div>
 
-      <div className="space-y-2">
+      <div className="space-y-1.5">
         <Label
           htmlFor="message"
-          className="text-xs uppercase tracking-[0.16em] text-royal"
+          className="text-[11px] uppercase tracking-[0.18em] text-royal/80"
         >
           Message
         </Label>
         <Textarea
           id="message"
-          rows={4}
+          rows={3}
           placeholder="Tell us about your venue, celebrations, or preferred fragrance mood..."
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className="rounded-[2px] bg-white border-gold/50 text-charcoal placeholder:text-charcoal/55"
+          className={underlineFieldClass}
         />
       </div>
 
       <div className="space-y-1">
-        <label className="flex items-start gap-2.5 text-xs text-charcoal/85 cursor-pointer">
+        <label className="flex items-start gap-2.5 text-xs text-charcoal/80 font-light cursor-pointer">
           <input
             type="checkbox"
             checked={consent}

@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { Divider } from "@/components/ornaments/Divider";
-import { FloralCorner } from "@/components/ornaments/FloralCorner";
+import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/layout/Reveal";
 
 interface PreFooterCTAProps {
@@ -15,25 +14,18 @@ export function PreFooterCTA({
   href = "/contact-us",
 }: PreFooterCTAProps) {
   return (
-    <section className="bg-royal text-cream min-h-[60vh] flex items-center justify-center py-20 md:py-28 px-6 border-t border-gold/30 section-jaali">
-      <Reveal className="relative z-10 w-full max-w-3xl mx-auto">
-        <div className="text-center gold-border bg-charcoal/35 px-6 sm:px-12 py-12 sm:py-16">
-          <FloralCorner
-            position="top-left"
-            className="absolute top-3 left-3 hidden sm:block"
-          />
-          <FloralCorner
-            position="bottom-right"
-            className="absolute bottom-3 right-3 hidden sm:block"
-          />
-          <Divider light />
-          <h2 className="mt-2 font-display heading-h2 text-cream">{heading}</h2>
-          <div className="mt-8">
-            <Link href={href} className="btn-royal">
-              {buttonLabel}
-            </Link>
-          </div>
+    <section className="bg-ivory/75 text-royal py-20 md:py-24 px-6 border-t border-royal/15">
+      <Reveal className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-8">
+        <div className="max-w-2xl">
+          <p className="eyebrow">MEHKAM LUXE</p>
+          <h2 className="mt-3 font-display text-4xl md:text-5xl text-royal leading-[1.08]">
+            {heading}
+          </h2>
         </div>
+        <Link href={href} className="btn-royal shrink-0 self-start md:self-auto">
+          <span>{buttonLabel}</span>
+          <ArrowRight className="h-3.5 w-3.5" />
+        </Link>
       </Reveal>
     </section>
   );

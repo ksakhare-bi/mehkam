@@ -30,8 +30,8 @@ export default async function GalleryPage() {
         imageUrl={HERO_FALLBACK_IMAGES.galleryHero}
       />
 
-      <section className="bg-cream section-band">
-        <div className="max-w-[1280px] mx-auto">
+      <section className="bg-cream py-20 md:py-28 px-6">
+        <div className="max-w-7xl mx-auto">
           <GalleryClient
             items={items}
             instagramHandle={contact.instagramHandle}

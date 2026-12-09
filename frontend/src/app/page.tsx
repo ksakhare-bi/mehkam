@@ -1,405 +1,450 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  CalendarCheck,
-  Candy,
-  Cpu,
-  Flame,
-  Flower2,
-  Gem,
-  HeartHandshake,
-  Sparkles,
-  Trees,
-  Waves,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { PublicShell } from "@/components/layout/PublicShell";
-import { SectionHeader } from "@/components/layout/SectionHeader";
 import { PreFooterCTA } from "@/components/layout/PreFooterCTA";
 import { Reveal } from "@/components/layout/Reveal";
-import { ArchMask } from "@/components/ornaments/ArchMask";
 import { HERO_FALLBACK_IMAGES } from "@/lib/site-defaults";
-import { getGalleryItems, getServices } from "@/lib/content-service";
+import { getServices } from "@/lib/content-service";
 
 export const dynamic = "force-dynamic";
 
-const ENVIRONMENT_HIGHLIGHTS = [
-  {
-    title: "Wedding Entrances & Foyers",
-    description:
-      "Greet guests with an inviting veil of Indian florals and warm woods from the moment they step into the celebration.",
-  },
-  {
-    title: "Reception & Banquet Halls",
-    description:
-      "Refined evening compositions calibrated to linger gracefully across grand chandeliers, dining tables, and lounges.",
-  },
-  {
-    title: "Mandaps & Celebration Venues",
-    description:
-      "Sacred mogra, rose, and sandalwood notes that elevate open-air courtyards and heritage palace architecture.",
-  },
-  {
-    title: "Corporate & Gallery Spaces",
-    description:
-      "Crisp, contemporary atmospheres crafted for luxury product launches, executive summits, and brand exhibitions.",
-  },
+const HERO_STRIP_ITEMS = [
+  "Hotels",
+  "Offices",
+  "Showrooms",
+  "Retail",
+  "Weddings",
+  "Corporate Events",
+  "Private Celebrations",
 ];
 
-const FRAGRANCE_FAMILIES = [
+const SHOWCASE_CARDS = [
   {
-    name: "Floral",
-    notes: "Rose · Jasmine · Lavender",
-    description: "Romantic, timeless petals tailored for mandaps and welcome foyers.",
-    Icon: Flower2,
+    title: "Weddings",
+    subtitle: "Ceremonies, receptions and engagements.",
+    imageUrl: "/images/pexels-jonathanborba-12031176.jpg",
   },
   {
-    name: "Woody",
-    notes: "Sandalwood · Cedarwood",
-    description: "Grounding, regal warmth suited for heritage halls and lounges.",
-    Icon: Trees,
+    title: "Corporate Events",
+    subtitle: "Conferences, launches and exhibitions.",
+    imageUrl: "/images/pexels-reiez-35042459.jpg",
   },
   {
-    name: "Oriental",
-    notes: "Oud · Amber · Musk",
-    description: "Opulent evening depth for receptions, sangeets, and festive galas.",
-    Icon: Flame,
+    title: "Festivals & Celebrations",
+    subtitle: "Festive occasions and gatherings.",
+    imageUrl: "/images/pexels-quang-nguyen-vinh-222549-13760395.jpg",
   },
   {
-    name: "Fresh",
-    notes: "Citrus · Green Tea · Aquatic",
-    description: "Airy, uplifting clarity ideal for corporate summits and day events.",
-    Icon: Waves,
-  },
-  {
-    name: "Sweet",
-    notes: "Vanilla · Caramel · Warm Spices",
-    description: "Inviting celebratory warmth for private soirées and winter gatherings.",
-    Icon: Candy,
+    title: "Private Parties",
+    subtitle: "Birthdays, anniversaries and private dinners.",
+    imageUrl: "/images/pexels-antonio-lorenzana-bermejo-353570724-18090414.jpg",
   },
 ];
 
 const WHY_FEATURES = [
   {
+    num: "01",
     title: "Premium Fragrance Selection",
     description:
-      "Carefully curated fine fragrances selected to honour every mood, venue, and occasion.",
-    Icon: Gem,
+      "Carefully selected fine fragrances crafted to honour every mood, venue, and occasion.",
   },
   {
+    num: "02",
     title: "Modern Fragrance Technology",
     description:
       "Discreet, quiet diffusion solutions that fill architectural spaces with effortless elegance.",
-    Icon: Cpu,
   },
   {
+    num: "03",
     title: "Event-Focused Solutions",
     description:
       "Thoughtfully planned around the rhythm, guest flow, and moments of your celebration.",
-    Icon: CalendarCheck,
   },
   {
+    num: "04",
     title: "Personalised Experiences",
     description:
       "A bespoke fragrance atmosphere shaped around your story, aesthetic, and hospitality.",
-    Icon: HeartHandshake,
+  },
+];
+
+const ENVIRONMENTS = [
+  {
+    num: "01",
+    title: "Wedding Entrances",
+    description:
+      "Greet guests with an inviting veil of Indian florals and warm woods from the first step.",
+  },
+  {
+    num: "02",
+    title: "Reception Areas",
+    description:
+      "Refined evening compositions calibrated to linger gracefully across grand halls and lounges.",
+  },
+  {
+    num: "03",
+    title: "Celebration Venues",
+    description:
+      "Harmonious scent layering tailored for open-air courtyards, mandaps, and heritage spaces.",
+  },
+  {
+    num: "04",
+    title: "Corporate Spaces",
+    description:
+      "Crisp, contemporary atmospheres crafted for conferences, launches, and executive gatherings.",
+  },
+];
+
+const FRAGRANCE_FAMILIES = [
+  {
+    num: "01",
+    name: "Floral",
+    notes: "Rose, Jasmine, Lavender",
+    description:
+      "Soft, romantic petals curated for mandaps, welcome foyers, and daytime celebrations.",
+  },
+  {
+    num: "02",
+    name: "Woody",
+    notes: "Sandalwood, Cedarwood",
+    description:
+      "Grounding, regal warmth suited for heritage halls, lounges, and executive spaces.",
+  },
+  {
+    num: "03",
+    name: "Oriental",
+    notes: "Oud, Amber, Musk",
+    description:
+      "Opulent evening depth designed for receptions, sangeets, and festive galas.",
+  },
+  {
+    num: "04",
+    name: "Fresh",
+    notes: "Citrus, Green Tea, Aquatic",
+    description:
+      "Crisp, uplifting clarity ideal for corporate summits, showrooms, and day events.",
+  },
+  {
+    num: "05",
+    name: "Sweet",
+    notes: "Vanilla, Caramel, Warm Spices",
+    description:
+      "Inviting celebratory warmth for private soirées and intimate winter gatherings.",
   },
 ];
 
 export default async function HomePage() {
-  const [services, gallery] = await Promise.all([
-    getServices(),
-    getGalleryItems(),
-  ]);
-  const previewGallery = gallery.slice(0, 4);
+  const services = await getServices();
 
   return (
     <PublicShell>
-      {/* 1. Hero Banner (full viewport height, clean without border layer) */}
-      <section className="relative min-h-screen pt-20 flex items-center justify-center overflow-hidden bg-charcoal text-cream section-jaali">
+      {/* Section 1: Full-Height Left-Aligned Editorial Hero + Bottom Strip */}
+      <section className="relative min-h-screen pt-20 flex flex-col justify-between overflow-hidden bg-charcoal text-cream">
         <Image
           src={HERO_FALLBACK_IMAGES.homeHero}
-          alt="Royal Indian palace wedding celebration"
+          alt="Luxury architectural corporate and hospitality venue"
           fill
           priority
-          className="object-cover object-center opacity-50 animate-hero-slow"
-          sizes="100vw"
+          className="object-cover opacity-60 animate-hero-slow"
+          sizes="(min-width: 1024px) 80vw, 100vw"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-b from-charcoal/80 via-royal/40 to-charcoal/85"
+          className="absolute inset-0 bg-gradient-to-r from-charcoal/85 via-charcoal/55 to-charcoal/30"
           aria-hidden="true"
         />
 
-        <div className="relative z-10 max-w-5xl mx-auto px-6 py-20 text-center animate-rise">
-          <h1 className="mt-5 font-display heading-h1 text-cream">
+        <div className="relative z-10 max-w-7xl w-full mx-auto px-6 py-20 md:py-24 my-auto animate-rise">
+          <p className="text-[11px] font-normal uppercase tracking-[0.3em] text-gold-light mb-5">
+            Luxury Fragrance House · India
+          </p>
+          <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.04] tracking-[-0.01em] max-w-3xl text-cream">
             Where Royal Traditions Meet the Art of{" "}
-            <span className="font-accent italic text-gold">Fragrance.</span>
+            <em className="italic text-cream">Fragrance.</em>
           </h1>
-          <p className="mt-6 max-w-[60ch] mx-auto text-base text-ivory/90 leading-relaxed">
+          <p className="mt-6 text-lg font-medium leading-relaxed max-w-lg text-cream/90">
             Creating extraordinary fragrance experiences for weddings,
             celebrations and special occasions.
           </p>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <Link href="/our-services" className="btn-gold-outline">
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <Link
+              href="/our-services"
+              className="btn-gold-outline !border-cream/80 !text-cream hover:!bg-cream hover:!text-charcoal"
+            >
               Explore Our Services
             </Link>
-            <Link href="/contact-us" className="btn-royal">
+            <Link
+              href="/contact-us"
+              className="btn-royal !bg-cream !border-cream !text-charcoal hover:!bg-gold hover:!border-gold"
+            >
               Enquire Now
             </Link>
           </div>
         </div>
+
+        {/* Hero Bottom Strip */}
+        <div className="relative z-10 max-w-7xl w-full mx-auto px-6 pb-8">
+          <div className="border-t border-cream/20 pt-5 flex flex-wrap justify-between gap-x-8 gap-y-2 text-[10.5px] uppercase tracking-[0.26em] text-cream/65">
+            {HERO_STRIP_ITEMS.map((item) => (
+              <span key={item}>{item}</span>
+            ))}
+          </div>
+        </div>
       </section>
 
-      {/* 2. Brand Introduction (Cream background, clean whitespace) */}
-      <section className="bg-cream section-band">
-        <Reveal className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          <div className="lg:col-span-5 flex justify-center">
-            <ArchMask className="max-w-md aspect-[4/5]">
-              <Image
-                src="/images/about-fragrance-stilllife.jpg"
-                alt="Traditional Indian royal fragrance still life"
-                fill
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 40vw"
-              />
-            </ArchMask>
+      {/* Section 2: Asymmetric 2-Column Interactive Rows (Our Services / Signature Experiences) */}
+      <section className="bg-cream py-20 md:py-28 px-6">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <Reveal className="lg:col-span-4">
+            <p className="eyebrow">Signature Experiences</p>
+            <h2 className="mt-3 font-display text-4xl md:text-5xl text-royal leading-[1.05]">
+              Our Signature Experiences
+            </h2>
+            <p className="mt-5 text-sm md:text-base text-charcoal/80 font-light leading-relaxed">
+              MEHKAM LUXE is a luxury event fragrance experience company that
+              brings together carefully selected fragrances and modern fragrance
+              diffusion solutions to create memorable atmospheres.
+            </p>
+          </Reveal>
+
+          <div className="lg:col-span-8 border-t border-royal/15">
+            {services.slice(0, 4).map((service, idx) => (
+              <Reveal key={service.id} delay={idx * 70}>
+                <Link
+                  href={`/our-services#${service.slug}`}
+                  className="group grid grid-cols-1 sm:grid-cols-[3.5rem_1fr_1.3fr_auto] gap-4 sm:gap-6 py-8 border-b border-royal/15 items-start transition-colors hover:bg-ivory/35 px-2 -mx-2"
+                >
+                  <span className="font-sans text-xs tracking-[0.2em] text-gold-text pt-1">
+                    0{idx + 1}
+                  </span>
+                  <h3 className="font-display text-2xl text-royal group-hover:text-gold-text transition-colors">
+                    {service.title}
+                  </h3>
+                  <p className="text-sm text-charcoal/75 font-light leading-relaxed">
+                    {service.shortDescription}
+                  </p>
+                  <span className="inline-flex items-center gap-1 text-xs uppercase tracking-[0.2em] text-royal group-hover:text-gold-text transition-colors pt-1">
+                    <span className="sm:hidden">Discover More</span>
+                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 3: 50/50 Full-Bleed Split (The Essence of MEHKAM LUXE) */}
+      <section className="grid grid-cols-1 lg:grid-cols-2 min-h-[540px]">
+        <div className="relative min-h-[380px] lg:min-h-[540px] bg-ivory">
+          <Image
+            src="/images/Gilded Fragrance Boutique Showroom.png"
+            alt="The Essence of MEHKAM LUXE"
+            fill
+            className="object-cover opacity-80"
+            sizes="(max-width: 1024px) 100vw, 50vw"
+          />
+        </div>
+
+        <div className="bg-ivory/75 flex items-center px-8 sm:px-14 lg:px-20 py-16 md:py-24">
+          <Reveal className="max-w-lg">
+            <p className="eyebrow">Brand Introduction</p>
+            <h2 className="mt-4 font-display text-4xl md:text-5xl text-royal leading-[1.06]">
+              The Essence of MEHKAM LUXE
+            </h2>
+            <p className="mt-6 text-sm md:text-base text-charcoal/85 font-light leading-relaxed">
+              MEHKAM LUXE is a luxury event fragrance experience company that
+              brings together carefully selected fragrances and modern fragrance
+              diffusion solutions to create memorable atmospheres.
+            </p>
+            <div className="mt-8">
+              <Link
+                href="/about-us"
+                className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.24em] text-royal border-b border-gold pb-1.5 hover:text-gold-text transition-colors"
+              >
+                <span>Our Story</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Section 4: Why MEHKAM LUXE (Columns with thin vertical dividers) */}
+      <section className="bg-cream py-20 md:py-28 px-6">
+        <div className="max-w-7xl mx-auto">
+          <Reveal className="text-center max-w-2xl mx-auto">
+            <p className="eyebrow">Why MEHKAM LUXE</p>
+            <h2 className="mt-3 font-display text-4xl md:text-[3.25rem] text-royal leading-[1.08]">
+              The MEHKAM LUXE Difference
+            </h2>
+          </Reveal>
+
+          <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-royal/15 border-y border-royal/15">
+            {WHY_FEATURES.map((item, idx) => (
+              <Reveal key={item.num} delay={idx * 80} className="p-8 lg:px-10">
+                <span className="text-xs tracking-[0.2em] text-gold-text">
+                  {item.num}
+                </span>
+                <h3 className="mt-4 font-display text-2xl text-royal">
+                  {item.title}
+                </h3>
+                <p className="mt-3 text-sm text-charcoal/75 font-light leading-relaxed">
+                  {item.description}
+                </p>
+              </Reveal>
+            ))}
           </div>
 
-          <div className="lg:col-span-7">
-            <SectionHeader
-              eyebrow="Our Essence"
-              title="The Essence of MEHKAM LUXE"
-              align="left"
-            />
-            <div className="space-y-4 text-base text-charcoal/90 leading-relaxed max-w-[65ch]">
-              <p>
-                MEHKAM LUXE is a luxury event fragrance experience company that
-                brings together carefully selected fine fragrances and modern
-                fragrance diffusion solutions to create memorable atmospheres.
-              </p>
-              <p>
-                Rooted in India&apos;s timeless royal hospitality and crafted with
-                contemporary precision, we transform venues into sensory
-                landmarks—ensuring every celebration lingers in memory long
-                after the final toast.
-              </p>
+          <div className="mt-12 text-center">
+            <Link
+              href="/why-choose-us"
+              className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.24em] text-royal border-b border-gold pb-1.5 hover:text-gold-text transition-colors"
+            >
+              <span>Why Choose Us</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 5: Dark Charcoal Gallery & Occasions Grid */}
+      <section className="bg-charcoal text-cream py-24 md:py-28 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
+            <div>
+              <p className="eyebrow-light">Gallery</p>
+              <h2 className="mt-3 font-display text-4xl md:text-5xl text-cream leading-[1.08]">
+                Moments in Fragrance
+              </h2>
             </div>
-            <div className="mt-8">
-              <Link href="/about-us" className="btn-dark-outline">
-                Our Story
+            <Link
+              href="/gallery"
+              className="inline-flex items-center gap-2 text-[11px] font-normal uppercase tracking-[0.24em] text-cream border-b border-gold pb-1.5 hover:text-gold transition-colors self-start sm:self-auto"
+            >
+              <span>View Gallery</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {SHOWCASE_CARDS.map((item, idx) => (
+              <Reveal key={item.title} delay={idx * 70}>
+                <Link href="/gallery" className="group block">
+                  <div className="relative aspect-[3/4] w-full overflow-hidden bg-royal/20">
+                    <Image
+                      src={item.imageUrl}
+                      alt={item.title}
+                      fill
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    />
+                  </div>
+                  <h3 className="mt-4 font-display text-2xl text-cream group-hover:text-gold transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1 text-xs text-ivory/65 font-light">
+                    {item.subtitle}
+                  </p>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 6: Our Fragrance Experiences + Fragrance Collection (4-col & 5-col top-bordered grids) */}
+      <section className="bg-cream py-20 md:py-28 px-6">
+        <div className="max-w-7xl mx-auto space-y-24">
+          {/* Our Fragrance Experiences */}
+          <div>
+            <Reveal className="text-center max-w-2xl mx-auto">
+              <p className="eyebrow">Our Fragrance Experiences</p>
+              <h2 className="mt-3 font-display text-4xl md:text-[3.25rem] text-royal leading-[1.08]">
+                Our Fragrance Experiences
+              </h2>
+            </Reveal>
+
+            <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              {ENVIRONMENTS.map((env, idx) => (
+                <Reveal
+                  key={env.num}
+                  delay={idx * 80}
+                  className="border-t border-royal/15 pt-6"
+                >
+                  <span className="text-xs tracking-[0.2em] text-gold-text">
+                    {env.num}
+                  </span>
+                  <h3 className="mt-3 font-display text-2xl text-royal">
+                    {env.title}
+                  </h3>
+                  <p className="mt-3 text-sm text-charcoal/75 font-light leading-relaxed">
+                    {env.description}
+                  </p>
+                </Reveal>
+              ))}
+            </div>
+
+            <div className="mt-12 text-center">
+              <Link
+                href="/fragrance-experiences"
+                className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.24em] text-royal border-b border-gold pb-1.5 hover:text-gold-text transition-colors"
+              >
+                <span>Explore Experiences</span>
+                <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
           </div>
-        </Reveal>
-      </section>
 
-      {/* 3. Our Signature Experiences (Ivory background, stretched card link) */}
-      <section className="bg-ivory/55 section-band border-y border-gold/25">
-        <div className="max-w-[1280px] mx-auto">
-          <SectionHeader
-            eyebrow="Signature Experiences"
-            title="Crafted for Every Occasion"
-            subtitle="Thoughtfully designed fragrance atmospheres for India's most cherished gatherings."
-          />
+          {/* Fragrance Collection */}
+          <div className="border-t border-royal/15 pt-20">
+            <Reveal className="text-center max-w-2xl mx-auto">
+              <p className="eyebrow">Fragrance Collection</p>
+              <h2 className="mt-3 font-display text-4xl md:text-[3.25rem] text-royal leading-[1.08]">
+                Fragrance Collection
+              </h2>
+            </Reveal>
 
-          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {services.slice(0, 4).map((service, idx) => (
-              <Reveal key={service.id} delay={idx * 90} className="h-full">
-                <article className="jharokha-card group relative flex flex-col p-4 h-full">
-                <div className="relative w-full aspect-[4/5] overflow-hidden bg-ivory">
-                  <Image
-                    src={service.imageUrl}
-                    alt={service.title}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  />
-                </div>
-                <div className="pt-6 pb-2 px-2 flex-1 flex flex-col text-center">
-                  <h3 className="font-display text-2xl text-royal">
-                    {service.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm text-charcoal/80 leading-relaxed flex-1">
-                    {service.shortDescription}
-                  </p>
-                  <div className="mt-5">
-                    <Link
-                      href={`/our-services#${service.slug}`}
-                      className="link-gold inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.16em] text-gold-text pb-1 after:absolute after:inset-0"
-                    >
-                      <span>Discover More</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
-                </div>
-                </article>
-              </Reveal>
-            ))}
+            <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
+              {FRAGRANCE_FAMILIES.map((fam, idx) => (
+                <Reveal key={fam.num} delay={idx * 70}>
+                  <Link
+                    href={`/fragrance-collection?family=${encodeURIComponent(
+                      fam.name
+                    )}`}
+                    className="block border-t border-royal/15 pt-6 group hover:border-gold transition-colors"
+                  >
+                    <span className="text-xs tracking-[0.2em] text-gold-text">
+                      {fam.num}
+                    </span>
+                    <h3 className="mt-3 font-display text-2xl text-royal group-hover:text-gold-text transition-colors">
+                      {fam.name}
+                    </h3>
+                    <p className="mt-2 text-xs uppercase tracking-[0.12em] text-gold-text font-medium">
+                      {fam.notes}
+                    </p>
+                    <p className="mt-2.5 text-xs text-charcoal/75 font-light leading-relaxed">
+                      {fam.description}
+                    </p>
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+
+            <div className="mt-12 text-center">
+              <Link
+                href="/fragrance-collection"
+                className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.24em] text-royal border-b border-gold pb-1.5 hover:text-gold-text transition-colors"
+              >
+                <span>Explore Fragrance Collection</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 4. Our Fragrance Experiences (Dark Charcoal band) */}
-      <section className="bg-charcoal text-cream section-band section-jaali">
-        <div className="relative z-10 max-w-[1280px] mx-auto">
-          <SectionHeader
-            eyebrow="Atmospheric Design"
-            title="Our Fragrance Experiences"
-            subtitle="Discover how thoughtfully curated scent transforms every threshold and gathering space."
-            light
-          />
-
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {ENVIRONMENT_HIGHLIGHTS.map((item, idx) => (
-              <Reveal key={item.title} delay={idx * 90} className="h-full">
-                <div className="h-full border border-gold/35 bg-royal/25 p-7 flex flex-col justify-between hover:border-gold transition-colors rounded-[2px]">
-                <div>
-                  <span className="font-accent italic text-lg text-gold">
-                    0{idx + 1}
-                  </span>
-                  <h3 className="mt-2 font-display text-2xl text-cream">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 text-sm text-ivory/85 leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-                <div className="mt-6 pt-4 border-t border-gold/25 flex items-center gap-2 text-xs tracking-[0.16em] text-gold uppercase">
-                  <Sparkles className="h-3.5 w-3.5" />
-                  <span>Bespoke Zoning</span>
-                </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-
-          <div className="mt-12 text-center">
-            <Link href="/fragrance-experiences" className="btn-royal">
-              Explore Experiences
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Fragrance Collection (Cream background) */}
-      <section className="bg-cream section-band">
-        <div className="max-w-[1280px] mx-auto">
-          <SectionHeader
-            eyebrow="Fragrance Collection"
-            title="Five Signature Scent Families"
-            subtitle="From sacred Indian florals to opulent oud and crisp contemporary greens."
-          />
-
-          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
-            {FRAGRANCE_FAMILIES.map(({ name, notes, description, Icon }, idx) => (
-              <Reveal key={name} delay={idx * 80} className="h-full">
-                <Link
-                  href={`/fragrance-collection?family=${encodeURIComponent(name)}`}
-                  className="jharokha-card p-6 text-center flex flex-col items-center group h-full"
-                >
-                <div className="h-12 w-12 rounded-full border border-gold flex items-center justify-center text-royal group-hover:bg-gold group-hover:text-charcoal transition-colors">
-                  <Icon className="h-5 w-5" strokeWidth={1.5} />
-                </div>
-                <h3 className="mt-4 font-display text-2xl text-royal">
-                  {name}
-                </h3>
-                <p className="mt-1 text-xs uppercase tracking-[0.14em] text-gold-text font-medium">
-                  {notes}
-                </p>
-                <p className="mt-3 text-sm text-charcoal/80 leading-relaxed">
-                  {description}
-                </p>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-
-          <div className="mt-12 text-center">
-            <Link href="/fragrance-collection" className="btn-dark-outline">
-              Explore Fragrance Collection
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Why MEHKAM LUXE (Ivory background) */}
-      <section className="bg-ivory/55 section-band border-t border-gold/25">
-        <div className="max-w-[1280px] mx-auto">
-          <SectionHeader
-            eyebrow="Why MEHKAM LUXE"
-            title="The Art of Atmosphere"
-          />
-
-          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {WHY_FEATURES.map(({ title, description, Icon }, idx) => (
-              <Reveal key={title} delay={idx * 90}>
-                <div className="text-center px-3">
-                <div className="mx-auto h-14 w-14 rounded-full border border-gold flex items-center justify-center text-royal bg-cream">
-                  <Icon className="h-6 w-6" strokeWidth={1.5} />
-                </div>
-                <h3 className="mt-5 font-display text-2xl text-royal">
-                  {title}
-                </h3>
-                <p className="mt-2.5 text-sm text-charcoal/85 leading-relaxed">
-                  {description}
-                </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-
-          <div className="mt-12 text-center">
-            <Link href="/why-choose-us" className="btn-dark-outline">
-              Why Choose Us
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 7. Gallery Preview (Cream background) */}
-      <section className="bg-cream section-band border-t border-gold/25">
-        <div className="max-w-[1280px] mx-auto">
-          <SectionHeader
-            eyebrow="Gallery"
-            title="Moments in Fragrance"
-            subtitle="Selected celebrations and discreet fragrance installations."
-          />
-
-          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {previewGallery.map((item, idx) => (
-              <Reveal key={item.id} delay={idx * 90}>
-                <Link
-                  href="/gallery"
-                  className="block group relative aspect-[3/4] overflow-hidden border border-gold/35 bg-charcoal rounded-[2px]"
-                >
-                <Image
-                  src={item.mediaUrl}
-                  alt={item.title}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-transparent to-transparent" />
-                <div className="absolute bottom-0 inset-x-0 p-5 text-cream">
-                  <p className="text-[11px] uppercase tracking-[0.18em] text-gold">
-                    {item.category}
-                  </p>
-                  <h3 className="mt-1 font-display text-xl">{item.title}</h3>
-                </div>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-
-          <div className="mt-12 text-center">
-            <Link href="/gallery" className="btn-dark-outline">
-              View Gallery
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 8. Final CTA */}
+      {/* Section 7: Bottom Warm Ivory Horizontal CTA Band */}
       <PreFooterCTA />
     </PublicShell>
   );
