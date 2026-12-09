@@ -76,24 +76,28 @@ const ENVIRONMENTS = [
     title: "Wedding Entrances",
     description:
       "Greet guests with an inviting veil of Indian florals and warm woods from the first step.",
+    imageUrl: "/images/wedding-entrances.jpg",
   },
   {
     num: "02",
     title: "Reception Areas",
     description:
       "Refined evening compositions calibrated to linger gracefully across grand halls and lounges.",
+    imageUrl: "/images/space-hotels.jpg",
   },
   {
     num: "03",
     title: "Celebration Venues",
     description:
       "Harmonious scent layering tailored for open-air courtyards, mandaps, and heritage spaces.",
+    imageUrl: "/images/celebration-menu.jpg",
   },
   {
     num: "04",
     title: "Corporate Spaces",
     description:
       "Crisp, contemporary atmospheres crafted for conferences, launches, and executive gatherings.",
+    imageUrl: "/images/space-offices.jpg",
   },
 ];
 
@@ -104,6 +108,7 @@ const FRAGRANCE_FAMILIES = [
     notes: "Rose, Jasmine, Lavender",
     description:
       "Soft, romantic petals curated for mandaps, welcome foyers, and daytime celebrations.",
+    imageUrl: "/images/fragrance-floral.jpg",
   },
   {
     num: "02",
@@ -111,6 +116,7 @@ const FRAGRANCE_FAMILIES = [
     notes: "Sandalwood, Cedarwood",
     description:
       "Grounding, regal warmth suited for heritage halls, lounges, and executive spaces.",
+    imageUrl: "/images/fragrance-woody.jpg",
   },
   {
     num: "03",
@@ -118,6 +124,7 @@ const FRAGRANCE_FAMILIES = [
     notes: "Oud, Amber, Musk",
     description:
       "Opulent evening depth designed for receptions, sangeets, and festive galas.",
+    imageUrl: "/images/fragrance-oriental.jpg",
   },
   {
     num: "04",
@@ -125,6 +132,7 @@ const FRAGRANCE_FAMILIES = [
     notes: "Citrus, Green Tea, Aquatic",
     description:
       "Crisp, uplifting clarity ideal for corporate summits, showrooms, and day events.",
+    imageUrl: "/images/fragrance-fresh.jpg",
   },
   {
     num: "05",
@@ -132,6 +140,7 @@ const FRAGRANCE_FAMILIES = [
     notes: "Vanilla, Caramel, Warm Spices",
     description:
       "Inviting celebratory warmth for private soirées and intimate winter gatherings.",
+    imageUrl: "/images/fragrance-sweet.jpg",
   },
 ];
 
@@ -359,92 +368,137 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Section 6: Our Fragrance Experiences + Fragrance Collection (4-col & 5-col top-bordered grids) */}
+      {/* Section 6: Our Fragrance Experiences + Fragrance Collection */}
       <section className="bg-cream py-20 md:py-28 px-6">
         <div className="max-w-7xl mx-auto space-y-24">
           {/* Our Fragrance Experiences */}
           <div>
-            <Reveal className="text-center max-w-2xl mx-auto">
-              <p className="eyebrow">Curated Environments</p>
-              <h2 className="mt-3 font-display text-4xl md:text-[3.25rem] text-royal leading-[1.08] tracking-[-0.015em]">
-                Our Fragrance Experiences
-              </h2>
-            </Reveal>
-
-            <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-              {ENVIRONMENTS.map((env, idx) => (
-                <Reveal
-                  key={env.num}
-                  delay={idx * 80}
-                  className="border-t border-royal/15 pt-6"
-                >
-                  <span className="text-xs tabular-nums tracking-[0.2em] text-gold-text">
-                    {env.num}
-                  </span>
-                  <h3 className="mt-3 font-display text-2xl text-royal">
-                    {env.title}
-                  </h3>
-                  <p className="mt-3 text-sm text-charcoal/75 font-normal leading-relaxed">
-                    {env.description}
-                  </p>
-                </Reveal>
-              ))}
-            </div>
-
-            <div className="mt-12 text-center">
+            <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+              <div className="max-w-2xl">
+                <p className="eyebrow">Curated Environments</p>
+                <h2 className="mt-3 font-display text-4xl md:text-[3.25rem] text-royal leading-[1.08] tracking-[-0.015em]">
+                  Our Fragrance Experiences
+                </h2>
+                <p className="mt-4 text-[15px] text-charcoal/75 font-normal leading-relaxed max-w-xl">
+                  Every architectural zone carries its own rhythm and guest
+                  flow. Our scent compositions are calibrated to each threshold.
+                </p>
+              </div>
               <Link
                 href="/fragrance-experiences"
-                className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.24em] text-royal border-b border-gold pb-1.5 hover:text-gold-text transition-colors"
+                className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.24em] text-royal border-b border-gold pb-1.5 hover:text-gold-text transition-colors self-start md:self-auto"
               >
                 <span>Explore Experiences</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
+            </Reveal>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {ENVIRONMENTS.map((env, idx) => (
+                <Reveal key={env.num} delay={idx * 80}>
+                  <Link
+                    href="/fragrance-experiences"
+                    className="group grid grid-cols-1 sm:grid-cols-5 h-full bg-ivory/45 border border-royal/15 hover:border-gold/80 transition-all duration-500 overflow-hidden"
+                  >
+                    <div className="relative sm:col-span-2 min-h-[160px] sm:min-h-[230px] overflow-hidden bg-charcoal/10">
+                      <Image
+                        src={env.imageUrl}
+                        alt={env.title}
+                        fill
+                        className="object-cover transition-transform duration-700 ease-out"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 40vw, 22vw"
+                      />
+                      <div
+                        className="absolute inset-0 bg-gradient-to-t from-charcoal/40 via-transparent to-transparent"
+                        aria-hidden="true"
+                      />
+                    </div>
+
+                    <div className="sm:col-span-3 flex flex-col justify-between p-5 sm:p-6">
+                      <div>
+                        <h3 className="font-display text-2xl sm:text-[1.65rem] font-medium text-royal group-hover:text-gold-text transition-colors duration-300 leading-tight">
+                          {env.title}
+                        </h3>
+                        <p className="mt-2 text-sm text-charcoal/75 font-normal leading-relaxed">
+                          {env.description}
+                        </p>
+                      </div>
+                      <div className="mt-4 pt-3 border-t border-royal/10 flex items-center justify-between text-[10.5px] uppercase tracking-[0.22em] text-royal/80 group-hover:text-gold-text transition-colors">
+                        <span>Discover Space</span>
+                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </div>
+                    </div>
+                  </Link>
+                </Reveal>
+              ))}
             </div>
           </div>
 
           {/* Fragrance Collection */}
           <div className="border-t border-royal/15 pt-20">
-            <Reveal className="text-center max-w-2xl mx-auto">
-              <p className="eyebrow">Olfactory Families</p>
-              <h2 className="mt-3 font-display text-4xl md:text-[3.25rem] text-royal leading-[1.08] tracking-[-0.015em]">
-                Fragrance Collection
-              </h2>
+            <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+              <div className="max-w-2xl">
+                <p className="eyebrow">Olfactory Families</p>
+                <h2 className="mt-3 font-display text-4xl md:text-[3.25rem] text-royal leading-[1.08] tracking-[-0.015em]">
+                  Fragrance Collection
+                </h2>
+                <p className="mt-4 text-[15px] text-charcoal/75 font-normal leading-relaxed max-w-xl">
+                  Five signature olfactory families composed with pure
+                  botanicals, aged woods, and warm resins.
+                </p>
+              </div>
+              <Link
+                href="/fragrance-collection"
+                className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.24em] text-royal border-b border-gold pb-1.5 hover:text-gold-text transition-colors self-start md:self-auto"
+              >
+                <span>Explore Fragrance Collection</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
             </Reveal>
 
-            <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
               {FRAGRANCE_FAMILIES.map((fam, idx) => (
                 <Reveal key={fam.num} delay={idx * 70}>
                   <Link
                     href={`/fragrance-collection?family=${encodeURIComponent(
                       fam.name
                     )}`}
-                    className="block border-t border-royal/15 pt-6 group hover:border-gold transition-colors duration-300"
+                    className="group flex flex-col h-full bg-ivory/40 border border-royal/15 hover:border-gold/80 transition-all duration-500"
                   >
-                    <span className="text-xs tabular-nums tracking-[0.2em] text-gold-text">
-                      {fam.num}
-                    </span>
-                    <h3 className="mt-3 font-display text-2xl text-royal group-hover:text-gold-text transition-colors duration-300">
-                      {fam.name}
-                    </h3>
-                    <p className="mt-2 text-[11px] uppercase tracking-[0.14em] text-gold-text font-medium">
-                      {fam.notes}
-                    </p>
-                    <p className="mt-2.5 text-xs text-charcoal/75 font-normal leading-relaxed">
-                      {fam.description}
-                    </p>
+                    <div className="relative aspect-[3/4] w-full overflow-hidden bg-charcoal/10">
+                      <Image
+                        src={fam.imageUrl}
+                        alt={`${fam.name} fragrance family`}
+                        fill
+                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
+                      />
+                      <div
+                        className="absolute inset-0 bg-gradient-to-t from-charcoal/60 via-transparent to-transparent"
+                        aria-hidden="true"
+                      />
+                      <p className="absolute bottom-3 left-3 right-3 text-[10.5px] uppercase tracking-[0.16em] text-ivory/95 font-medium">
+                        {fam.notes}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-col flex-1 justify-between p-5">
+                      <div>
+                        <h3 className="font-display text-2xl font-medium text-royal group-hover:text-gold-text transition-colors duration-300">
+                          {fam.name}
+                        </h3>
+                        <p className="mt-2 text-xs text-charcoal/75 font-normal leading-relaxed">
+                          {fam.description}
+                        </p>
+                      </div>
+                      <div className="mt-5 pt-3 border-t border-royal/10 flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-royal/80 group-hover:text-gold-text transition-colors">
+                        <span>Explore Family</span>
+                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </div>
+                    </div>
                   </Link>
                 </Reveal>
               ))}
-            </div>
-
-            <div className="mt-12 text-center">
-              <Link
-                href="/fragrance-collection"
-                className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.24em] text-royal border-b border-gold pb-1.5 hover:text-gold-text transition-colors"
-              >
-                <span>Explore Fragrance Collection</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
             </div>
           </div>
         </div>
