@@ -87,12 +87,15 @@
     color: var(--deep-charcoal);
     line-height: 1.7;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
   h1, h2, h3, h4 {
     font-family: var(--font-cormorant), Georgia, serif;
     font-weight: 500;
-    line-height: 1.1;
-    letter-spacing: 0.01em;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
   }
   :focus-visible {
     outline: 2px solid var(--royal-brown);
@@ -167,23 +170,23 @@
 }
 
 .eyebrow {
-  font-family: var(--font-montserrat), system-ui, sans-serif;
-  font-size: 0.72rem;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
   font-weight: 500;
   line-height: 1.2;
   text-transform: uppercase;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.26em;
   color: var(--gold-text);
 }
 
 .eyebrow-light {
-  font-family: var(--font-montserrat), system-ui, sans-serif;
-  font-size: 0.72rem;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
   font-weight: 500;
   line-height: 1.2;
   text-transform: uppercase;
-  letter-spacing: 0.22em;
-  color: var(--antique-gold);
+  letter-spacing: 0.26em;
+  color: var(--gold-light);
 }
 
 /* Sharp Rectangular Royal Buttons (0px radius, 0.4s transitions) */

@@ -29,7 +29,7 @@ const SHOWCASE_CARDS = [
   {
     title: "Corporate Events",
     subtitle: "Conferences, launches and exhibitions.",
-    imageUrl: "/images/pexels-reiez-35042459.jpg",
+    imageUrl: "/images/corporate-event.jpg",
   },
   {
     title: "Festivals & Celebrations",
@@ -148,19 +148,23 @@ export default async function HomePage() {
           fallbackAlt="Luxury architectural corporate and hospitality venue"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-r from-charcoal/85 via-charcoal/55 to-charcoal/30"
+          className="absolute inset-0 bg-gradient-to-r from-charcoal/80 via-charcoal/45 to-charcoal/20"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-transparent to-charcoal/30"
           aria-hidden="true"
         />
 
         <div className="relative z-10 max-w-7xl w-full mx-auto px-6 py-20 md:py-24 my-auto animate-rise">
-          <p className="text-[11px] font-normal uppercase tracking-[0.3em] text-gold-light mb-5">
+          <p className="text-[11px] font-medium uppercase tracking-[0.32em] text-gold-light mb-5">
             Luxury Fragrance House · India
           </p>
-          <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.04] tracking-[-0.01em] max-w-3xl text-cream">
+          <h1 className="font-display text-5xl sm:text-6xl lg:text-[4.75rem] font-medium leading-[1.03] tracking-[-0.02em] max-w-3xl text-cream">
             Where Royal Traditions Meet the Art of{" "}
-            <em className="italic text-cream">Fragrance.</em>
+            <em className="italic font-normal text-gold-light">Fragrance.</em>
           </h1>
-          <p className="mt-6 text-lg font-medium leading-relaxed max-w-lg text-cream/90">
+          <p className="mt-6 text-base sm:text-[17px] font-normal leading-[1.65] max-w-lg text-cream/85">
             Creating extraordinary fragrance experiences for weddings,
             celebrations and special occasions.
           </p>
@@ -194,11 +198,11 @@ export default async function HomePage() {
       <section className="bg-cream py-20 md:py-28 px-6">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <Reveal className="lg:col-span-4">
-            <p className="eyebrow">Signature Experiences</p>
-            <h2 className="mt-3 font-display text-4xl md:text-5xl text-royal leading-[1.05]">
+            <p className="eyebrow">Bespoke Services</p>
+            <h2 className="mt-3 font-display text-4xl md:text-5xl text-royal leading-[1.05] tracking-[-0.015em]">
               Our Signature Experiences
             </h2>
-            <p className="mt-5 text-sm md:text-base text-charcoal/80 font-light leading-relaxed">
+            <p className="mt-5 text-[15px] text-charcoal/75 font-normal leading-[1.7]">
               MEHKAM LUXE is a luxury event fragrance experience company that
               brings together carefully selected fragrances and modern fragrance
               diffusion solutions to create memorable atmospheres.
@@ -210,15 +214,15 @@ export default async function HomePage() {
               <Reveal key={service.id} delay={idx * 70}>
                 <Link
                   href={`/our-services#${service.slug}`}
-                  className="group grid grid-cols-1 sm:grid-cols-[3.5rem_1fr_1.3fr_auto] gap-4 sm:gap-6 py-8 border-b border-royal/15 items-start transition-colors hover:bg-ivory/35 px-2 -mx-2"
+                  className="group grid grid-cols-1 sm:grid-cols-[3.5rem_1fr_1.3fr_auto] gap-4 sm:gap-6 py-8 border-b border-royal/15 items-start transition-colors duration-300 hover:bg-ivory/40 px-3 -mx-3"
                 >
-                  <span className="font-sans text-xs tracking-[0.2em] text-gold-text pt-1">
+                  <span className="font-sans text-xs tabular-nums tracking-[0.2em] text-gold-text pt-1.5">
                     0{idx + 1}
                   </span>
-                  <h3 className="font-display text-2xl text-royal group-hover:text-gold-text transition-colors">
+                  <h3 className="font-display text-2xl font-medium text-royal group-hover:text-gold-text transition-colors duration-300">
                     {service.title}
                   </h3>
-                  <p className="text-sm text-charcoal/75 font-light leading-relaxed">
+                  <p className="text-sm text-charcoal/75 font-normal leading-relaxed">
                     {service.shortDescription}
                   </p>
                   <span className="inline-flex items-center gap-1 text-xs uppercase tracking-[0.2em] text-royal group-hover:text-gold-text transition-colors pt-1">
@@ -239,7 +243,7 @@ export default async function HomePage() {
             src="/images/Gilded Fragrance Boutique Showroom.png"
             alt="The Essence of MEHKAM LUXE"
             fill
-            className="object-cover opacity-80"
+            className="object-cover"
             sizes="(max-width: 1024px) 100vw, 50vw"
           />
         </div>
@@ -247,10 +251,10 @@ export default async function HomePage() {
         <div className="bg-ivory/75 flex items-center px-8 sm:px-14 lg:px-20 py-16 md:py-24">
           <Reveal className="max-w-lg">
             <p className="eyebrow">Brand Introduction</p>
-            <h2 className="mt-4 font-display text-4xl md:text-5xl text-royal leading-[1.06]">
+            <h2 className="mt-4 font-display text-4xl md:text-5xl text-royal leading-[1.06] tracking-[-0.015em]">
               The Essence of MEHKAM LUXE
             </h2>
-            <p className="mt-6 text-sm md:text-base text-charcoal/85 font-light leading-relaxed">
+            <p className="mt-6 text-[15px] text-charcoal/80 font-normal leading-[1.7]">
               MEHKAM LUXE is a luxury event fragrance experience company that
               brings together carefully selected fragrances and modern fragrance
               diffusion solutions to create memorable atmospheres.
@@ -281,13 +285,13 @@ export default async function HomePage() {
           <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-royal/15 border-y border-royal/15">
             {WHY_FEATURES.map((item, idx) => (
               <Reveal key={item.num} delay={idx * 80} className="p-8 lg:px-10">
-                <span className="text-xs tracking-[0.2em] text-gold-text">
+                <span className="text-xs tabular-nums tracking-[0.2em] text-gold-text">
                   {item.num}
                 </span>
                 <h3 className="mt-4 font-display text-2xl text-royal">
                   {item.title}
                 </h3>
-                <p className="mt-3 text-sm text-charcoal/75 font-light leading-relaxed">
+                <p className="mt-3 text-sm text-charcoal/75 font-normal leading-relaxed">
                   {item.description}
                 </p>
               </Reveal>
@@ -329,19 +333,23 @@ export default async function HomePage() {
             {SHOWCASE_CARDS.map((item, idx) => (
               <Reveal key={item.title} delay={idx * 70}>
                 <Link href="/gallery" className="group block">
-                  <div className="relative aspect-[3/4] w-full overflow-hidden bg-royal/20">
+                  <div className="relative aspect-[3/4] w-full overflow-hidden bg-royal/20 ring-1 ring-inset ring-cream/10">
                     <Image
                       src={item.imageUrl}
                       alt={item.title}
                       fill
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     />
+                    <div
+                      className="absolute inset-0 bg-gradient-to-t from-charcoal/40 via-transparent to-transparent pointer-events-none"
+                      aria-hidden="true"
+                    />
                   </div>
-                  <h3 className="mt-4 font-display text-2xl text-cream group-hover:text-gold transition-colors">
+                  <h3 className="mt-4 font-display text-2xl font-medium text-cream group-hover:text-gold-light transition-colors duration-300">
                     {item.title}
                   </h3>
-                  <p className="mt-1 text-xs text-ivory/65 font-light">
+                  <p className="mt-1 text-xs text-ivory/70 font-normal">
                     {item.subtitle}
                   </p>
                 </Link>
@@ -357,8 +365,8 @@ export default async function HomePage() {
           {/* Our Fragrance Experiences */}
           <div>
             <Reveal className="text-center max-w-2xl mx-auto">
-              <p className="eyebrow">Our Fragrance Experiences</p>
-              <h2 className="mt-3 font-display text-4xl md:text-[3.25rem] text-royal leading-[1.08]">
+              <p className="eyebrow">Curated Environments</p>
+              <h2 className="mt-3 font-display text-4xl md:text-[3.25rem] text-royal leading-[1.08] tracking-[-0.015em]">
                 Our Fragrance Experiences
               </h2>
             </Reveal>
@@ -370,13 +378,13 @@ export default async function HomePage() {
                   delay={idx * 80}
                   className="border-t border-royal/15 pt-6"
                 >
-                  <span className="text-xs tracking-[0.2em] text-gold-text">
+                  <span className="text-xs tabular-nums tracking-[0.2em] text-gold-text">
                     {env.num}
                   </span>
                   <h3 className="mt-3 font-display text-2xl text-royal">
                     {env.title}
                   </h3>
-                  <p className="mt-3 text-sm text-charcoal/75 font-light leading-relaxed">
+                  <p className="mt-3 text-sm text-charcoal/75 font-normal leading-relaxed">
                     {env.description}
                   </p>
                 </Reveal>
@@ -397,8 +405,8 @@ export default async function HomePage() {
           {/* Fragrance Collection */}
           <div className="border-t border-royal/15 pt-20">
             <Reveal className="text-center max-w-2xl mx-auto">
-              <p className="eyebrow">Fragrance Collection</p>
-              <h2 className="mt-3 font-display text-4xl md:text-[3.25rem] text-royal leading-[1.08]">
+              <p className="eyebrow">Olfactory Families</p>
+              <h2 className="mt-3 font-display text-4xl md:text-[3.25rem] text-royal leading-[1.08] tracking-[-0.015em]">
                 Fragrance Collection
               </h2>
             </Reveal>
@@ -410,18 +418,18 @@ export default async function HomePage() {
                     href={`/fragrance-collection?family=${encodeURIComponent(
                       fam.name
                     )}`}
-                    className="block border-t border-royal/15 pt-6 group hover:border-gold transition-colors"
+                    className="block border-t border-royal/15 pt-6 group hover:border-gold transition-colors duration-300"
                   >
-                    <span className="text-xs tracking-[0.2em] text-gold-text">
+                    <span className="text-xs tabular-nums tracking-[0.2em] text-gold-text">
                       {fam.num}
                     </span>
-                    <h3 className="mt-3 font-display text-2xl text-royal group-hover:text-gold-text transition-colors">
+                    <h3 className="mt-3 font-display text-2xl text-royal group-hover:text-gold-text transition-colors duration-300">
                       {fam.name}
                     </h3>
-                    <p className="mt-2 text-xs uppercase tracking-[0.12em] text-gold-text font-medium">
+                    <p className="mt-2 text-[11px] uppercase tracking-[0.14em] text-gold-text font-medium">
                       {fam.notes}
                     </p>
-                    <p className="mt-2.5 text-xs text-charcoal/75 font-light leading-relaxed">
+                    <p className="mt-2.5 text-xs text-charcoal/75 font-normal leading-relaxed">
                       {fam.description}
                     </p>
                   </Link>

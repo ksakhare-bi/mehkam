@@ -44,7 +44,7 @@ export function HeroBackgroundVideo({
       preload="auto"
       aria-hidden="true"
       onError={() => setHasError(true)}
-      className="absolute inset-0 h-full w-full object-cover opacity-60"
+      className="absolute inset-0 h-full w-full object-cover opacity-75"
     />
   );
 }
