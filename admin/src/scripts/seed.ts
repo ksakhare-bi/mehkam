@@ -57,10 +57,11 @@ async function seed() {
     );
   }
 
-  const galleryCount = await GalleryItemModel.countDocuments();
-  if (galleryCount === 0) {
-    await GalleryItemModel.insertMany(
-      DEFAULT_GALLERY.map((g, idx) => ({
+  for (let i = 0; i < DEFAULT_GALLERY.length; i++) {
+    const g = DEFAULT_GALLERY[i];
+    await GalleryItemModel.findOneAndUpdate(
+      { title: g.title },
+      {
         title: g.title,
         category: g.category,
         mediaType: g.mediaType,
@@ -69,8 +70,9 @@ async function seed() {
         caption: g.caption,
         location: g.location,
         isInstagramFeatured: g.isInstagramFeatured,
-        order: idx + 1,
-      }))
+        order: i + 1,
+      },
+      { upsert: true }
     );
   }
 

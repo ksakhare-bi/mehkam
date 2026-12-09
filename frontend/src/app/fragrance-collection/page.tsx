@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: "Fragrance Collection",
   description:
     "Explore our curated Floral, Woody, Oriental, Fresh, and Sweet fragrance families designed for unforgettable event atmospheres.",
+  alternates: { canonical: "/fragrance-collection" },
 };
 
 export default async function FragranceCollectionPage({
@@ -34,8 +35,8 @@ export default async function FragranceCollectionPage({
         imageUrl={HERO_FALLBACK_IMAGES.collectionHero}
       />
 
-      <section className="jali-bg-light py-20 md:py-28 px-6">
-        <div className="max-w-7xl mx-auto">
+      <section className="bg-cream section-band">
+        <div className="max-w-[1280px] mx-auto">
           <SectionHeader
             eyebrow="Curated Profiles"
             title="Explore by Fragrance Family"

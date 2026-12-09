@@ -10,20 +10,15 @@
   --color-ivory: #E9DCC5;
   --color-cream: #F5EEE4;
   --color-gold: #B18B58;
+  --color-gold-light: #D2B48A;
+  --color-gold-deep: #8E6B3E;
+  --color-gold-text: #7A5A2E;
   --color-royal: #553A2D;
   --color-charcoal: #29231F;
   --font-sans: var(--font-montserrat), system-ui, sans-serif;
   --font-display: var(--font-cormorant), Georgia, serif;
   --font-accent: var(--font-playfair), Georgia, serif;
   --font-heading: var(--font-cormorant), Georgia, serif;
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -40,18 +35,23 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
 }
 
 :root {
   --royal-ivory: #E9DCC5;
   --warm-cream: #F5EEE4;
   --antique-gold: #B18B58;
+  --gold-light: #D2B48A;
+  --gold-deep: #8E6B3E;
+  --gold-text: #7A5A2E;
   --royal-brown: #553A2D;
   --deep-charcoal: #29231F;
+  --ease-royal: cubic-bezier(0.22, 1, 0.36, 1);
+  --section-y: 6rem;
 
   --background: #F5EEE4;
   --foreground: #29231F;
@@ -59,119 +59,173 @@
   --card-foreground: #29231F;
   --popover: #F5EEE4;
   --popover-foreground: #29231F;
-  --primary: #553A2D;
-  --primary-foreground: #F5EEE4;
+  --primary: #B18B58;
+  --primary-foreground: #29231F;
   --secondary: #E9DCC5;
   --secondary-foreground: #29231F;
   --muted: #E9DCC5;
-  --muted-foreground: #5c4d42;
+  --muted-foreground: #553A2D;
   --accent: #B18B58;
-  --accent-foreground: #F5EEE4;
+  --accent-foreground: #29231F;
   --destructive: #991b1b;
-  --border: rgba(177, 139, 88, 0.35);
-  --input: rgba(177, 139, 88, 0.4);
-  --ring: #B18B58;
-  --radius: 0.25rem;
-  --sidebar: #29231F;
-  --sidebar-foreground: #F5EEE4;
-  --sidebar-primary: #B18B58;
-  --sidebar-primary-foreground: #29231F;
-  --sidebar-accent: #553A2D;
-  --sidebar-accent-foreground: #F5EEE4;
-  --sidebar-border: rgba(177, 139, 88, 0.25);
-  --sidebar-ring: #B18B58;
+  --border: rgba(177, 139, 88, 0.4);
+  --input: rgba(177, 139, 88, 0.45);
+  --ring: #553A2D;
+  --radius: 2px;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --section-y: 4rem;
+  }
+}
+@media (max-width: 640px) {
+  :root {
+    --section-y: 3rem;
+  }
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
   html {
     scroll-behavior: smooth;
-    @apply font-sans;
+    font-family: var(--font-montserrat), system-ui, sans-serif;
+    font-size: 16px;
   }
   body {
     background-color: var(--warm-cream);
     color: var(--deep-charcoal);
+    line-height: 1.7;
     overflow-x: hidden;
   }
   h1, h2, h3, h4 {
-    font-family: var(--font-display);
-    font-weight: 500;
-    letter-spacing: 0.01em;
+    font-family: var(--font-cormorant), Georgia, serif;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--royal-brown);
+    outline-offset: 2px;
   }
 }
 
-/* Signature Mughal Arch Frame */
-.arch-frame {
-  position: relative;
-  border-radius: 999px 999px 0 0;
+/* Balanced Full-Presence Section Rhythm */
+.section-band {
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5rem 1.5rem;
 }
-.arch-frame::before {
+.section-band > * {
+  width: 100%;
+}
+@media (min-width: 768px) {
+  .section-band {
+    min-height: 82vh;
+    padding: 7rem 3rem;
+  }
+}
+
+/* Balanced Fluid Typography Scale */
+.heading-h1 {
+  font-size: clamp(2.75rem, 5.5vw + 1rem, 5.75rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+.heading-h2 {
+  font-size: clamp(2.125rem, 3.5vw + 1rem, 3.75rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+/* Accessible Eyebrow Label on Cream / Ivory */
+.eyebrow {
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--gold-text);
+}
+
+/* Eyebrow on Dark Charcoal / Royal Brown (Antique Gold passes AA on Charcoal) */
+.eyebrow-light {
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--antique-gold);
+}
+
+/* Double Hairline Gold Border for Featured Cards & CTA Bands */
+.gold-border {
+  border: 1px solid var(--antique-gold);
+  outline: 1px solid color-mix(in srgb, var(--antique-gold) 45%, transparent);
+  outline-offset: 6px;
+}
+
+/* Subtle Jaali Texture (<= 5% opacity on hero or dark CTA sections only) */
+.section-jaali {
+  position: relative;
+  overflow: hidden;
+}
+.section-jaali::before {
   content: "";
   position: absolute;
-  inset: -12px;
-  border: 1px solid var(--antique-gold);
-  border-radius: 999px 999px 0 0;
+  inset: 0;
   pointer-events: none;
-  opacity: 0.75;
-  transition: inset 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
-}
-.arch-frame:hover::before {
-  inset: -8px;
-  opacity: 1;
+  background-image: url("/ornaments/jaali-tile.svg");
+  background-size: 96px 96px;
+  opacity: 0.05;
 }
 
-/* Jharokha Architectural Card Outline */
-.jharokha-card {
-  position: relative;
-  border: 1px solid rgba(177, 139, 88, 0.32);
-  background: rgba(245, 238, 228, 0.85);
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+/* Animated Gold Underline Link */
+.link-gold {
+  background: linear-gradient(var(--antique-gold), var(--antique-gold)) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.5s var(--ease-royal);
 }
-.jharokha-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--antique-gold);
-  box-shadow: 0 18px 40px -24px rgba(85, 58, 45, 0.35);
+.link-gold:hover,
+.link-gold:focus-visible {
+  background-size: 100% 1px;
 }
 
-/* Subtle Jaali-Inspired Lattice Backgrounds */
-.jali-bg-light {
-  background-color: var(--warm-cream);
-  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23B18B58' stroke-width='0.6' stroke-opacity='0.14'%3E%3Ccircle cx='30' cy='30' r='18'/%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z'/%3E%3Ccircle cx='30' cy='30' r='5'/%3E%3C/g%3E%3C/svg%3E");
-}
-
-.jali-bg-dark {
-  background-color: var(--royal-brown);
-  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23E9DCC5' stroke-width='0.6' stroke-opacity='0.09'%3E%3Ccircle cx='30' cy='30' r='18'/%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z'/%3E%3Ccircle cx='30' cy='30' r='5'/%3E%3C/g%3E%3C/svg%3E");
-}
-
-.jali-bg-charcoal {
-  background-color: var(--deep-charcoal);
-  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23B18B58' stroke-width='0.6' stroke-opacity='0.11'%3E%3Ccircle cx='30' cy='30' r='18'/%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z'/%3E%3Ccircle cx='30' cy='30' r='5'/%3E%3C/g%3E%3C/svg%3E");
-}
-
-/* Signature Sharp Royal Buttons */
+/* Design System Buttons (2px radius, 200ms purposeful transitions, explicit states) */
 .btn-royal {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: var(--royal-brown);
-  color: var(--warm-cream);
-  border: 1px solid var(--royal-brown);
-  border-radius: 0px;
+  background-color: var(--antique-gold);
+  color: var(--deep-charcoal);
+  border: 1px solid var(--antique-gold);
+  border-radius: 2px;
   padding: 0.875rem 2rem;
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.22em;
-  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  letter-spacing: 0.14em;
+  transition: background-color 200ms var(--ease-royal), border-color 200ms var(--ease-royal), transform 150ms var(--ease-royal);
 }
 .btn-royal:hover {
-  background-color: var(--antique-gold);
-  border-color: var(--antique-gold);
+  background-color: var(--gold-light);
+  border-color: var(--gold-light);
   color: var(--deep-charcoal);
+}
+.btn-royal:active {
+  transform: scale(0.985);
+}
+.btn-royal:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .btn-gold-outline {
@@ -182,17 +236,20 @@
   background-color: transparent;
   color: var(--warm-cream);
   border: 1px solid var(--antique-gold);
-  border-radius: 0px;
+  border-radius: 2px;
   padding: 0.875rem 2rem;
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.22em;
-  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  letter-spacing: 0.14em;
+  transition: background-color 200ms var(--ease-royal), color 200ms var(--ease-royal), transform 150ms var(--ease-royal);
 }
 .btn-gold-outline:hover {
   background-color: var(--antique-gold);
   color: var(--deep-charcoal);
+}
+.btn-gold-outline:active {
+  transform: scale(0.985);
 }
 
 .btn-dark-outline {
@@ -203,33 +260,40 @@
   background-color: transparent;
   color: var(--royal-brown);
   border: 1px solid var(--antique-gold);
-  border-radius: 0px;
+  border-radius: 2px;
   padding: 0.875rem 2rem;
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.22em;
-  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  letter-spacing: 0.14em;
+  transition: background-color 200ms var(--ease-royal), border-color 200ms var(--ease-royal), color 200ms var(--ease-royal), transform 150ms var(--ease-royal);
 }
 .btn-dark-outline:hover {
   background-color: var(--royal-brown);
   border-color: var(--royal-brown);
   color: var(--warm-cream);
 }
+.btn-dark-outline:active {
+  transform: scale(0.985);
+}
 
-.eyebrow {
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.25em;
-  color: var(--antique-gold);
+/* Whitespace-first Luxury Card Surface */
+.jharokha-card {
+  position: relative;
+  border: 1px solid rgba(177, 139, 88, 0.22);
+  border-radius: 2px;
+  background-color: var(--warm-cream);
+  transition: transform 220ms var(--ease-royal), border-color 220ms ease;
+}
+.jharokha-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--antique-gold);
 }
 
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
@@ -238,21 +302,41 @@
 }
 
 .animate-rise {
-  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: rise 0.7s var(--ease-royal) both;
+}
+
+.reveal-base {
+  transition: opacity 600ms var(--ease-royal), transform 600ms var(--ease-royal);
+  will-change: opacity, transform;
+}
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(20px);
+}
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes heroScale {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+
+.animate-hero-slow {
+  animation: heroScale 20s ease-out forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .animate-rise {
-    animation: none;
-  }
-  .jharokha-card,
-  .arch-frame::before,
-  .btn-royal,
-  .btn-gold-outline,
-  .btn-dark-outline {
-    transition: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

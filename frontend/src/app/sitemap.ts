@@ -4,13 +4,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://mehkamluxe.com";
   const routes = [
     "",
-    "/about",
-    "/services",
+    "/about-us",
+    "/our-services",
     "/fragrance-experiences",
     "/fragrance-collection",
     "/gallery",
     "/why-choose-us",
-    "/contact",
+    "/contact-us",
   ];
 
   return routes.map((route) => ({

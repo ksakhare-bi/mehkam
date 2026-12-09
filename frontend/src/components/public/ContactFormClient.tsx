@@ -23,6 +23,9 @@ const SERVICE_OPTIONS = [
   "Bespoke Fragrance Consultation",
 ];
 
+const INDIA_MOBILE_REGEX = /^(?:\+91[\s-]?)?[6-9]\d{9}$/;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export function ContactFormClient({
   whatsappNumber,
   initialService = "",
@@ -30,6 +33,8 @@ export function ContactFormClient({
   whatsappNumber: string;
   initialService?: string;
 }) {
+  const today = new Date().toISOString().split("T")[0];
+
   const [fullName, setFullName] = useState("");
   const [mobile, setMobile] = useState("");
   const [email, setEmail] = useState("");
@@ -40,11 +45,37 @@ export function ContactFormClient({
     initialService || SERVICE_OPTIONS[0]
   );
   const [message, setMessage] = useState("");
+  const [consent, setConsent] = useState(true);
   const [websiteHoneypot, setWebsiteHoneypot] = useState("");
+  const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
   const [submittedWhatsappUrl, setSubmittedWhatsappUrl] = useState<string | null>(
     null
   );
+
+  function validateField(name: string, value: string): string {
+    if (name === "fullName" && value.trim().length < 2) {
+      return "Please enter your full name (at least 2 characters).";
+    }
+    if (
+      name === "mobile" &&
+      !INDIA_MOBILE_REGEX.test(value.replace(/\s+/g, ""))
+    ) {
+      return "Enter a valid 10-digit Indian mobile number (+91 optional).";
+    }
+    if (name === "email" && !EMAIL_REGEX.test(value.trim())) {
+      return "Please enter a valid email address.";
+    }
+    if (name === "eventLocation" && value.trim().length < 2) {
+      return "Please enter your event city or venue location.";
+    }
+    return "";
+  }
+
+  function handleBlur(name: string, value: string) {
+    const err = validateField(name, value);
+    setErrors((prev) => ({ ...prev, [name]: err }));
+  }
 
   function buildWhatsappUrl() {
     const cleanPhone = whatsappNumber.replace(/\D/g, "") || "919820000000";
@@ -67,8 +98,23 @@ export function ContactFormClient({
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setSubmitting(true);
 
+    const nextErrors: Record<string, string> = {
+      fullName: validateField("fullName", fullName),
+      mobile: validateField("mobile", mobile),
+      email: validateField("email", email),
+      eventLocation: validateField("eventLocation", eventLocation),
+      consent: consent ? "" : "Please agree to be contacted regarding your enquiry.",
+    };
+
+    const hasErrors = Object.values(nextErrors).some(Boolean);
+    if (hasErrors) {
+      setErrors(nextErrors);
+      toast.error("Please review the highlighted fields.");
+      return;
+    }
+
+    setSubmitting(true);
     try {
       const res = await fetch("/api/enquiries", {
         method: "POST",
@@ -89,12 +135,10 @@ export function ContactFormClient({
       const data = await res.json();
       if (!res.ok) {
         toast.error(data.error || "Please check your details and try again.");
-        setSubmitting(false);
         return;
       }
 
-      const waUrl = buildWhatsappUrl();
-      setSubmittedWhatsappUrl(waUrl);
+      setSubmittedWhatsappUrl(buildWhatsappUrl());
       toast.success(
         "Your enquiry has been received. Our team will connect with you shortly."
       );
@@ -109,13 +153,13 @@ export function ContactFormClient({
     return (
       <div className="jharokha-card p-8 sm:p-10 text-center">
         <CheckCircle2
-          className="h-12 w-12 text-gold mx-auto"
+          className="h-12 w-12 text-gold-text mx-auto"
           strokeWidth={1.5}
         />
         <h3 className="mt-4 font-display text-3xl text-royal">
           Thank You, {fullName}
         </h3>
-        <p className="mt-3 text-sm text-charcoal/80 leading-relaxed max-w-md mx-auto">
+        <p className="mt-3 text-sm text-charcoal/85 leading-relaxed max-w-md mx-auto">
           Your consultation request has been recorded. You can also continue
           directly with our fragrance concierge on WhatsApp.
         </p>
@@ -139,6 +183,7 @@ export function ContactFormClient({
               setEventDate("");
               setEventLocation("");
               setMessage("");
+              setErrors({});
             }}
             className="btn-dark-outline"
           >
@@ -156,6 +201,7 @@ export function ContactFormClient({
   return (
     <form
       onSubmit={handleSubmit}
+      noValidate
       className="jharokha-card p-7 sm:p-10 space-y-5"
     >
       {/* Honeypot anti-spam field */}
@@ -176,24 +222,32 @@ export function ContactFormClient({
         <div className="space-y-2">
           <Label
             htmlFor="fullName"
-            className="text-[11px] uppercase tracking-[0.18em] text-royal"
+            className="text-xs uppercase tracking-[0.16em] text-royal"
           >
             Full Name *
           </Label>
           <Input
             id="fullName"
             required
+            aria-invalid={Boolean(errors.fullName)}
+            aria-describedby={errors.fullName ? "err-fullName" : undefined}
             placeholder="Your full name"
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
-            className="rounded-none bg-cream/80 border-gold/45 focus-visible:ring-gold"
+            onBlur={(e) => handleBlur("fullName", e.target.value)}
+            className="rounded-[2px] bg-white border-gold/50 text-charcoal placeholder:text-charcoal/55"
           />
+          {errors.fullName ? (
+            <p id="err-fullName" className="text-xs text-red-700">
+              {errors.fullName}
+            </p>
+          ) : null}
         </div>
 
         <div className="space-y-2">
           <Label
             htmlFor="mobile"
-            className="text-[11px] uppercase tracking-[0.18em] text-royal"
+            className="text-xs uppercase tracking-[0.16em] text-royal"
           >
             Mobile Number *
           </Label>
@@ -201,11 +255,19 @@ export function ContactFormClient({
             id="mobile"
             type="tel"
             required
+            aria-invalid={Boolean(errors.mobile)}
+            aria-describedby={errors.mobile ? "err-mobile" : undefined}
             placeholder="+91 98200 00000"
             value={mobile}
             onChange={(e) => setMobile(e.target.value)}
-            className="rounded-none bg-cream/80 border-gold/45 focus-visible:ring-gold"
+            onBlur={(e) => handleBlur("mobile", e.target.value)}
+            className="rounded-[2px] bg-white border-gold/50 text-charcoal placeholder:text-charcoal/55"
           />
+          {errors.mobile ? (
+            <p id="err-mobile" className="text-xs text-red-700">
+              {errors.mobile}
+            </p>
+          ) : null}
         </div>
       </div>
 
@@ -213,7 +275,7 @@ export function ContactFormClient({
         <div className="space-y-2">
           <Label
             htmlFor="email"
-            className="text-[11px] uppercase tracking-[0.18em] text-royal"
+            className="text-xs uppercase tracking-[0.16em] text-royal"
           >
             Email Address *
           </Label>
@@ -221,26 +283,35 @@ export function ContactFormClient({
             id="email"
             type="email"
             required
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? "err-email" : undefined}
             placeholder="you@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="rounded-none bg-cream/80 border-gold/45 focus-visible:ring-gold"
+            onBlur={(e) => handleBlur("email", e.target.value)}
+            className="rounded-[2px] bg-white border-gold/50 text-charcoal placeholder:text-charcoal/55"
           />
+          {errors.email ? (
+            <p id="err-email" className="text-xs text-red-700">
+              {errors.email}
+            </p>
+          ) : null}
         </div>
 
         <div className="space-y-2">
           <Label
             htmlFor="eventDate"
-            className="text-[11px] uppercase tracking-[0.18em] text-royal"
+            className="text-xs uppercase tracking-[0.16em] text-royal"
           >
             Event Date
           </Label>
           <Input
             id="eventDate"
             type="date"
+            min={today}
             value={eventDate}
             onChange={(e) => setEventDate(e.target.value)}
-            className="rounded-none bg-cream/80 border-gold/45 focus-visible:ring-gold"
+            className="rounded-[2px] bg-white border-gold/50 text-charcoal"
           />
         </div>
       </div>
@@ -249,7 +320,7 @@ export function ContactFormClient({
         <div className="space-y-2">
           <Label
             htmlFor="eventType"
-            className="text-[11px] uppercase tracking-[0.18em] text-royal"
+            className="text-xs uppercase tracking-[0.16em] text-royal"
           >
             Event Type *
           </Label>
@@ -258,7 +329,7 @@ export function ContactFormClient({
             required
             value={eventType}
             onChange={(e) => setEventType(e.target.value)}
-            className="w-full h-10 px-3 text-sm bg-cream/80 border border-gold/45 text-charcoal focus:outline-none focus:border-gold"
+            className="w-full h-10 px-3 text-sm bg-white border border-gold/50 text-charcoal rounded-[2px]"
           >
             {EVENT_TYPES.map((t) => (
               <option key={t} value={t}>
@@ -271,7 +342,7 @@ export function ContactFormClient({
         <div className="space-y-2">
           <Label
             htmlFor="serviceRequired"
-            className="text-[11px] uppercase tracking-[0.18em] text-royal"
+            className="text-xs uppercase tracking-[0.16em] text-royal"
           >
             Service Required *
           </Label>
@@ -280,7 +351,7 @@ export function ContactFormClient({
             required
             value={serviceRequired}
             onChange={(e) => setServiceRequired(e.target.value)}
-            className="w-full h-10 px-3 text-sm bg-cream/80 border border-gold/45 text-charcoal focus:outline-none focus:border-gold"
+            className="w-full h-10 px-3 text-sm bg-white border border-gold/50 text-charcoal rounded-[2px]"
           >
             {serviceList.map((s) => (
               <option key={s} value={s}>
@@ -294,24 +365,34 @@ export function ContactFormClient({
       <div className="space-y-2">
         <Label
           htmlFor="eventLocation"
-          className="text-[11px] uppercase tracking-[0.18em] text-royal"
+          className="text-xs uppercase tracking-[0.16em] text-royal"
         >
           Event Location / Venue City *
         </Label>
         <Input
           id="eventLocation"
           required
+          aria-invalid={Boolean(errors.eventLocation)}
+          aria-describedby={
+            errors.eventLocation ? "err-eventLocation" : undefined
+          }
           placeholder="e.g., Udaipur, Jaipur, Mumbai, Delhi NCR"
           value={eventLocation}
           onChange={(e) => setEventLocation(e.target.value)}
-          className="rounded-none bg-cream/80 border-gold/45 focus-visible:ring-gold"
+          onBlur={(e) => handleBlur("eventLocation", e.target.value)}
+          className="rounded-[2px] bg-white border-gold/50 text-charcoal placeholder:text-charcoal/55"
         />
+        {errors.eventLocation ? (
+          <p id="err-eventLocation" className="text-xs text-red-700">
+            {errors.eventLocation}
+          </p>
+        ) : null}
       </div>
 
       <div className="space-y-2">
         <Label
           htmlFor="message"
-          className="text-[11px] uppercase tracking-[0.18em] text-royal"
+          className="text-xs uppercase tracking-[0.16em] text-royal"
         >
           Message
         </Label>
@@ -321,8 +402,31 @@ export function ContactFormClient({
           placeholder="Tell us about your venue, celebrations, or preferred fragrance mood..."
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className="rounded-none bg-cream/80 border-gold/45 focus-visible:ring-gold"
+          className="rounded-[2px] bg-white border-gold/50 text-charcoal placeholder:text-charcoal/55"
         />
+      </div>
+
+      <div className="space-y-1">
+        <label className="flex items-start gap-2.5 text-xs text-charcoal/85 cursor-pointer">
+          <input
+            type="checkbox"
+            checked={consent}
+            onChange={(e) => {
+              setConsent(e.target.checked);
+              if (e.target.checked) {
+                setErrors((prev) => ({ ...prev, consent: "" }));
+              }
+            }}
+            className="mt-0.5"
+          />
+          <span>
+            I consent to MEHKAM LUXE contacting me via phone, email, or WhatsApp
+            regarding this event enquiry.
+          </span>
+        </label>
+        {errors.consent ? (
+          <p className="text-xs text-red-700">{errors.consent}</p>
+        ) : null}
       </div>
 
       <div className="pt-2 flex flex-col sm:flex-row gap-3">

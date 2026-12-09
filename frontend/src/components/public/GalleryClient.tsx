@@ -1,14 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { MapPin, Play, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, MapPin, Play, X } from "lucide-react";
 import { InstagramIcon } from "@/components/layout/InstagramIcon";
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import type { GalleryItem } from "@/lib/content-service";
 
 const CATEGORIES = [
@@ -30,7 +26,8 @@ export function GalleryClient({
   instagramUrl: string;
 }) {
   const [activeCategory, setActiveCategory] = useState<string>("All");
-  const [lightboxItem, setLightboxItem] = useState<GalleryItem | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const touchStartX = useRef<number | null>(null);
 
   const imageItems = useMemo(
     () => items.filter((item) => item.mediaType === "image"),
@@ -50,6 +47,34 @@ export function GalleryClient({
     return imageItems.filter((item) => item.category === activeCategory);
   }, [imageItems, activeCategory]);
 
+  const activeItem =
+    lightboxIndex !== null ? filteredImages[lightboxIndex] || null : null;
+
+  const goNext = useCallback(() => {
+    setLightboxIndex((prev) => {
+      if (prev === null || filteredImages.length === 0) return null;
+      return (prev + 1) % filteredImages.length;
+    });
+  }, [filteredImages.length]);
+
+  const goPrev = useCallback(() => {
+    setLightboxIndex((prev) => {
+      if (prev === null || filteredImages.length === 0) return null;
+      return (prev - 1 + filteredImages.length) % filteredImages.length;
+    });
+  }, [filteredImages.length]);
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight") goNext();
+      if (e.key === "ArrowLeft") goPrev();
+      if (e.key === "Escape") setLightboxIndex(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [lightboxIndex, goNext, goPrev]);
+
   return (
     <div className="space-y-24">
       {/* Category Filters */}
@@ -67,10 +92,13 @@ export function GalleryClient({
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setActiveCategory(category)}
-                className={`px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.2em] border transition-all duration-300 ${
+                onClick={() => {
+                  setActiveCategory(category);
+                  setLightboxIndex(null);
+                }}
+                className={`min-h-[44px] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.18em] border rounded-[2px] transition-all duration-300 ${
                   active
-                    ? "bg-royal text-cream border-royal"
+                    ? "bg-gold text-charcoal border-gold"
                     : "bg-transparent text-royal border-gold/50 hover:border-gold hover:bg-ivory/50"
                 }`}
               >
@@ -80,7 +108,7 @@ export function GalleryClient({
           })}
         </div>
 
-        {/* Masonry-style Image Grid */}
+        {/* Masonry Image Grid */}
         {filteredImages.length === 0 ? (
           <div className="text-center py-16 border border-gold/30 bg-ivory/40">
             <p className="font-display text-2xl text-royal">
@@ -100,33 +128,35 @@ export function GalleryClient({
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => setLightboxItem(item)}
+                  onClick={() => setLightboxIndex(idx)}
                   className="break-inside-avoid w-full text-left jharokha-card overflow-hidden group block"
                 >
-                  <div className={`relative w-full ${aspectClass} bg-ivory overflow-hidden`}>
+                  <div
+                    className={`relative w-full ${aspectClass} bg-ivory overflow-hidden`}
+                  >
                     <Image
                       src={item.mediaUrl}
                       alt={item.title}
                       fill
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     />
                   </div>
                   <div className="p-5">
-                    <p className="text-[10px] uppercase tracking-[0.22em] text-gold">
+                    <p className="text-[11px] uppercase tracking-[0.18em] text-gold-text font-medium">
                       {item.category}
                     </p>
                     <h3 className="mt-1 font-display text-2xl text-royal">
                       {item.title}
                     </h3>
                     {item.caption ? (
-                      <p className="mt-2 text-xs text-charcoal/75 leading-relaxed">
+                      <p className="mt-2 text-sm text-charcoal/80 leading-relaxed">
                         {item.caption}
                       </p>
                     ) : null}
                     {item.location ? (
-                      <p className="mt-2.5 flex items-center gap-1 text-[10.5px] text-royal/70">
-                        <MapPin className="h-3 w-3 text-gold" />
+                      <p className="mt-2.5 flex items-center gap-1 text-xs text-royal/80">
+                        <MapPin className="h-3.5 w-3.5 text-gold-text" />
                         <span>{item.location}</span>
                       </p>
                     ) : null}
@@ -141,12 +171,13 @@ export function GalleryClient({
       {/* Video Gallery Section */}
       <div className="border-t border-gold/30 pt-20">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <p className="eyebrow">Motion & Atmosphere</p>
-          <h2 className="mt-3 font-display text-4xl md:text-5xl text-royal">
+          <p className="eyebrow">Motion &amp; Atmosphere</p>
+          <h2 className="mt-3 font-display heading-h2 text-royal">
             Video Gallery
           </h2>
-          <p className="mt-3 text-sm text-charcoal/80 font-light">
-            Experience the ambiance of our fragrance installations and celebrations in motion.
+          <p className="mt-3 text-base text-charcoal/85">
+            Experience the ambiance of our fragrance installations and
+            celebrations in motion.
           </p>
         </div>
 
@@ -164,26 +195,28 @@ export function GalleryClient({
                   />
                 </div>
                 <div className="pt-4 px-2">
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-gold">
+                  <p className="text-[11px] uppercase tracking-[0.18em] text-gold-text font-medium">
                     {vid.category}
                   </p>
                   <h3 className="mt-1 font-display text-2xl text-royal">
                     {vid.title}
                   </h3>
                   {vid.caption ? (
-                    <p className="mt-1.5 text-xs text-charcoal/75">{vid.caption}</p>
+                    <p className="mt-1.5 text-sm text-charcoal/80">
+                      {vid.caption}
+                    </p>
                   ) : null}
                 </div>
               </div>
             ))}
           </div>
         ) : (
-          <div className="border border-gold/35 bg-ivory/45 p-10 text-center max-w-2xl mx-auto">
-            <Play className="h-8 w-8 text-gold mx-auto" strokeWidth={1.4} />
+          <div className="border border-gold/40 bg-ivory/45 p-10 text-center max-w-2xl mx-auto rounded-[2px]">
+            <Play className="h-8 w-8 text-gold-text mx-auto" strokeWidth={1.4} />
             <h3 className="mt-4 font-display text-2xl text-royal">
-              Event Reels & Installation Films
+              Event Reels &amp; Installation Films
             </h3>
-            <p className="mt-2 text-xs sm:text-sm text-charcoal/75 font-light">
+            <p className="mt-2 text-sm text-charcoal/80">
               New celebration films uploaded via the MEHKAM LUXE Admin Panel will
               appear here automatically.
             </p>
@@ -196,7 +229,7 @@ export function GalleryClient({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
             <p className="eyebrow">Social Journal</p>
-            <h2 className="mt-2 font-display text-4xl text-royal">
+            <h2 className="mt-2 font-display heading-h2 text-royal">
               On Instagram · {instagramHandle}
             </h2>
           </div>
@@ -218,17 +251,17 @@ export function GalleryClient({
               href={instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative aspect-square overflow-hidden border border-gold/30 bg-charcoal"
+              className="group relative aspect-square overflow-hidden border border-gold/35 bg-charcoal rounded-[2px]"
             >
               <Image
                 src={post.mediaUrl}
                 alt={post.title}
                 fill
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 sizes="(max-width: 768px) 50vw, 25vw"
               />
-              <div className="absolute inset-0 bg-charcoal/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-4 text-center">
-                <span className="text-[11px] uppercase tracking-[0.2em] text-cream border border-gold px-3 py-1.5">
+              <div className="absolute inset-0 bg-charcoal/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-4 text-center">
+                <span className="text-xs uppercase tracking-[0.18em] text-cream border border-gold px-3 py-1.5">
                   View on Instagram
                 </span>
               </div>
@@ -237,47 +270,82 @@ export function GalleryClient({
         </div>
       </div>
 
-      {/* Lightbox Dialog */}
+      {/* Lightbox Dialog (Keyboard + Touch Swipe) */}
       <Dialog
-        open={Boolean(lightboxItem)}
+        open={Boolean(activeItem)}
         onOpenChange={(open) => {
-          if (!open) setLightboxItem(null);
+          if (!open) setLightboxIndex(null);
         }}
       >
-        <DialogContent className="max-w-4xl bg-charcoal text-cream border-gold/50 p-0 overflow-hidden">
+        <DialogContent
+          className="max-w-4xl bg-charcoal text-cream border-gold/50 p-0 overflow-hidden"
+          onTouchStart={(e) => {
+            touchStartX.current = e.changedTouches[0]?.clientX ?? null;
+          }}
+          onTouchEnd={(e) => {
+            if (touchStartX.current === null) return;
+            const diff = e.changedTouches[0].clientX - touchStartX.current;
+            if (diff > 50) goPrev();
+            if (diff < -50) goNext();
+            touchStartX.current = null;
+          }}
+        >
           <DialogTitle className="sr-only">
-            {lightboxItem?.title || "Gallery Image"}
+            {activeItem?.title || "Gallery Image"}
           </DialogTitle>
-          {lightboxItem ? (
+          {activeItem ? (
             <div className="relative">
               <button
                 type="button"
-                onClick={() => setLightboxItem(null)}
+                onClick={() => setLightboxIndex(null)}
                 aria-label="Close lightbox"
-                className="absolute top-3 right-3 z-20 p-2 bg-charcoal/80 text-cream border border-gold/50 hover:bg-gold hover:text-charcoal transition-colors"
+                className="absolute top-3 right-3 z-20 min-h-[44px] min-w-[44px] flex items-center justify-center bg-charcoal/85 text-cream border border-gold/60 hover:bg-gold hover:text-charcoal transition-colors"
               >
                 <X className="h-4 w-4" />
               </button>
+
+              {filteredImages.length > 1 ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={goPrev}
+                    aria-label="Previous image"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 z-20 min-h-[44px] min-w-[44px] flex items-center justify-center bg-charcoal/80 text-gold border border-gold/50 hover:bg-gold hover:text-charcoal transition-colors"
+                  >
+                    <ChevronLeft className="h-5 w-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={goNext}
+                    aria-label="Next image"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 z-20 min-h-[44px] min-w-[44px] flex items-center justify-center bg-charcoal/80 text-gold border border-gold/50 hover:bg-gold hover:text-charcoal transition-colors"
+                  >
+                    <ChevronRight className="h-5 w-5" />
+                  </button>
+                </>
+              ) : null}
+
               <div className="relative w-full aspect-[16/10] bg-black">
                 <Image
-                  src={lightboxItem.mediaUrl}
-                  alt={lightboxItem.title}
+                  src={activeItem.mediaUrl}
+                  alt={activeItem.title}
                   fill
                   className="object-contain"
                   sizes="90vw"
                 />
               </div>
+
               <div className="p-6 border-t border-gold/30">
-                <p className="text-[10px] uppercase tracking-[0.22em] text-gold">
-                  {lightboxItem.category}
-                  {lightboxItem.location ? ` · ${lightboxItem.location}` : ""}
+                <p className="text-[11px] uppercase tracking-[0.2em] text-gold">
+                  {activeItem.category}
+                  {activeItem.location ? ` · ${activeItem.location}` : ""}
                 </p>
                 <h3 className="mt-1 font-display text-2xl text-cream">
-                  {lightboxItem.title}
+                  {activeItem.title}
                 </h3>
-                {lightboxItem.caption ? (
-                  <p className="mt-2 text-xs text-ivory/80 leading-relaxed">
-                    {lightboxItem.caption}
+                {activeItem.caption ? (
+                  <p className="mt-2 text-sm text-ivory/85 leading-relaxed">
+                    {activeItem.caption}
                   </p>
                 ) : null}
               </div>

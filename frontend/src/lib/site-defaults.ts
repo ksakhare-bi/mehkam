@@ -24,20 +24,12 @@ export const DEFAULT_SITE_CONTACT: SiteContactInfo = {
 };
 
 export const HERO_FALLBACK_IMAGES = {
-  homeHero:
-    "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1920&q=80",
-  aboutHero:
-    "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1920&q=80",
-  servicesHero:
-    "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1920&q=80",
-  experiencesHero:
-    "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1920&q=80",
-  collectionHero:
-    "https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=1920&q=80",
-  galleryHero:
-    "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1920&q=80",
-  whyHero:
-    "https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=1920&q=80",
-  contactHero:
-    "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1920&q=80",
+  homeHero: "/images/hero-palace-wedding.jpg",
+  aboutHero: "/images/about-fragrance-stilllife.jpg",
+  servicesHero: "/images/service-weddings.jpg",
+  experiencesHero: "/images/service-festivals.jpg",
+  collectionHero: "/images/fragrance-oriental.jpg",
+  galleryHero: "/images/service-private.jpg",
+  whyHero: "/images/fragrance-woody.jpg",
+  contactHero: "/images/fragrance-floral.jpg",
 };

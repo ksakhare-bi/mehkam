@@ -27,8 +27,7 @@ export const DEFAULT_SERVICES = [
       "Sangeet & Reception Experiences",
       "Discreet Venue-Wide Diffusion",
     ],
-    imageUrl:
-      "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80",
+    imageUrl: "/images/service-weddings.jpg",
   },
   {
     id: "corporate",
@@ -45,8 +44,7 @@ export const DEFAULT_SERVICES = [
       "Exhibitions & Brand Pavilions",
       "Gala Dinners & Award Evenings",
     ],
-    imageUrl:
-      "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80",
+    imageUrl: "/images/service-corporate.jpg",
   },
   {
     id: "festivals",
@@ -63,8 +61,7 @@ export const DEFAULT_SERVICES = [
       "Courtyard & Mandap Celebrations",
       "Curated Traditional Scent Profiles",
     ],
-    imageUrl:
-      "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=80",
+    imageUrl: "/images/service-festivals.jpg",
   },
   {
     id: "private",
@@ -81,8 +78,7 @@ export const DEFAULT_SERVICES = [
       "Bespoke Host Scent Consultation",
       "Seamless & Quiet Setup",
     ],
-    imageUrl:
-      "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=80",
+    imageUrl: "/images/service-private.jpg",
   },
 ];
 
@@ -96,8 +92,7 @@ export const DEFAULT_EXPERIENCES = [
     suitableEvents: ["Palace Weddings", "Heritage Havelis", "Destination Resorts"],
     selectionApproach:
       "Matched to floral decor, time of day, and open-air or indoor airflow.",
-    imageUrl:
-      "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=80",
+    imageUrl: "/images/hero-palace-wedding.jpg",
   },
   {
     id: "wedding-entrance",
@@ -108,8 +103,7 @@ export const DEFAULT_EXPERIENCES = [
     suitableEvents: ["Baraat Welcome", "Mehendi Entryways", "VIP Arrival Lounges"],
     selectionApproach:
       "Bright, uplifting top notes paired with gracious traditional warmth.",
-    imageUrl:
-      "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1000&q=80",
+    imageUrl: "/images/service-weddings.jpg",
   },
   {
     id: "reception-celebration",
@@ -120,8 +114,7 @@ export const DEFAULT_EXPERIENCES = [
     suitableEvents: ["Wedding Receptions", "Sangeet Nights", "Cocktail Galas"],
     selectionApproach:
       "Deep amber, rose, and sandalwood accords suited for evening glamour.",
-    imageUrl:
-      "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=80",
+    imageUrl: "/images/service-private.jpg",
   },
   {
     id: "corporate-venue",
@@ -131,8 +124,7 @@ export const DEFAULT_EXPERIENCES = [
       "Understated, contemporary scent atmospheres designed to enhance brand identity, guest focus, and hospitality in professional environments.",
     suitableEvents: ["Product Launches", "Conferences", "Luxury Exhibitions"],
     selectionApproach: "Clean citrus, green tea, and refined cedarwood profiles.",
-    imageUrl:
-      "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1000&q=80",
+    imageUrl: "/images/service-corporate.jpg",
   },
   {
     id: "festival-special",
@@ -142,8 +134,7 @@ export const DEFAULT_EXPERIENCES = [
       "Celebratory atmospheres infused with timeless Indian heritage—creating warmth, reverence, and joy for cultural and festive gatherings.",
     suitableEvents: ["Diwali Galas", "Cultural Evenings", "Housewarmings"],
     selectionApproach: "Rich saffron, mogra, oud, and warm spice harmonies.",
-    imageUrl:
-      "https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=1000&q=80",
+    imageUrl: "/images/service-festivals.jpg",
   },
   {
     id: "personalised",
@@ -154,8 +145,7 @@ export const DEFAULT_EXPERIENCES = [
     suitableEvents: ["Anniversaries", "Milestone Birthdays", "Private Dinners"],
     selectionApproach:
       "Bespoke consultation to pair your preferred scent family with the space.",
-    imageUrl:
-      "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1000&q=80",
+    imageUrl: "/images/about-fragrance-stilllife.jpg",
   },
 ];
 
@@ -170,8 +160,7 @@ export const DEFAULT_FRAGRANCES = [
     middleNotes: "Damask Rose, Indian Jasmine (Mogra)",
     baseNotes: "Soft White Musk, Sandalwood",
     eventApplications: ["Wedding Mandap", "Mehendi", "Welcome Foyers"],
-    imageUrl:
-      "https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=900&q=80",
+    imageUrl: "/images/fragrance-floral.jpg",
     isFeatured: true,
   },
   {
@@ -189,8 +178,7 @@ export const DEFAULT_FRAGRANCES = [
       "Executive Lounges",
       "Festive Soirées",
     ],
-    imageUrl:
-      "https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=900&q=80",
+    imageUrl: "/images/fragrance-woody.jpg",
     isFeatured: true,
   },
   {
@@ -208,8 +196,7 @@ export const DEFAULT_FRAGRANCES = [
       "Sangeet Galas",
       "Diwali Celebrations",
     ],
-    imageUrl:
-      "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=900&q=80",
+    imageUrl: "/images/fragrance-oriental.jpg",
     isFeatured: true,
   },
   {
@@ -227,8 +214,7 @@ export const DEFAULT_FRAGRANCES = [
       "Daytime Brunches",
       "Product Launches",
     ],
-    imageUrl:
-      "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=900&q=80",
+    imageUrl: "/images/fragrance-fresh.jpg",
     isFeatured: true,
   },
   {
@@ -242,8 +228,7 @@ export const DEFAULT_FRAGRANCES = [
     middleNotes: "Caramel Accord, Saffron",
     baseNotes: "Vanilla Bean, Benzoin",
     eventApplications: ["Private Parties", "Winter Receptions", "Dessert Lounges"],
-    imageUrl:
-      "https://images.unsplash.com/photo-1587017539504-67cfbddac569?auto=format&fit=crop&w=900&q=80",
+    imageUrl: "/images/fragrance-sweet.jpg",
     isFeatured: true,
   },
 ];
@@ -254,8 +239,7 @@ export const DEFAULT_GALLERY = [
     title: "Palace Courtyard Mandap",
     category: "Weddings",
     mediaType: "image",
-    mediaUrl:
-      "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=80",
+    mediaUrl: "/images/hero-palace-wedding.jpg",
     thumbnailUrl: "",
     caption: "Layered floral & sandalwood atmosphere for a dusk palace ceremony.",
     location: "Udaipur (Illustrative Showcase)",
@@ -266,8 +250,7 @@ export const DEFAULT_GALLERY = [
     title: "Royal Reception Ballroom",
     category: "Weddings",
     mediaType: "image",
-    mediaUrl:
-      "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=80",
+    mediaUrl: "/images/service-weddings.jpg",
     thumbnailUrl: "",
     caption: "Warm amber & rose diffusion curated for an evening reception.",
     location: "Jaipur (Illustrative Showcase)",
@@ -278,8 +261,7 @@ export const DEFAULT_GALLERY = [
     title: "Executive Brand Launch",
     category: "Corporate Events",
     mediaType: "image",
-    mediaUrl:
-      "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1000&q=80",
+    mediaUrl: "/images/service-corporate.jpg",
     thumbnailUrl: "",
     caption: "Crisp citrus & green tea welcome atmosphere for a luxury showcase.",
     location: "Mumbai (Illustrative Showcase)",
@@ -290,8 +272,7 @@ export const DEFAULT_GALLERY = [
     title: "Diwali Heritage Soirée",
     category: "Festivals",
     mediaType: "image",
-    mediaUrl:
-      "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1000&q=80",
+    mediaUrl: "/images/service-festivals.jpg",
     thumbnailUrl: "",
     caption: "Sacred mogra, saffron, and oud harmonies for festive evenings.",
     location: "Delhi NCR (Illustrative Showcase)",
@@ -302,8 +283,7 @@ export const DEFAULT_GALLERY = [
     title: "Intimate Garden Anniversary",
     category: "Private Celebrations",
     mediaType: "image",
-    mediaUrl:
-      "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1000&q=80",
+    mediaUrl: "/images/service-private.jpg",
     thumbnailUrl: "",
     caption: "Personalised vanilla & white floral notes for a private dinner.",
     location: "Goa (Illustrative Showcase)",
@@ -314,8 +294,7 @@ export const DEFAULT_GALLERY = [
     title: "Discreet Architectural Diffusion",
     category: "Fragrance Installations",
     mediaType: "image",
-    mediaUrl:
-      "https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=1000&q=80",
+    mediaUrl: "/images/about-fragrance-stilllife.jpg",
     thumbnailUrl: "",
     caption: "Seamless, concealed placement preserving every visual detail.",
     location: "Jodhpur (Illustrative Showcase)",
