@@ -43,7 +43,7 @@ export default async function FragranceExperiencesPage() {
                     idx % 2 === 1 ? "lg:order-2" : ""
                   }`}
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-ivory">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-ivory ring-1 ring-inset ring-royal/10">
                     <Image
                       src={exp.imageUrl}
                       alt={exp.title}
@@ -59,13 +59,13 @@ export default async function FragranceExperiencesPage() {
                     idx % 2 === 1 ? "lg:order-1" : ""
                   }`}
                 >
-                  <span className="text-xs tracking-[0.22em] text-gold-text">
+                  <span className="text-xs tabular-nums tracking-[0.22em] text-gold-text font-medium">
                     0{idx + 1}
                   </span>
-                  <h2 className="mt-2 font-display text-3xl md:text-4xl text-royal leading-[1.1]">
+                  <h2 className="mt-2 font-display text-3xl md:text-4xl font-medium text-royal leading-[1.08] tracking-[-0.015em]">
                     {exp.title}
                   </h2>
-                  <p className="mt-4 text-base text-charcoal/85 font-light leading-relaxed max-w-2xl">
+                  <p className="mt-4 text-[15px] md:text-base text-charcoal/80 font-normal leading-[1.7] max-w-2xl">
                     {exp.description}
                   </p>
 
@@ -74,7 +74,7 @@ export default async function FragranceExperiencesPage() {
                       <h3 className="text-[11px] font-medium uppercase tracking-[0.2em] text-gold-text">
                         Suitable Event Types
                       </h3>
-                      <ul className="mt-2 space-y-1 text-sm text-charcoal/80 font-light">
+                      <ul className="mt-2 space-y-1 text-sm text-charcoal/80 font-normal">
                         {exp.suitableEvents.map((ev) => (
                           <li key={ev}>◆ {ev}</li>
                         ))}
@@ -84,7 +84,7 @@ export default async function FragranceExperiencesPage() {
                       <h3 className="text-[11px] font-medium uppercase tracking-[0.2em] text-gold-text">
                         Fragrance Selection Approach
                       </h3>
-                      <p className="mt-2 text-sm text-charcoal/80 font-light leading-relaxed">
+                      <p className="mt-2 text-sm text-charcoal/80 font-normal leading-relaxed">
                         {exp.selectionApproach}
                       </p>
                     </div>

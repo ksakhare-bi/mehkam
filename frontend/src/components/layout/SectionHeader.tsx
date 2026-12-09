@@ -22,7 +22,7 @@ export function SectionHeader({
     >
       <p className={light ? "eyebrow-light" : "eyebrow"}>{eyebrow}</p>
       <h2
-        className={`mt-3 font-display heading-h2 ${
+        className={`mt-3 font-display heading-h2 font-medium tracking-[-0.015em] ${
           light ? "text-cream" : "text-royal"
         }`}
       >

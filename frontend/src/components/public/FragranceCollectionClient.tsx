@@ -112,10 +112,10 @@ export function FragranceCollectionClient({
                     <p className="text-[10.5px] uppercase tracking-[0.22em] text-gold-text font-medium">
                       {item.family}
                     </p>
-                    <h3 className="mt-1.5 font-display text-3xl text-royal">
+                    <h3 className="mt-1.5 font-display text-3xl font-medium text-royal">
                       {item.name}
                     </h3>
-                    <p className="mt-3 text-sm text-charcoal/80 font-light leading-relaxed">
+                    <p className="mt-3 text-sm text-charcoal/75 font-normal leading-relaxed">
                       {item.scentProfile}
                     </p>
 

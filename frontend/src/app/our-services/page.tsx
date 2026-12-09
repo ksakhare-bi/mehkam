@@ -68,35 +68,65 @@ export default async function OurServicesPage() {
               href={`#${service.slug}`}
               className="text-[11px] uppercase tracking-[0.2em] text-royal/80 hover:text-gold-text transition-colors"
             >
-              <span className="text-gold-text mr-2">0{idx + 1}</span>
+              <span className="text-gold-text tabular-nums mr-2 font-medium">0{idx + 1}</span>
               {service.title}
             </a>
           ))}
         </div>
       </nav>
 
-      {/* 4 Stacked Service Detail Sections (2-col split separated by 1px dividers) */}
+      {/* 4 Stacked Service Detail Sections (Photo Left + Full Details & Highlights Right) */}
       <section className="bg-cream px-6">
         <div className="max-w-7xl mx-auto divide-y divide-royal/15">
           {services.map((service, idx) => (
             <Reveal key={service.id}>
               <div
                 id={service.slug}
-                className="scroll-mt-24 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start"
+                className="scroll-mt-24 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center"
               >
                 <div className="lg:col-span-5">
-                  <span className="font-display text-4xl text-gold/75">
-                    0{idx + 1}
-                  </span>
-                  <h2 className="mt-2 font-display text-4xl md:text-5xl text-royal leading-[1.08]">
-                    {service.title}
-                  </h2>
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-ivory ring-1 ring-inset ring-royal/10">
+                    <Image
+                      src={service.imageUrl}
+                      alt={service.title}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                    />
+                    <div
+                      className="absolute inset-0 bg-gradient-to-t from-charcoal/35 via-transparent to-transparent"
+                      aria-hidden="true"
+                    />
+                  </div>
                 </div>
 
                 <div className="lg:col-span-7 max-w-2xl">
-                  <p className="text-base text-charcoal/90 leading-relaxed font-light">
+                  <span className="font-display text-3xl italic tabular-nums text-gold-text/80">
+                    0{idx + 1}
+                  </span>
+                  <h2 className="mt-2 font-display text-4xl md:text-5xl font-medium text-royal leading-[1.06] tracking-[-0.015em]">
+                    {service.title}
+                  </h2>
+                  <p className="mt-4 text-[15px] md:text-base text-charcoal/80 leading-[1.75] font-normal">
                     {service.fullDescription}
                   </p>
+
+                  {service.highlights && service.highlights.length > 0 ? (
+                    <div className="mt-6 pt-5 border-t border-royal/15">
+                      <p className="text-[10.5px] uppercase tracking-[0.22em] text-gold-text font-medium mb-3">
+                        Included in This Experience
+                      </p>
+                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm text-charcoal/80 font-normal">
+                        {service.highlights.map((item) => (
+                          <li key={item} className="flex items-start gap-2">
+                            <span className="text-gold-text text-xs mt-1">◆</span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
+
                   <div className="mt-8">
                     <Link
                       href={`/contact-us?service=${encodeURIComponent(
@@ -120,7 +150,7 @@ export default async function OurServicesPage() {
         <div className="max-w-7xl mx-auto">
           <Reveal className="text-center max-w-2xl mx-auto mb-14">
             <p className="eyebrow">Event Scenting</p>
-            <h2 className="mt-3 font-display text-4xl md:text-5xl text-royal">
+            <h2 className="mt-3 font-display text-4xl md:text-5xl font-medium text-royal leading-[1.06] tracking-[-0.015em]">
               Occasions we scent
             </h2>
           </Reveal>
@@ -132,22 +162,26 @@ export default async function OurServicesPage() {
                   href={`/contact-us?service=${encodeURIComponent(
                     service.title
                   )}`}
-                  className="group block bg-cream h-full border border-royal/10 hover:border-gold transition-colors"
+                  className="group block bg-cream h-full border border-royal/15 hover:border-gold/80 transition-colors duration-300"
                 >
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-charcoal">
                     <Image
                       src={service.imageUrl}
                       alt={service.title}
                       fill
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    />
+                    <div
+                      className="absolute inset-0 bg-gradient-to-t from-charcoal/35 via-transparent to-transparent pointer-events-none"
+                      aria-hidden="true"
                     />
                   </div>
                   <div className="p-6">
-                    <h3 className="font-display text-2xl text-royal group-hover:text-gold-text transition-colors">
+                    <h3 className="font-display text-2xl font-medium text-royal group-hover:text-gold-text transition-colors duration-300">
                       {service.title}
                     </h3>
-                    <p className="mt-2 text-xs text-charcoal/75 font-light leading-relaxed">
+                    <p className="mt-2 text-xs text-charcoal/75 font-normal leading-relaxed">
                       {service.shortDescription}
                     </p>
                   </div>
@@ -163,7 +197,7 @@ export default async function OurServicesPage() {
         <div className="max-w-7xl mx-auto">
           <Reveal className="text-center max-w-2xl mx-auto mb-16">
             <p className="eyebrow-light">Our Approach</p>
-            <h2 className="mt-3 font-display text-4xl md:text-5xl text-cream">
+            <h2 className="mt-3 font-display text-4xl md:text-5xl font-medium text-cream leading-[1.06] tracking-[-0.015em]">
               From vision to atmosphere
             </h2>
           </Reveal>
@@ -172,13 +206,13 @@ export default async function OurServicesPage() {
             {APPROACH_STEPS.map((step, idx) => (
               <Reveal key={step.number} delay={idx * 80}>
                 <div className="border-t border-gold/40 pt-6">
-                  <span className="text-xs tracking-[0.22em] text-gold">
+                  <span className="text-xs tabular-nums tracking-[0.22em] text-gold-light font-medium">
                     {step.number}
                   </span>
-                  <h3 className="mt-3 font-display text-2xl text-cream">
+                  <h3 className="mt-3 font-display text-2xl font-medium text-cream">
                     {step.title}
                   </h3>
-                  <p className="mt-3 text-sm text-ivory/75 font-light leading-relaxed">
+                  <p className="mt-3 text-sm text-ivory/75 font-normal leading-relaxed">
                     {step.description}
                   </p>
                 </div>

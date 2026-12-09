@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import {
+  ArrowRight,
   CalendarCheck,
   Cpu,
   Gem,
@@ -101,7 +104,7 @@ export default function WhyChooseUsPage() {
         <div className="max-w-7xl mx-auto">
           <Reveal className="text-center max-w-2xl mx-auto mb-16">
             <p className="eyebrow">Our Promise</p>
-            <h2 className="mt-3 font-display text-4xl md:text-5xl text-royal">
+            <h2 className="mt-3 font-display text-4xl md:text-5xl font-medium text-royal leading-[1.06] tracking-[-0.015em]">
               Why choose us
             </h2>
           </Reveal>
@@ -114,10 +117,10 @@ export default function WhyChooseUsPage() {
                 className="p-8 md:p-10 border-b border-royal/15 md:border-r lg:[&:nth-child(3n)]:border-r-0 md:[&:nth-child(2n)]:border-r-0 lg:[&:nth-child(2n)]:border-r"
               >
                 <Icon className="h-5 w-5 text-gold-text" strokeWidth={1.5} />
-                <h3 className="mt-5 font-display text-2xl text-royal">
+                <h3 className="mt-5 font-display text-2xl font-medium text-royal">
                   {title}
                 </h3>
-                <p className="mt-3 text-sm text-charcoal/80 font-light leading-relaxed">
+                <p className="mt-3 text-sm text-charcoal/75 font-normal leading-relaxed">
                   {description}
                 </p>
               </Reveal>
@@ -131,7 +134,7 @@ export default function WhyChooseUsPage() {
         <div className="max-w-7xl mx-auto">
           <Reveal className="text-center max-w-2xl mx-auto mb-16">
             <p className="eyebrow">Our Process</p>
-            <h2 className="mt-3 font-display text-4xl md:text-5xl text-royal">
+            <h2 className="mt-3 font-display text-4xl md:text-5xl font-medium text-royal leading-[1.06] tracking-[-0.015em]">
               From vision to atmosphere
             </h2>
           </Reveal>
@@ -143,18 +146,54 @@ export default function WhyChooseUsPage() {
                 delay={idx * 80}
                 className="border-t border-royal/20 pt-6"
               >
-                <span className="text-xs tracking-[0.22em] text-gold-text">
+                <span className="text-xs tabular-nums tracking-[0.22em] text-gold-text font-medium">
                   {item.step}
                 </span>
-                <h3 className="mt-3 font-display text-2xl text-royal">
+                <h3 className="mt-3 font-display text-2xl font-medium text-royal">
                   {item.title}
                 </h3>
-                <p className="mt-3 text-sm text-charcoal/80 font-light leading-relaxed">
+                <p className="mt-3 text-sm text-charcoal/75 font-normal leading-relaxed">
                   {item.description}
                 </p>
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Architectural Craft Split — Photo Left, Diffusion Precision Right */}
+      <section className="grid grid-cols-1 lg:grid-cols-2 min-h-[480px] border-t border-royal/15">
+        <div className="relative min-h-[340px] lg:min-h-[480px] bg-ivory">
+          <Image
+            src="/images/space-hotels.jpg"
+            alt="Luxury hotel lobby scented with discreet diffusion"
+            fill
+            className="object-cover"
+            sizes="(max-width: 1024px) 100vw, 50vw"
+          />
+        </div>
+        <div className="bg-charcoal text-cream flex items-center px-8 sm:px-14 lg:px-20 py-16 md:py-20">
+          <Reveal className="max-w-lg">
+            <p className="eyebrow-light">Discreet Engineering</p>
+            <h2 className="mt-3 font-display text-4xl md:text-5xl font-medium text-cream leading-[1.06] tracking-[-0.015em]">
+              Invisible Presence, Unforgettable Atmosphere.
+            </h2>
+            <p className="mt-5 text-[15px] text-ivory/80 font-normal leading-[1.7]">
+              Guests never see our hardware or smell harsh artificial sprays.
+              Our cold-air micro-diffusion preserves the delicate top, heart,
+              and base notes of pure fine fragrance across high-ceiling halls and
+              open-air mandaps alike.
+            </p>
+            <div className="mt-8">
+              <Link
+                href="/contact-us"
+                className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.24em] text-cream border-b border-gold pb-1.5 hover:text-gold-light transition-colors duration-300"
+              >
+                <span>Book a Consultation</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
 

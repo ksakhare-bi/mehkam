@@ -124,23 +124,23 @@ export function GalleryClient({
                 onClick={() => setLightboxIndex(idx)}
                 className="w-full text-left group block"
               >
-                <div className="relative aspect-[4/3] w-full bg-ivory overflow-hidden">
+                <div className="relative aspect-[4/3] w-full bg-ivory overflow-hidden ring-1 ring-inset ring-royal/10">
                   <Image
                     src={item.mediaUrl}
                     alt={item.title}
                     fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
                 </div>
                 <p className="mt-4 text-[10.5px] uppercase tracking-[0.22em] text-gold-text font-medium">
                   {item.category}
                 </p>
-                <h3 className="mt-1 font-display text-2xl text-royal group-hover:text-gold-text transition-colors">
+                <h3 className="mt-1 font-display text-2xl font-medium text-royal group-hover:text-gold-text transition-colors duration-300">
                   {item.title}
                 </h3>
                 {item.caption ? (
-                  <p className="mt-1.5 text-xs text-charcoal/75 font-light leading-relaxed">
+                  <p className="mt-1.5 text-xs text-charcoal/75 font-normal leading-relaxed">
                     {item.caption}
                   </p>
                 ) : null}
@@ -154,7 +154,7 @@ export function GalleryClient({
       <div className="border-t border-royal/15 pt-20">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <p className="eyebrow">Motion &amp; Atmosphere</p>
-          <h2 className="mt-3 font-display text-4xl md:text-5xl text-royal">
+          <h2 className="mt-3 font-display text-4xl md:text-5xl font-medium text-royal leading-[1.06] tracking-[-0.015em]">
             Video Gallery
           </h2>
         </div>
@@ -187,7 +187,7 @@ export function GalleryClient({
             <h3 className="mt-4 font-display text-2xl text-royal">
               Event Reels &amp; Installation Films
             </h3>
-            <p className="mt-2 text-sm text-charcoal/75 font-light">
+            <p className="mt-2 text-sm text-charcoal/75 font-normal">
               Films uploaded via the MEHKAM LUXE Admin Panel will appear here.
             </p>
           </div>

@@ -42,31 +42,44 @@ export default function AboutUsPage() {
         imageUrl={HERO_FALLBACK_IMAGES.aboutHero}
       />
 
-      {/* 1. Our Story — 2-column split (40% / 60%) */}
+      {/* 1. Our Story — 2-column editorial split with showroom image */}
       <section className="bg-cream py-20 md:py-28 px-6">
-        <Reveal className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          <div className="lg:col-span-5">
+        <Reveal className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div className="lg:col-span-6 space-y-5">
             <p className="eyebrow">Our Story</p>
-            <h2 className="mt-3 font-display text-4xl md:text-5xl text-royal leading-[1.08]">
+            <h2 className="mt-3 font-display text-4xl md:text-5xl font-medium text-royal leading-[1.06] tracking-[-0.015em]">
               Fragrance as an emotion.
             </h2>
+
+            <div className="pt-2 space-y-5 text-[15px] md:text-base text-charcoal/80 leading-[1.75] font-normal">
+              <p>
+                MEHKAM LUXE is a luxury fragrance experience brand dedicated to
+                transforming celebrations and special occasions through the art
+                of fragrance.
+              </p>
+              <p>
+                We believe fragrance is more than an aroma. It is an emotion, an
+                experience and a quiet signature that turns a gathering into a
+                lasting memory for every guest.
+              </p>
+              <p>
+                From grand heritage weddings to intimate residence soirées and
+                corporate gatherings, our team pairs curated botanicals with
+                discreet diffusion engineering so every space feels effortless.
+              </p>
+            </div>
           </div>
 
-          <div className="lg:col-span-7 space-y-5 text-base text-charcoal/85 leading-relaxed font-light max-w-2xl">
-            <p>
-              MEHKAM LUXE is a luxury fragrance experience brand dedicated to
-              transforming celebrations and special occasions through the art of
-              fragrance.
-            </p>
-            <p>
-              We believe fragrance is more than an aroma. It is an emotion, an
-              experience and a beautiful way to create lasting memories.
-            </p>
-            <p>
-              From grand weddings to intimate celebrations and corporate
-              gatherings, our aim is to bring elegance and a distinctive
-              fragrance atmosphere to every occasion.
-            </p>
+          <div className="lg:col-span-6">
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-ivory ring-1 ring-inset ring-royal/10">
+              <Image
+                src="/images/Gilded Fragrance Boutique Showroom.png"
+                alt="MEHKAM LUXE fragrance atelier and showroom"
+                fill
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 45vw"
+              />
+            </div>
           </div>
         </Reveal>
       </section>
@@ -80,13 +93,13 @@ export default function AboutUsPage() {
               delay={idx * 90}
               className="py-8 md:py-4 md:px-10 first:md:pl-0 last:md:pr-0"
             >
-              <span className="text-xs tracking-[0.22em] text-gold-text">
+              <span className="text-xs tabular-nums tracking-[0.22em] text-gold-text font-medium">
                 0{idx + 1}
               </span>
-              <h3 className="mt-3 font-display text-3xl text-royal">
+              <h3 className="mt-3 font-display text-3xl font-medium text-royal">
                 {pillar.title}
               </h3>
-              <p className="mt-3 text-sm text-charcoal/80 leading-relaxed font-light">
+              <p className="mt-3 text-sm text-charcoal/75 leading-[1.7] font-normal">
                 {pillar.description}
               </p>
             </Reveal>
@@ -108,17 +121,17 @@ export default function AboutUsPage() {
         <div className="bg-charcoal text-cream flex items-center px-8 sm:px-14 lg:px-20 py-16 md:py-24">
           <Reveal className="max-w-lg">
             <p className="eyebrow-light">What We Offer</p>
-            <h2 className="mt-3 font-display text-4xl md:text-5xl text-cream leading-[1.08]">
+            <h2 className="mt-3 font-display text-4xl md:text-5xl font-medium text-cream leading-[1.06] tracking-[-0.015em]">
               Where Royal Traditions Meet the Art of Fragrance.
             </h2>
-            <p className="mt-5 text-sm md:text-base text-ivory/80 font-light leading-relaxed">
+            <p className="mt-5 text-[15px] text-ivory/80 font-normal leading-[1.7]">
               Every occasion has its own identity. We believe its fragrance
               should be just as special.
             </p>
             <div className="mt-8">
               <Link
                 href="/our-services"
-                className="inline-flex items-center gap-2 text-[11px] font-normal uppercase tracking-[0.24em] text-cream border-b border-gold pb-1.5 hover:text-gold transition-colors"
+                className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.24em] text-cream border-b border-gold pb-1.5 hover:text-gold-light transition-colors duration-300"
               >
                 <span>Explore Our Services</span>
                 <ArrowRight className="h-3.5 w-3.5" />

@@ -51,7 +51,7 @@ export default async function ContactUsPage({
           {/* Left ~60%: Enquiry Form */}
           <div className="lg:col-span-7">
             <p className="eyebrow">Enquiry</p>
-            <h2 className="mt-3 font-display text-4xl md:text-5xl text-royal leading-[1.08]">
+            <h2 className="mt-3 font-display text-4xl md:text-5xl font-medium text-royal leading-[1.06] tracking-[-0.015em]">
               Request a consultation
             </h2>
             <div className="mt-10">
@@ -63,10 +63,10 @@ export default async function ContactUsPage({
           </div>
 
           {/* Right ~40%: Warm Ivory Connect Card */}
-          <div className="lg:col-span-5 bg-ivory/75 p-8 sm:p-10 space-y-6">
+          <div className="lg:col-span-5 bg-ivory/75 border border-royal/15 p-8 sm:p-10 space-y-6">
             <div>
               <p className="eyebrow">Connect</p>
-              <h2 className="mt-3 font-display text-3xl md:text-4xl text-royal">
+              <h2 className="mt-3 font-display text-3xl md:text-4xl font-medium text-royal leading-[1.08] tracking-[-0.015em]">
                 Get in touch
               </h2>
             </div>

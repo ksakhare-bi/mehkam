@@ -91,7 +91,7 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
       "Exhibitions & Brand Pavilions",
       "Gala Dinners & Award Evenings",
     ],
-    imageUrl: "/images/pexels-reiez-35042459.jpg",
+    imageUrl: "/images/corporate-event.jpg",
   },
   {
     id: "festivals",
@@ -150,7 +150,7 @@ export const DEFAULT_EXPERIENCES: ExperienceItem[] = [
     suitableEvents: ["Baraat Welcome", "Mehendi Entryways", "VIP Arrival Lounges"],
     selectionApproach:
       "Bright, uplifting top notes paired with gracious traditional warmth.",
-    imageUrl: "/images/pexels-jonathanborba-12031176.jpg",
+    imageUrl: "/images/wedding-entrance.jpg",
   },
   {
     id: "reception-celebration",
@@ -171,7 +171,7 @@ export const DEFAULT_EXPERIENCES: ExperienceItem[] = [
       "Understated, contemporary scent atmospheres designed to enhance brand identity, guest focus, and hospitality in professional environments.",
     suitableEvents: ["Product Launches", "Conferences", "Luxury Exhibitions"],
     selectionApproach: "Clean citrus, green tea, and refined cedarwood profiles.",
-    imageUrl: "/images/pexels-reiez-35042459.jpg",
+    imageUrl: "/images/corporate-event.jpg",
   },
   {
     id: "festival-special",
@@ -181,7 +181,7 @@ export const DEFAULT_EXPERIENCES: ExperienceItem[] = [
       "Celebratory atmospheres infused with timeless Indian heritage—creating warmth, reverence, and joy for cultural and festive gatherings.",
     suitableEvents: ["Diwali Galas", "Cultural Evenings", "Housewarmings"],
     selectionApproach: "Rich saffron, mogra, oud, and warm spice harmonies.",
-    imageUrl: "/images/pexels-quang-nguyen-vinh-222549-13760395.jpg",
+    imageUrl: "/images/celebration-menu.jpg",
   },
   {
     id: "personalised",
