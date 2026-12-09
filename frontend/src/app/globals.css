@@ -1,0 +1,258 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ivory: #E9DCC5;
+  --color-cream: #F5EEE4;
+  --color-gold: #B18B58;
+  --color-royal: #553A2D;
+  --color-charcoal: #29231F;
+  --font-sans: var(--font-montserrat), system-ui, sans-serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-accent: var(--font-playfair), Georgia, serif;
+  --font-heading: var(--font-cormorant), Georgia, serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+:root {
+  --royal-ivory: #E9DCC5;
+  --warm-cream: #F5EEE4;
+  --antique-gold: #B18B58;
+  --royal-brown: #553A2D;
+  --deep-charcoal: #29231F;
+
+  --background: #F5EEE4;
+  --foreground: #29231F;
+  --card: #F5EEE4;
+  --card-foreground: #29231F;
+  --popover: #F5EEE4;
+  --popover-foreground: #29231F;
+  --primary: #553A2D;
+  --primary-foreground: #F5EEE4;
+  --secondary: #E9DCC5;
+  --secondary-foreground: #29231F;
+  --muted: #E9DCC5;
+  --muted-foreground: #5c4d42;
+  --accent: #B18B58;
+  --accent-foreground: #F5EEE4;
+  --destructive: #991b1b;
+  --border: rgba(177, 139, 88, 0.35);
+  --input: rgba(177, 139, 88, 0.4);
+  --ring: #B18B58;
+  --radius: 0.25rem;
+  --sidebar: #29231F;
+  --sidebar-foreground: #F5EEE4;
+  --sidebar-primary: #B18B58;
+  --sidebar-primary-foreground: #29231F;
+  --sidebar-accent: #553A2D;
+  --sidebar-accent-foreground: #F5EEE4;
+  --sidebar-border: rgba(177, 139, 88, 0.25);
+  --sidebar-ring: #B18B58;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    @apply font-sans;
+  }
+  body {
+    background-color: var(--warm-cream);
+    color: var(--deep-charcoal);
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+}
+
+/* Signature Mughal Arch Frame */
+.arch-frame {
+  position: relative;
+  border-radius: 999px 999px 0 0;
+}
+.arch-frame::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border: 1px solid var(--antique-gold);
+  border-radius: 999px 999px 0 0;
+  pointer-events: none;
+  opacity: 0.75;
+  transition: inset 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+.arch-frame:hover::before {
+  inset: -8px;
+  opacity: 1;
+}
+
+/* Jharokha Architectural Card Outline */
+.jharokha-card {
+  position: relative;
+  border: 1px solid rgba(177, 139, 88, 0.32);
+  background: rgba(245, 238, 228, 0.85);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+}
+.jharokha-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--antique-gold);
+  box-shadow: 0 18px 40px -24px rgba(85, 58, 45, 0.35);
+}
+
+/* Subtle Jaali-Inspired Lattice Backgrounds */
+.jali-bg-light {
+  background-color: var(--warm-cream);
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23B18B58' stroke-width='0.6' stroke-opacity='0.14'%3E%3Ccircle cx='30' cy='30' r='18'/%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z'/%3E%3Ccircle cx='30' cy='30' r='5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.jali-bg-dark {
+  background-color: var(--royal-brown);
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23E9DCC5' stroke-width='0.6' stroke-opacity='0.09'%3E%3Ccircle cx='30' cy='30' r='18'/%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z'/%3E%3Ccircle cx='30' cy='30' r='5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.jali-bg-charcoal {
+  background-color: var(--deep-charcoal);
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23B18B58' stroke-width='0.6' stroke-opacity='0.11'%3E%3Ccircle cx='30' cy='30' r='18'/%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z'/%3E%3Ccircle cx='30' cy='30' r='5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Signature Sharp Royal Buttons */
+.btn-royal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--royal-brown);
+  color: var(--warm-cream);
+  border: 1px solid var(--royal-brown);
+  border-radius: 0px;
+  padding: 0.875rem 2rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-royal:hover {
+  background-color: var(--antique-gold);
+  border-color: var(--antique-gold);
+  color: var(--deep-charcoal);
+}
+
+.btn-gold-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: var(--warm-cream);
+  border: 1px solid var(--antique-gold);
+  border-radius: 0px;
+  padding: 0.875rem 2rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-gold-outline:hover {
+  background-color: var(--antique-gold);
+  color: var(--deep-charcoal);
+}
+
+.btn-dark-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: var(--royal-brown);
+  border: 1px solid var(--antique-gold);
+  border-radius: 0px;
+  padding: 0.875rem 2rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-dark-outline:hover {
+  background-color: var(--royal-brown);
+  border-color: var(--royal-brown);
+  color: var(--warm-cream);
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--antique-gold);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-rise {
+    animation: none;
+  }
+  .jharokha-card,
+  .arch-frame::before,
+  .btn-royal,
+  .btn-gold-outline,
+  .btn-dark-outline {
+    transition: none;
+  }
+}
