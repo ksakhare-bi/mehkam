@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { PreFooterCTA } from "@/components/layout/PreFooterCTA";
 import { Reveal } from "@/components/layout/Reveal";
+import { HeroBackgroundVideo } from "@/components/hero-background-video";
 import { HERO_FALLBACK_IMAGES } from "@/lib/site-defaults";
 import { getServices } from "@/lib/content-service";
 
@@ -141,13 +142,10 @@ export default async function HomePage() {
     <PublicShell>
       {/* Section 1: Full-Height Left-Aligned Editorial Hero + Bottom Strip */}
       <section className="relative min-h-screen pt-20 flex flex-col justify-between overflow-hidden bg-charcoal text-cream">
-        <Image
-          src={HERO_FALLBACK_IMAGES.homeHero}
-          alt="Luxury architectural corporate and hospitality venue"
-          fill
-          priority
-          className="object-cover opacity-60 animate-hero-slow"
-          sizes="(min-width: 1024px) 80vw, 100vw"
+        <HeroBackgroundVideo
+          videoSrc="/images/hero-video.mp4"
+          fallbackSrc={HERO_FALLBACK_IMAGES.homeHero}
+          fallbackAlt="Luxury architectural corporate and hospitality venue"
         />
         <div
           className="absolute inset-0 bg-gradient-to-r from-charcoal/85 via-charcoal/55 to-charcoal/30"
