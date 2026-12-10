@@ -2,8 +2,6 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import type { FragranceItem } from "@/lib/content-service";
 
 const FAMILIES = [
@@ -162,18 +160,6 @@ export function FragranceCollectionClient({
                         {item.eventApplications.join(" · ")}
                       </p>
                     ) : null}
-                  </div>
-
-                  <div className="mt-7">
-                    <Link
-                      href={`/contact-us?service=${encodeURIComponent(
-                        `Fragrance: ${item.name}`
-                      )}`}
-                      className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.22em] text-royal border-b border-gold pb-1 hover:text-gold-text transition-colors"
-                    >
-                      <span>Enquire About This</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
                   </div>
                 </div>
               </article>

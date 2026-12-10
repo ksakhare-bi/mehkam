@@ -13,18 +13,20 @@ export function Footer({ contact }: { contact: SiteContactInfo }) {
       <div className="max-w-7xl mx-auto px-6 py-16 md:py-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12">
         {/* Column 1: Brand */}
         <div className="lg:col-span-4">
-          <Link href="/" className="inline-block">
-            <Image
-              src="/images/main-logo.png"
-              alt="MEHKAM — Fragrance That Celebrates Moments"
-              width={150}
-              height={150}
-              className="w-36 h-36 object-contain"
-            />
-          </Link>
-          <p className="mt-4 font-display italic text-base font-medium text-cream max-w-xs leading-relaxed">
-            {contact.tagline}
-          </p>
+          <div className="inline-flex flex-col items-center text-center max-w-xs">
+            <Link href="/" className="inline-block">
+              <Image
+                src="/images/main-logo.png"
+                alt="MEHKAM — Fragrance That Celebrates Moments"
+                width={150}
+                height={150}
+                className="w-40 h-40 object-contain"
+              />
+            </Link>
+            <p className="mt-4 font-display italic text-base font-medium text-cream leading-relaxed">
+              {contact.tagline}
+            </p>
+          </div>
         </div>
 
         {/* Column 2: Services */}

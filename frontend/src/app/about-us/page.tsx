@@ -39,6 +39,7 @@ export default function AboutUsPage() {
       <PageHero
         eyebrow="About Us"
         title="The Story Behind MEHKAM LUXE."
+        subtitle="Transforming celebrations, heritage venues, and corporate gatherings through bespoke olfactory storytelling."
         imageUrl={HERO_FALLBACK_IMAGES.aboutHero}
       />
 
@@ -98,7 +99,7 @@ export default function AboutUsPage() {
               <span className="text-xs tabular-nums tracking-[0.22em] text-gold-text font-medium">
                 0{idx + 1}
               </span>
-              <h3 className="mt-3 font-display text-3xl font-medium text-royal">
+              <h3 className="mt-3 font-display text-3xl font-semibold text-royal">
                 {pillar.title}
               </h3>
               <p className="mt-3 text-sm text-charcoal/75 leading-[1.7] font-normal">
@@ -113,17 +114,21 @@ export default function AboutUsPage() {
       <section className="grid grid-cols-1 lg:grid-cols-2 min-h-[520px]">
         <div className="relative min-h-[380px] lg:min-h-[520px] bg-charcoal">
           <Image
-            src="/images/pexels-jonathanborba-12031176.jpg"
+            src="/images/wedding-entrance.jpg"
             alt="MEHKAM LUXE celebration atmosphere"
             fill
             className="object-cover"
             sizes="(max-width: 1024px) 100vw, 50vw"
           />
+          <div
+            className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none"
+            aria-hidden="true"
+          />
         </div>
         <div className="bg-charcoal text-cream flex items-center px-8 sm:px-14 lg:px-20 py-16 md:py-24">
           <Reveal className="max-w-lg">
             <p className="eyebrow-light">What We Offer</p>
-            <h2 className="mt-3 font-display text-4xl md:text-5xl font-medium text-cream leading-[1.06] tracking-[-0.015em]">
+            <h2 className="mt-3 font-display text-4xl md:text-5xl font-semibold text-cream leading-[1.06] tracking-[-0.015em]">
               Where Royal Traditions Meet the Art of Fragrance.
             </h2>
             <p className="mt-5 text-[15px] text-ivory/80 font-normal leading-[1.7]">

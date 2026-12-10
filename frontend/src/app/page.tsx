@@ -24,22 +24,22 @@ const SHOWCASE_CARDS = [
   {
     title: "Weddings",
     subtitle: "Ceremonies, receptions and engagements.",
-    imageUrl: "/images/wedding-entrance-1.jpg",
+    imageUrl: "/images/wedding-moment-4.jpg",
   },
   {
     title: "Corporate Events",
     subtitle: "Conferences, launches and exhibitions.",
-    imageUrl: "/images/corporate-event.jpg",
+    imageUrl: "/images/corporate-event-1.png",
   },
   {
     title: "Festivals & Celebrations",
     subtitle: "Festive occasions and gatherings.",
-    imageUrl: "/images/pexels-quang-nguyen-vinh-222549-13760395.jpg",
+    imageUrl: "/images/festivals-celebrations.png",
   },
   {
     title: "Private Parties",
     subtitle: "Birthdays, anniversaries and private dinners.",
-    imageUrl: "/images/pexels-antonio-lorenzana-bermejo-353570724-18090414.jpg",
+    imageUrl: "/images/private-parties.png",
   },
 ];
 
@@ -76,7 +76,7 @@ const ENVIRONMENTS = [
     title: "Wedding Entrances",
     description:
       "Greet guests with an inviting veil of Indian florals and warm woods from the first step.",
-    imageUrl: "/images/wedding-entrances.jpg",
+    imageUrl: "/images/wedding-entrances-2.jpg",
   },
   {
     num: "02",
@@ -205,7 +205,7 @@ export default async function HomePage() {
       </section>
 
       {/* Section 2: Asymmetric 2-Column Interactive Rows (Our Services / Signature Experiences) */}
-      <section className="bg-cream py-12 md:py-28 px-6">
+      <section className="bg-cream py-12 md:py-16 px-6">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <Reveal className="lg:col-span-4">
             <p className="eyebrow">Bespoke Services</p>

@@ -51,10 +51,10 @@ export function Navbar({ whatsappNumber }: { whatsappNumber: string }) {
         className={`transition-all duration-300 ${
           scrolled
             ? "bg-cream/95 backdrop-blur-md border-b border-royal/15 shadow-[0_12px_30px_-24px_rgba(41,35,31,0.45)]"
-            : "bg-gradient-to-b from-charcoal/70 to-transparent pt-0.5"
+            : "bg-gradient-to-b from-black/75 via-black/40 to-transparent pt-0.5"
         }`}
       >
-        <div className="max-w-[95%] mx-auto px-6 h-20 flex items-center justify-between gap-4">
+        <div className="max-w-[95%] mx-auto px-6 h-24 flex items-center justify-between gap-4">
           {/* Logo Left (aligned with max-w-7xl sections while right nav stays at 95% edge) */}
           <Link
             href="/"
@@ -64,10 +64,10 @@ export function Navbar({ whatsappNumber }: { whatsappNumber: string }) {
             <Image
               src="/images/main-logo.png"
               alt="MEHKAM LUXE"
-              width={60}
-              height={60}
+              width={84}
+              height={84}
               priority
-              className="h-16 w-16 object-contain"
+              className="h-20 w-20 object-contain"
             />
           </Link>
 
@@ -85,29 +85,29 @@ export function Navbar({ whatsappNumber }: { whatsappNumber: string }) {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`relative py-1 text-[11px] font-normal uppercase tracking-[0.2em] transition-colors whitespace-nowrap ${
+                  className={`relative py-1 text-xs font-semibold uppercase tracking-[0.18em] transition-colors whitespace-nowrap ${
                     scrolled
                       ? isActive
-                        ? "text-charcoal font-medium"
-                        : "text-charcoal/75 hover:text-charcoal"
+                        ? "text-royal"
+                        : "text-royal/85 hover:text-royal"
                       : isActive
-                      ? "text-gold"
-                      : "text-cream/90 hover:text-gold"
+                      ? "text-gold-light drop-shadow-xs"
+                      : "text-cream hover:text-gold-light drop-shadow-xs"
                   }`}
                 >
                   {link.label}
                   {isActive ? (
-                    <span className="absolute inset-x-0 -bottom-0.5 h-[1px] bg-gold" />
+                    <span className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-gold" />
                   ) : null}
                 </Link>
               );
             })}
             <Link
               href="/contact-us"
-              className={`ml-0 !px-4 !py-2.5 !text-[11px] shrink-0 ${
+              className={`ml-0 !px-5 !py-2.5 !text-xs !font-semibold shrink-0 ${
                 scrolled
                   ? "btn-royal"
-                  : "btn-royal !bg-cream !border-cream !text-charcoal hover:!bg-gold hover:!border-gold"
+                  : "btn-royal !bg-cream !border-cream !text-royal hover:!bg-gold hover:!border-gold hover:!text-cream"
               }`}
             >
               Contact Us

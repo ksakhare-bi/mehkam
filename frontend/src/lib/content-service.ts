@@ -74,7 +74,7 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
       "Sangeet & Reception Experiences",
       "Discreet Venue-Wide Diffusion",
     ],
-    imageUrl: "/images/pexels-jonathanborba-12031176.jpg",
+    imageUrl: "/images/service-wedding-mandap.jpg",
   },
   {
     id: "corporate",
@@ -108,7 +108,7 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
       "Courtyard & Mandap Celebrations",
       "Curated Traditional Scent Profiles",
     ],
-    imageUrl: "/images/pexels-quang-nguyen-vinh-222549-13760395.jpg",
+    imageUrl: "/images/festivals-gala.jpg",
   },
   {
     id: "private",
@@ -125,7 +125,7 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
       "Bespoke Host Scent Consultation",
       "Seamless & Quiet Setup",
     ],
-    imageUrl: "/images/pexels-antonio-lorenzana-bermejo-353570724-18090414.jpg",
+    imageUrl: "/images/celebration-menu.jpg",
   },
 ];
 
@@ -139,7 +139,7 @@ export const DEFAULT_EXPERIENCES: ExperienceItem[] = [
     suitableEvents: ["Palace Weddings", "Heritage Havelis", "Destination Resorts"],
     selectionApproach:
       "Matched to floral decor, time of day, and open-air or indoor airflow.",
-    imageUrl: "/images/pexels-jonathanborba-12031176.jpg",
+    imageUrl: "/images/service-wedding-mandap.jpg",
   },
   {
     id: "wedding-entrance",
@@ -181,7 +181,7 @@ export const DEFAULT_EXPERIENCES: ExperienceItem[] = [
       "Celebratory atmospheres infused with timeless Indian heritage—creating warmth, reverence, and joy for cultural and festive gatherings.",
     suitableEvents: ["Diwali Galas", "Cultural Evenings", "Housewarmings"],
     selectionApproach: "Rich saffron, mogra, oud, and warm spice harmonies.",
-    imageUrl: "/images/celebration-menu.jpg",
+    imageUrl: "/images/experience-festival-special.jpg",
   },
   {
     id: "personalised",
@@ -384,16 +384,25 @@ export async function getServices(): Promise<ServiceItem[]> {
       .sort({ order: 1, createdAt: 1 })
       .lean();
     if (!docs.length) return DEFAULT_SERVICES;
-    return docs.map((d) => ({
-      id: String(d._id),
-      slug: d.slug,
-      numberLabel: d.numberLabel,
-      title: d.title,
-      shortDescription: d.shortDescription,
-      fullDescription: d.fullDescription,
-      highlights: d.highlights || [],
-      imageUrl: d.imageUrl,
-    }));
+    return docs.map((d) => {
+      const fallback = DEFAULT_SERVICES.find((s) => s.slug === d.slug);
+      const useLocalDefault =
+        (d.slug === "weddings" ||
+          d.slug === "festivals" ||
+          d.slug === "private") &&
+        fallback &&
+        (!d.imageUrl || d.imageUrl.startsWith("/images/"));
+      return {
+        id: String(d._id),
+        slug: d.slug,
+        numberLabel: d.numberLabel,
+        title: d.title,
+        shortDescription: d.shortDescription,
+        fullDescription: d.fullDescription,
+        highlights: d.highlights || [],
+        imageUrl: useLocalDefault ? fallback.imageUrl : d.imageUrl,
+      };
+    });
   } catch {
     return DEFAULT_SERVICES;
   }
@@ -408,15 +417,20 @@ export async function getExperiences(): Promise<ExperienceItem[]> {
       .sort({ order: 1, createdAt: 1 })
       .lean();
     if (!docs.length) return DEFAULT_EXPERIENCES;
-    return docs.map((d) => ({
-      id: String(d._id),
-      slug: d.slug,
-      title: d.title,
-      description: d.description,
-      suitableEvents: d.suitableEvents || [],
-      selectionApproach: d.selectionApproach,
-      imageUrl: d.imageUrl,
-    }));
+    return docs.map((d) => {
+      const fallback = DEFAULT_EXPERIENCES.find((e) => e.slug === d.slug);
+      const useLocalDefault =
+        fallback && (!d.imageUrl || d.imageUrl.startsWith("/images/"));
+      return {
+        id: String(d._id),
+        slug: d.slug,
+        title: d.title,
+        description: d.description,
+        suitableEvents: d.suitableEvents || [],
+        selectionApproach: d.selectionApproach,
+        imageUrl: useLocalDefault ? fallback.imageUrl : d.imageUrl,
+      };
+    });
   } catch {
     return DEFAULT_EXPERIENCES;
   }

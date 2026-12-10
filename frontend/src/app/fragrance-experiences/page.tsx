@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { PageHero } from "@/components/layout/PageHero";
 import { PreFooterCTA } from "@/components/layout/PreFooterCTA";
@@ -17,6 +15,39 @@ export const metadata: Metadata = {
     "Discover how thoughtfully selected fragrances can transform wedding entrances, reception halls, corporate spaces, and special celebrations.",
   alternates: { canonical: "/fragrance-experiences" },
 };
+
+const OLFACTORY_FAMILIES = [
+  {
+    name: "Floral",
+    notes: "Rose · Mogra · Lavender",
+    mood: "Romantic, welcoming, and luminous—ideal for wedding entrances, mandaps, and daytime celebrations.",
+    imageUrl: "/images/fragrance-floral.jpg",
+  },
+  {
+    name: "Woody",
+    notes: "Sandalwood · Cedarwood",
+    mood: "Grounding, regal warmth suited for heritage halls, executive lounges, and intimate dinners.",
+    imageUrl: "/images/fragrance-woody.jpg",
+  },
+  {
+    name: "Oriental",
+    notes: "Oud · Amber · Musk",
+    mood: "Opulent evening depth crafted for grand receptions, sangeet nights, and festive galas.",
+    imageUrl: "/images/fragrance-oriental.jpg",
+  },
+  {
+    name: "Fresh",
+    notes: "Citrus · Green Tea · Aquatic",
+    mood: "Crisp, uplifting clarity designed for corporate summits, brand launches, and modern spaces.",
+    imageUrl: "/images/fragrance-fresh.jpg",
+  },
+  {
+    name: "Sweet",
+    notes: "Vanilla · Caramel · Warm Spices",
+    mood: "Inviting celebratory warmth for milestone soirées and winter courtyard gatherings.",
+    imageUrl: "/images/fragrance-sweet.jpg",
+  },
+];
 
 export default async function FragranceExperiencesPage() {
   const experiences = await getExperiences();
@@ -51,6 +82,10 @@ export default async function FragranceExperiencesPage() {
                       className="object-cover"
                       sizes="(max-width: 1024px) 100vw, 40vw"
                     />
+                    <div
+                      className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none"
+                      aria-hidden="true"
+                    />
                   </div>
                 </div>
 
@@ -62,7 +97,7 @@ export default async function FragranceExperiencesPage() {
                   <span className="text-xs tabular-nums tracking-[0.22em] text-gold-text font-medium">
                     0{idx + 1}
                   </span>
-                  <h2 className="mt-2 font-display text-3xl md:text-4xl font-medium text-royal leading-[1.08] tracking-[-0.015em]">
+                  <h2 className="mt-2 font-display text-3xl md:text-4xl font-semibold text-royal leading-[1.08] tracking-[-0.015em]">
                     {exp.title}
                   </h2>
                   <p className="mt-4 text-[15px] md:text-base text-charcoal/80 font-normal leading-[1.7] max-w-2xl">
@@ -89,22 +124,59 @@ export default async function FragranceExperiencesPage() {
                       </p>
                     </div>
                   </div>
-
-                  <div className="mt-8">
-                    <Link
-                      href={`/contact-us?service=${encodeURIComponent(
-                        exp.title
-                      )}`}
-                      className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.24em] text-royal border-b border-gold pb-1.5 hover:text-gold-text transition-colors"
-                    >
-                      <span>Enquire About This</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
                 </div>
               </article>
             </Reveal>
           ))}
+        </div>
+      </section>
+
+      {/* Signature Olfactory Families — 5-Column Showcase */}
+      <section className="bg-ivory/75 py-20 md:py-24 px-6 border-t border-royal/15">
+        <div className="max-w-7xl mx-auto">
+          <Reveal className="max-w-2xl mb-14">
+            <p className="eyebrow">Olfactory Palette</p>
+            <h2 className="mt-3 font-display text-4xl md:text-5xl font-semibold text-royal leading-[1.06] tracking-[-0.015em]">
+              Our Five Fragrance Families.
+            </h2>
+            <p className="mt-4 text-[15px] text-charcoal/80 font-normal leading-[1.7]">
+              Every celebration space is paired with compositions drawn from five
+              distinct olfactory families, balanced for decor and airflow.
+            </p>
+          </Reveal>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+            {OLFACTORY_FAMILIES.map((fam, idx) => (
+              <Reveal key={fam.name} delay={idx * 70}>
+                <div className="bg-cream border border-royal/15 h-full flex flex-col">
+                  <div className="relative aspect-[3/4] w-full overflow-hidden bg-charcoal/10">
+                    <Image
+                      src={fam.imageUrl}
+                      alt={`${fam.name} fragrance family`}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
+                    />
+                    <div
+                      className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"
+                      aria-hidden="true"
+                    />
+                    <p className="absolute bottom-3 left-3 right-3 text-[10px] uppercase tracking-[0.16em] text-ivory/95 font-medium">
+                      {fam.notes}
+                    </p>
+                  </div>
+                  <div className="p-5 flex-1">
+                    <h3 className="font-display text-2xl font-semibold text-royal">
+                      {fam.name}
+                    </h3>
+                    <p className="mt-2 text-xs text-charcoal/80 font-normal leading-relaxed">
+                      {fam.mood}
+                    </p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 

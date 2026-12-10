@@ -25,11 +25,11 @@ export const DEFAULT_SITE_CONTACT: SiteContactInfo = {
 
 export const HERO_FALLBACK_IMAGES = {
   homeHero: "/images/home-hero.png",
-  aboutHero: "/images/about-fragrance-stilllife.jpg",
-  servicesHero: "/images/pexels-jonathanborba-12031176.jpg",
-  experiencesHero: "/images/pexels-quang-nguyen-vinh-222549-13760395.jpg",
+  aboutHero: "/images/hero-about-us.jpg",
+  servicesHero: "/images/hero-our-services.jpg",
+  experiencesHero: "/images/hero-fragrance-experiences.jpg",
   collectionHero: "/images/fragrance-oriental.jpg",
   galleryHero: "/images/service-private.jpg",
-  whyHero: "/images/fragrance-woody.jpg",
-  contactHero: "/images/fragrance-floral.jpg",
+  whyHero: "/images/hero-why-choose-us.jpg",
+  contactHero: "/images/hero-contact-us.jpg",
 };
