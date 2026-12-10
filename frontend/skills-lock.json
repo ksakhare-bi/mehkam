@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "nextjs-seo": {
+      "commit": "b374ba5594593f2e67824792382ac343f95a8363",
+      "computedHash": "b69988f63a7a22d0fa1bcb461a366c035027fe0c4261a57ab27a33d00490d49d",
+      "skillPath": "skills/nextjs-seo/SKILL.md",
+      "source": "laguagu/claude-code-nextjs-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

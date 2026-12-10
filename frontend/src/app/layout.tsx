@@ -1,7 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Plus_Jakarta_Sans, Playfair_Display } from "next/font/google";
 import Script from "next/script";
 import { Toaster } from "@/components/ui/sonner";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
+import { DEFAULT_SITE_CONTACT } from "@/lib/site-defaults";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -27,33 +29,26 @@ const playfair = Playfair_Display({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://mehkamluxe.com";
 const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#49313A",
+};
+
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "MEHKAM LUXE — Where Royal Traditions Meet the Art of Fragrance",
-    template: "%s | MEHKAM LUXE",
+    default: `${SITE_NAME} — Where Royal Traditions Meet the Art of Fragrance`,
+    template: `%s | ${SITE_NAME}`,
   },
   description:
     "Luxury Indian event fragrance house crafting bespoke ambient scenting for royal weddings, corporate events, festivals, and private celebrations across India.",
-  keywords: [
-    "MEHKAM LUXE",
-    "luxury event fragrance India",
-    "wedding fragrance experience",
-    "ambient venue scenting",
-    "corporate event scenting",
-    "royal Indian fragrance house",
-    "bespoke event scenting",
-  ],
-  authors: [{ name: "MEHKAM LUXE" }],
-  creator: "MEHKAM LUXE",
-  publisher: "MEHKAM LUXE",
+  authors: [{ name: SITE_NAME }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
   category: "Luxury Event Services",
-  alternates: {
-    canonical: "/",
-  },
   robots: {
     index: true,
     follow: true,
@@ -68,9 +63,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: siteUrl,
-    siteName: "MEHKAM LUXE",
-    title: "MEHKAM LUXE — Bespoke Event Fragrance Experiences",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: `${SITE_NAME} — Bespoke Event Fragrance Experiences`,
     description:
       "Designing and installing bespoke ambient scenting for weddings, corporate gatherings, festivals, and private celebrations across India.",
     images: [
@@ -78,13 +73,13 @@ export const metadata: Metadata = {
         url: "/images/hero-our-services.jpg",
         width: 1200,
         height: 675,
-        alt: "MEHKAM LUXE — Luxury Event Fragrance Experiences",
+        alt: `${SITE_NAME} — Luxury Event Fragrance Experiences`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "MEHKAM LUXE — Bespoke Event Fragrance Experiences",
+    title: `${SITE_NAME} — Bespoke Event Fragrance Experiences`,
     description: "Where Royal Traditions Meet the Art of Fragrance.",
     images: ["/images/hero-our-services.jpg"],
   },
@@ -97,20 +92,30 @@ export default function RootLayout({
 }>) {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: "MEHKAM LUXE",
-    description:
-      "Luxury event fragrance experience brand designing and installing bespoke ambient scenting for weddings, corporate events, festivals, and private celebrations.",
-    url: siteUrl,
-    logo: `${siteUrl}/images/main-logo.png`,
-    image: `${siteUrl}/images/hero-our-services.jpg`,
-    areaServed: "India",
-    priceRange: "$$$$",
-    serviceType: [
-      "Wedding Fragrance Experiences",
-      "Corporate Event Scenting",
-      "Festival & Celebration Scenting",
-      "Private Party Fragrance Atmospheres",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        name: SITE_NAME,
+        url: SITE_URL,
+      },
+      {
+        "@type": "LocalBusiness",
+        name: SITE_NAME,
+        description:
+          "Luxury event fragrance experience brand designing and installing bespoke ambient scenting for weddings, corporate events, festivals, and private celebrations.",
+        url: SITE_URL,
+        logo: `${SITE_URL}/images/main-logo.png`,
+        image: `${SITE_URL}/images/hero-our-services.jpg`,
+        areaServed: "India",
+        priceRange: "$$$$",
+        sameAs: [DEFAULT_SITE_CONTACT.instagramUrl],
+        serviceType: [
+          "Wedding Fragrance Experiences",
+          "Corporate Event Scenting",
+          "Festival & Celebration Scenting",
+          "Private Party Fragrance Atmospheres",
+        ],
+      },
     ],
   };
 
@@ -128,7 +133,9 @@ export default function RootLayout({
         </a>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
         />
         {gaId ? (
           <>

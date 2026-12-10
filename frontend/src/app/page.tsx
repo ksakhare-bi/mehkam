@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -7,8 +8,17 @@ import { Reveal } from "@/components/layout/Reveal";
 import { HeroBackgroundVideo } from "@/components/hero-background-video";
 import { HERO_FALLBACK_IMAGES } from "@/lib/site-defaults";
 import { getServices } from "@/lib/content-service";
+import { buildPageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = buildPageMetadata({
+  description:
+    "MEHKAM LUXE designs and installs bespoke ambient scenting for wedding venues, corporate events, festivals, and private celebrations across India.",
+  path: "/",
+  image: "/images/hero-our-services.jpg",
+  imageAlt: "MEHKAM LUXE — Where Royal Traditions Meet the Art of Fragrance",
+});
 
 const HERO_STRIP_ITEMS = [
   "Hotels",

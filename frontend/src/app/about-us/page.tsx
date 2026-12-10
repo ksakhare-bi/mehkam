@@ -7,20 +7,16 @@ import { PageHero } from "@/components/layout/PageHero";
 import { PreFooterCTA } from "@/components/layout/PreFooterCTA";
 import { Reveal } from "@/components/layout/Reveal";
 import { HERO_FALLBACK_IMAGES } from "@/lib/site-defaults";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "About Us",
   description:
     "The Story Behind MEHKAM LUXE, transforming celebrations and special occasions through bespoke ambient fragrance.",
-  alternates: { canonical: "/about-us" },
-  openGraph: {
-    title: "About Us | MEHKAM LUXE",
-    description:
-      "Discover the philosophy, vision, and craft behind MEHKAM LUXE event fragrance experiences.",
-    url: "/about-us",
-    images: [{ url: "/images/hero-about-us.jpg", width: 1200, height: 675 }],
-  },
-};
+  path: "/about-us",
+  image: "/images/hero-about-us.jpg",
+  imageAlt: "About MEHKAM LUXE perfumery atelier",
+});
 
 const PILLARS = [
   {

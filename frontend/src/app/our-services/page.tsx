@@ -6,22 +6,18 @@ import { PreFooterCTA } from "@/components/layout/PreFooterCTA";
 import { Reveal } from "@/components/layout/Reveal";
 import { HERO_FALLBACK_IMAGES } from "@/lib/site-defaults";
 import { getServices } from "@/lib/content-service";
+import { buildPageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Our Services",
   description:
     "Explore bespoke ambient scenting services for weddings, corporate events, festivals, and private celebrations across India.",
-  alternates: { canonical: "/our-services" },
-  openGraph: {
-    title: "Our Services | MEHKAM LUXE",
-    description:
-      "Bespoke venue scenting and discreet micro-diffusion for weddings, corporate events, festivals, and private gatherings.",
-    url: "/our-services",
-    images: [{ url: "/images/hero-our-services.jpg", width: 1200, height: 675 }],
-  },
-};
+  path: "/our-services",
+  image: "/images/hero-our-services.jpg",
+  imageAlt: "MEHKAM LUXE Event Fragrance Services",
+});
 
 const APPROACH_STEPS = [
   {

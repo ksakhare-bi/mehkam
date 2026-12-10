@@ -15,22 +15,16 @@ import { PageHero } from "@/components/layout/PageHero";
 import { PreFooterCTA } from "@/components/layout/PreFooterCTA";
 import { Reveal } from "@/components/layout/Reveal";
 import { HERO_FALLBACK_IMAGES } from "@/lib/site-defaults";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Why Choose Us",
   description:
     "The MEHKAM LUXE Difference: premium fragrance selection, discreet cold-air diffusion, personalised experiences, and white-glove setup.",
-  alternates: { canonical: "/why-choose-us" },
-  openGraph: {
-    title: "Why Choose Us | MEHKAM LUXE",
-    description:
-      "Learn why wedding planners, luxury hotels, and brands trust MEHKAM LUXE for residue-free event scenting.",
-    url: "/why-choose-us",
-    images: [
-      { url: "/images/hero-why-choose-us.jpg", width: 1200, height: 675 },
-    ],
-  },
-};
+  path: "/why-choose-us",
+  image: "/images/hero-why-choose-us.jpg",
+  imageAlt: "Why Choose MEHKAM LUXE",
+});
 
 const PROMISE_PILLARS = [
   {

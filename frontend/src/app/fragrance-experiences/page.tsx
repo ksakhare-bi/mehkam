@@ -6,28 +6,18 @@ import { PreFooterCTA } from "@/components/layout/PreFooterCTA";
 import { Reveal } from "@/components/layout/Reveal";
 import { HERO_FALLBACK_IMAGES } from "@/lib/site-defaults";
 import { getExperiences } from "@/lib/content-service";
+import { buildPageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Fragrance Experiences",
   description:
     "Discover how thoughtfully selected fragrances transform wedding entrances, reception halls, corporate spaces, and special celebrations.",
-  alternates: { canonical: "/fragrance-experiences" },
-  openGraph: {
-    title: "Fragrance Experiences | MEHKAM LUXE",
-    description:
-      "Explore curated scent environments and our five signature olfactory families for unforgettable celebrations.",
-    url: "/fragrance-experiences",
-    images: [
-      {
-        url: "/images/hero-fragrance-experiences.jpg",
-        width: 1200,
-        height: 675,
-      },
-    ],
-  },
-};
+  path: "/fragrance-experiences",
+  image: "/images/hero-fragrance-experiences.jpg",
+  imageAlt: "MEHKAM LUXE Fragrance Experiences",
+});
 
 const OLFACTORY_FAMILIES = [
   {
