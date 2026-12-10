@@ -9,7 +9,7 @@ import type { SiteContactInfo } from "@/lib/site-defaults";
  */
 export function Footer({ contact }: { contact: SiteContactInfo }) {
   return (
-    <footer className="bg-charcoal text-cream border-t border-gold/20 pb-16 md:pb-0">
+    <footer className="bg-charcoal text-cream border-t border-gold/20 pb-20 md:pb-0">
       <div className="max-w-7xl mx-auto px-6 py-16 md:py-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12">
         {/* Column 1: Brand */}
         <div className="lg:col-span-4">

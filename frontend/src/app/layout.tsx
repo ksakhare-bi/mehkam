@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import { Cormorant_Garamond, Plus_Jakarta_Sans, Playfair_Display } from "next/font/google";
 import Script from "next/script";
 import { Toaster } from "@/components/ui/sonner";
+import { NavigationLoader } from "@/components/layout/NavigationLoader";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import { DEFAULT_SITE_CONTACT } from "@/lib/site-defaults";
 import "./globals.css";
@@ -148,6 +150,9 @@ export default function RootLayout({
             </Script>
           </>
         ) : null}
+        <Suspense fallback={null}>
+          <NavigationLoader />
+        </Suspense>
         {children}
         <Toaster position="top-right" richColors />
       </body>

@@ -165,7 +165,7 @@ export default async function HomePage() {
   return (
     <PublicShell>
       {/* Section 1: Full-Height Left-Aligned Editorial Hero + Bottom Strip */}
-      <section className="relative min-h-screen pt-20 flex flex-col justify-between overflow-hidden bg-charcoal text-cream">
+      <section className="relative min-h-[100svh] pt-20 md:pt-24 flex flex-col justify-between overflow-hidden bg-charcoal text-cream">
         <HeroBackgroundVideo
           videoSrc="/images/hero-video.mp4"
           fallbackSrc={HERO_FALLBACK_IMAGES.homeHero}
@@ -211,7 +211,7 @@ export default async function HomePage() {
         </div>
 
         {/* Hero Bottom Strip */}
-        <div className="relative z-10 max-w-7xl w-full mx-auto px-6 pb-8">
+        <div className="hidden lg:block relative z-10 max-w-7xl w-full mx-auto px-6 pb-8">
           <div className="border-t border-cream/20 pt-5 flex flex-wrap justify-between gap-x-8 gap-y-2 text-[10.5px] uppercase tracking-[0.26em] text-cream/65">
             {HERO_STRIP_ITEMS.map((item) => (
               <span key={item}>{item}</span>
@@ -240,7 +240,7 @@ export default async function HomePage() {
               <Reveal key={service.id} delay={idx * 70}>
                 <Link
                   href={`/our-services#${service.slug}`}
-                  className="group grid grid-cols-1 sm:grid-cols-[3.5rem_1fr_1.3fr_auto] gap-2 sm:gap-0 py-4 sm:py-8 border-b border-royal/15 items-start transition-colors duration-300 hover:bg-ivory/40 px-3 -mx-3"
+                  className="group grid grid-cols-1 sm:grid-cols-[3.5rem_1fr_1.3fr_auto] gap-2 sm:gap-0 py-4 sm:py-8 border-b border-royal/15 items-start transition-colors duration-300 hover:bg-ivory/40 px-2 sm:px-3 sm:-mx-3"
                 >
                   <span className="font-sans text-base tabular-nums tracking-[0.2em] text-gold-text pt-1.5">
                     0{idx + 1}
@@ -477,7 +477,7 @@ export default async function HomePage() {
               </Link>
             </Reveal>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
               {FRAGRANCE_FAMILIES.map((fam, idx) => (
                 <Reveal key={fam.num} delay={idx * 70}>
                   <Link

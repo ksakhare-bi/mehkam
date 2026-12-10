@@ -54,7 +54,7 @@ export function Navbar({ whatsappNumber }: { whatsappNumber: string }) {
             : "bg-gradient-to-b from-black/75 via-black/40 to-transparent pt-0.5"
         }`}
       >
-        <div className="max-w-[95%] mx-auto px-6 h-24 flex items-center justify-between gap-4">
+        <div className="max-w-full xl:max-w-[95%] mx-auto px-2 sm:px-6 h-20 md:h-24 flex items-center justify-between gap-3 sm:gap-4">
           {/* Logo Left (aligned with max-w-7xl sections while right nav stays at 95% edge) */}
           <Link
             href="/"
@@ -67,7 +67,7 @@ export function Navbar({ whatsappNumber }: { whatsappNumber: string }) {
               width={84}
               height={84}
               priority
-              className="h-20 w-20 object-contain"
+              className="h-14 w-14 md:h-[85px] md:w-[85px] object-contain"
             />
           </Link>
 
@@ -133,7 +133,7 @@ export function Navbar({ whatsappNumber }: { whatsappNumber: string }) {
                   : "text-cream border-gold/60 hover:text-gold"
               }`}
             >
-              <Menu className="h-5 w-5" strokeWidth={1.6} />
+              <Menu className="h-4 w-4" strokeWidth={1} />
             </button>
           </div>
         </div>
@@ -169,9 +169,6 @@ export function Navbar({ whatsappNumber }: { whatsappNumber: string }) {
             aria-label="Mobile Navigation Links"
             className="my-auto py-8 flex flex-col items-center gap-4 text-center"
           >
-            <p className="font-display italic text-sm tracking-[0.25em] text-gold-light mb-2">
-              The Royal Art of Fragrance
-            </p>
             {NAV_LINKS.map((link) => {
               const isActive =
                 link.href === "/"

@@ -17,7 +17,7 @@ export function WhatsAppFloat({
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with MEHKAM LUXE on WhatsApp"
-      className="fixed bottom-6 right-6 z-40 flex h-13 w-13 items-center justify-center rounded-full bg-charcoal text-cream border border-gold/70 shadow-xl transition-all duration-300 hover:bg-gold hover:text-charcoal hover:scale-105"
+      className="flex fixed bottom-5 right-5 md:bottom-6 md:right-6 z-40 h-10 w-10 md:h-13 md:w-13 items-center justify-center rounded-full bg-charcoal text-cream border border-gold/70 shadow-xl transition-all duration-300 hover:bg-gold hover:text-charcoal hover:scale-105"
     >
       <MessageCircle className="h-5 w-5" strokeWidth={1.6} />
     </a>

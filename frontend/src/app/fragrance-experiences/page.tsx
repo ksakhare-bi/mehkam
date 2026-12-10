@@ -148,7 +148,7 @@ export default async function FragranceExperiencesPage() {
             </p>
           </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
             {OLFACTORY_FAMILIES.map((fam, idx) => (
               <Reveal key={fam.name} delay={idx * 70}>
                 <div className="bg-cream border border-royal/15 h-full flex flex-col">

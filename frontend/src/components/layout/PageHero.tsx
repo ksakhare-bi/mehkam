@@ -15,7 +15,7 @@ export function PageHero({
   imageUrl,
 }: PageHeroProps) {
   return (
-    <section className="relative min-h-screen pt-20 flex flex-col justify-end overflow-hidden bg-charcoal text-cream">
+    <section className="relative min-h-[100svh] pt-20 md:pt-24 flex flex-col justify-end overflow-hidden bg-charcoal text-cream">
       <Image
         src={imageUrl}
         alt={title}
