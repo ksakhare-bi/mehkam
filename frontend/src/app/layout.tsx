@@ -37,28 +37,56 @@ export const metadata: Metadata = {
     template: "%s | MEHKAM LUXE",
   },
   description:
-    "Luxury Indian event fragrance house crafting bespoke scent atmospheres for royal weddings, corporate gatherings, festivals, and private celebrations.",
+    "Luxury Indian event fragrance house crafting bespoke ambient scenting for royal weddings, corporate events, festivals, and private celebrations across India.",
   keywords: [
     "MEHKAM LUXE",
     "luxury event fragrance India",
     "wedding fragrance experience",
+    "ambient venue scenting",
     "corporate event scenting",
     "royal Indian fragrance house",
     "bespoke event scenting",
   ],
+  authors: [{ name: "MEHKAM LUXE" }],
+  creator: "MEHKAM LUXE",
+  publisher: "MEHKAM LUXE",
+  category: "Luxury Event Services",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: siteUrl,
     siteName: "MEHKAM LUXE",
-    title: "MEHKAM LUXE — Royal Event Fragrance Experiences",
+    title: "MEHKAM LUXE — Bespoke Event Fragrance Experiences",
     description:
-      "Creating extraordinary fragrance experiences for weddings, celebrations and special occasions across India.",
+      "Designing and installing bespoke ambient scenting for weddings, corporate gatherings, festivals, and private celebrations across India.",
+    images: [
+      {
+        url: "/images/hero-our-services.jpg",
+        width: 1200,
+        height: 675,
+        alt: "MEHKAM LUXE — Luxury Event Fragrance Experiences",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "MEHKAM LUXE — Royal Event Fragrance Experiences",
+    title: "MEHKAM LUXE — Bespoke Event Fragrance Experiences",
     description: "Where Royal Traditions Meet the Art of Fragrance.",
+    images: ["/images/hero-our-services.jpg"],
   },
 };
 
@@ -72,10 +100,18 @@ export default function RootLayout({
     "@type": "LocalBusiness",
     name: "MEHKAM LUXE",
     description:
-      "Luxury event fragrance experience brand combining traditional Indian royal aesthetics with modern fragrance diffusion solutions.",
+      "Luxury event fragrance experience brand designing and installing bespoke ambient scenting for weddings, corporate events, festivals, and private celebrations.",
     url: siteUrl,
+    logo: `${siteUrl}/images/main-logo.png`,
+    image: `${siteUrl}/images/hero-our-services.jpg`,
     areaServed: "India",
     priceRange: "$$$$",
+    serviceType: [
+      "Wedding Fragrance Experiences",
+      "Corporate Event Scenting",
+      "Festival & Celebration Scenting",
+      "Private Party Fragrance Atmospheres",
+    ],
   };
 
   return (

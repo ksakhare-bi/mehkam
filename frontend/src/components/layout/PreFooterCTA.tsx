@@ -21,6 +21,11 @@ export function PreFooterCTA({
           <h2 className="mt-3 font-display text-4xl md:text-5xl font-semibold text-royal leading-[1.06] tracking-[-0.015em]">
             {heading}
           </h2>
+          <p className="mt-3 text-sm text-charcoal/80 font-normal leading-relaxed max-w-xl">
+            Share your venue, guest flow, and celebration dates, and our
+            fragrance concierge will curate a bespoke scent plan within 24
+            hours.
+          </p>
         </div>
         <Link href={href} className="btn-royal shrink-0 self-start md:self-auto">
           <span>{buttonLabel}</span>

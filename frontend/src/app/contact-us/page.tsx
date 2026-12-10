@@ -18,8 +18,15 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Request a bespoke event fragrance consultation with MEHKAM LUXE via our enquiry form or WhatsApp.",
+    "Request a bespoke event fragrance consultation with MEHKAM LUXE via our enquiry form or WhatsApp concierge.",
   alternates: { canonical: "/contact-us" },
+  openGraph: {
+    title: "Contact Us | MEHKAM LUXE",
+    description:
+      "Book a bespoke fragrance consultation for your wedding, corporate event, or private celebration.",
+    url: "/contact-us",
+    images: [{ url: "/images/hero-contact-us.jpg", width: 1200, height: 675 }],
+  },
 };
 
 export default async function ContactUsPage({

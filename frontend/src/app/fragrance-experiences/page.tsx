@@ -12,15 +12,28 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Fragrance Experiences",
   description:
-    "Discover how thoughtfully selected fragrances can transform wedding entrances, reception halls, corporate spaces, and special celebrations.",
+    "Discover how thoughtfully selected fragrances transform wedding entrances, reception halls, corporate spaces, and special celebrations.",
   alternates: { canonical: "/fragrance-experiences" },
+  openGraph: {
+    title: "Fragrance Experiences | MEHKAM LUXE",
+    description:
+      "Explore curated scent environments and our five signature olfactory families for unforgettable celebrations.",
+    url: "/fragrance-experiences",
+    images: [
+      {
+        url: "/images/hero-fragrance-experiences.jpg",
+        width: 1200,
+        height: 675,
+      },
+    ],
+  },
 };
 
 const OLFACTORY_FAMILIES = [
   {
     name: "Floral",
     notes: "Rose · Mogra · Lavender",
-    mood: "Romantic, welcoming, and luminous—ideal for wedding entrances, mandaps, and daytime celebrations.",
+    mood: "Romantic, welcoming, and luminous, making it ideal for wedding entrances, mandaps, and daytime celebrations.",
     imageUrl: "/images/fragrance-floral.jpg",
   },
   {
@@ -43,7 +56,7 @@ const OLFACTORY_FAMILIES = [
   },
   {
     name: "Sweet",
-    notes: "Vanilla · Caramel · Warm Spices",
+    notes: "Vanilla · Caramel · Hot Spices",
     mood: "Inviting celebratory warmth for milestone soirées and winter courtyard gatherings.",
     imageUrl: "/images/fragrance-sweet.jpg",
   },

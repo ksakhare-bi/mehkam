@@ -11,8 +11,15 @@ import { HERO_FALLBACK_IMAGES } from "@/lib/site-defaults";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "The Story Behind MEHKAM LUXE — transforming celebrations and special occasions through the art of fragrance.",
+    "The Story Behind MEHKAM LUXE, transforming celebrations and special occasions through bespoke ambient fragrance.",
   alternates: { canonical: "/about-us" },
+  openGraph: {
+    title: "About Us | MEHKAM LUXE",
+    description:
+      "Discover the philosophy, vision, and craft behind MEHKAM LUXE event fragrance experiences.",
+    url: "/about-us",
+    images: [{ url: "/images/hero-about-us.jpg", width: 1200, height: 675 }],
+  },
 };
 
 const PILLARS = [

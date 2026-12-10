@@ -12,8 +12,15 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Our Services",
   description:
-    "Explore bespoke fragrance experiences for weddings, corporate events, festivals, and private celebrations.",
+    "Explore bespoke ambient scenting services for weddings, corporate events, festivals, and private celebrations across India.",
   alternates: { canonical: "/our-services" },
+  openGraph: {
+    title: "Our Services | MEHKAM LUXE",
+    description:
+      "Bespoke venue scenting and discreet micro-diffusion for weddings, corporate events, festivals, and private gatherings.",
+    url: "/our-services",
+    images: [{ url: "/images/hero-our-services.jpg", width: 1200, height: 675 }],
+  },
 };
 
 const APPROACH_STEPS = [
@@ -48,7 +55,7 @@ const VENUE_PLANNING = [
     eyebrow: "Indoor Venues",
     title: "Ballrooms, Foyers & Lounges",
     description:
-      "Balanced intensity calibrated to ceiling height, HVAC airflow, and guest capacity—ensuring a gentle, refined presence throughout dining and networking.",
+      "Balanced intensity calibrated to ceiling height, HVAC airflow, and guest capacity to ensure a gentle, refined presence throughout dining and networking.",
   },
   {
     eyebrow: "Open-Air Settings",
@@ -61,6 +68,29 @@ const VENUE_PLANNING = [
     title: "Distinct Scents Per Ritual",
     description:
       "Pair bright floral or fresh notes for daytime mehendi and haldi ceremonies with deep oud, amber, and sandalwood for evening sangeets and receptions.",
+  },
+];
+
+const BOOKING_STEPS = [
+  {
+    step: "Step 01",
+    title: "Share Your Venue",
+    detail: "Tell us your event type, venue layout, and celebration dates.",
+  },
+  {
+    step: "Step 02",
+    title: "Select Your Scents",
+    detail: "Pair curated fragrances for entrances, mandaps, halls, or lounges.",
+  },
+  {
+    step: "Step 03",
+    title: "We Handle Setup",
+    detail: "Our team installs whisper-quiet diffusers discreetly before arrival.",
+  },
+  {
+    step: "Step 04",
+    title: "Guests Remember It",
+    detail: "With zero smoke or residue, enjoy an inviting atmosphere all event long.",
   },
 ];
 
@@ -192,6 +222,34 @@ export default async function OurServicesPage() {
                   </p>
                 </div>
               </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How Booking Works — Clear 4-Step Turnkey Process */}
+      <section className="bg-cream py-20 md:py-24 px-6 border-t border-royal/15">
+        <div className="max-w-7xl mx-auto">
+          <Reveal className="text-center max-w-2xl mx-auto mb-14">
+            <p className="eyebrow">Simple Booking</p>
+            <h2 className="mt-3 font-display text-4xl md:text-5xl font-semibold text-royal leading-[1.06] tracking-[-0.015em]">
+              How Booking Works
+            </h2>
+          </Reveal>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 bg-ivory/55 border border-royal/15 p-6 sm:p-10">
+            {BOOKING_STEPS.map((b) => (
+              <div key={b.step} className="border-t border-royal/15 pt-4">
+                <p className="text-[10.5px] uppercase tracking-[0.2em] text-gold-text font-medium">
+                  {b.step}
+                </p>
+                <h3 className="mt-1.5 font-display text-2xl font-semibold text-royal">
+                  {b.title}
+                </h3>
+                <p className="mt-2 text-base text-charcoal/80 font-normal leading-relaxed">
+                  {b.detail}
+                </p>
+              </div>
             ))}
           </div>
         </div>

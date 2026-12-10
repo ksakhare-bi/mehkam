@@ -106,6 +106,7 @@ const FRAGRANCE_FAMILIES = [
     num: "01",
     name: "Floral",
     notes: "Rose, Jasmine, Lavender",
+    idealFor: "Mandaps & Welcome Foyers",
     description:
       "Soft, romantic petals curated for mandaps, welcome foyers, and daytime celebrations.",
     imageUrl: "/images/fragrance-floral.jpg",
@@ -114,6 +115,7 @@ const FRAGRANCE_FAMILIES = [
     num: "02",
     name: "Woody",
     notes: "Sandalwood, Cedarwood",
+    idealFor: "Heritage Halls & Lounges",
     description:
       "Grounding, regal warmth suited for heritage halls, lounges, and executive spaces.",
     imageUrl: "/images/fragrance-woody.jpg",
@@ -122,6 +124,7 @@ const FRAGRANCE_FAMILIES = [
     num: "03",
     name: "Oriental",
     notes: "Oud, Amber, Musk",
+    idealFor: "Receptions & Festive Galas",
     description:
       "Opulent evening depth designed for receptions, sangeets, and festive galas.",
     imageUrl: "/images/fragrance-oriental.jpg",
@@ -130,6 +133,7 @@ const FRAGRANCE_FAMILIES = [
     num: "04",
     name: "Fresh",
     notes: "Citrus, Green Tea, Aquatic",
+    idealFor: "Corporate Summits & Launches",
     description:
       "Crisp, uplifting clarity ideal for corporate summits, showrooms, and day events.",
     imageUrl: "/images/fragrance-fresh.jpg",
@@ -138,6 +142,7 @@ const FRAGRANCE_FAMILIES = [
     num: "05",
     name: "Sweet",
     notes: "Vanilla, Caramel, Warm Spices",
+    idealFor: "Private Soirées & Dinners",
     description:
       "Inviting celebratory warmth for private soirées and intimate winter gatherings.",
     imageUrl: "/images/fragrance-sweet.jpg",
@@ -174,9 +179,10 @@ export default async function HomePage() {
             <br className="hidden sm:inline" /> Meet the Art of{" "}
             <em className="italic font-normal text-gold-light">Fragrance.</em>
           </h1>
-          <p className="mt-6 text-base sm:text-[17px] font-light leading-[1.65] max-w-lg text-cream/85">
-            Creating extraordinary fragrance experiences for weddings,
-            celebrations and special occasions.
+          <p className="mt-6 text-base sm:text-[17px] font-light leading-[1.65] max-w-xl text-cream/85">
+            We design and install bespoke ambient scenting for wedding venues,
+            corporate events, and private celebrations, transforming every hall
+            and courtyard without smoke or visible equipment.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <Link
@@ -213,9 +219,9 @@ export default async function HomePage() {
               Our Signature Experiences
             </h2>
             <p className="mt-4 text-[16px] text-charcoal/75 font-normal leading-[1.65]">
-              MEHKAM LUXE is a luxury event fragrance experience company that
-              brings together carefully selected fragrances and modern fragrance
-              diffusion solutions to create memorable atmospheres.
+              Beyond retail perfume bottles, we deliver complete venue scenting
+              on-site. We pair fine fragrances with discreet micro-diffusion,
+              handling setup and calibration before your first guest arrives.
             </p>
           </Reveal>
 
@@ -490,6 +496,9 @@ export default async function HomePage() {
                         <h3 className="font-display text-2xl font-semibold text-royal group-hover:text-gold-text transition-colors duration-300">
                           {fam.name}
                         </h3>
+                        <p className="mt-1 text-[10.5px] uppercase tracking-[0.14em] text-gold-text font-medium">
+                          {fam.idealFor}
+                        </p>
                         <p className="mt-2 text-xs text-charcoal/75 font-normal leading-relaxed">
                           {fam.description}
                         </p>

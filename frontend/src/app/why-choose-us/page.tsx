@@ -19,8 +19,17 @@ import { HERO_FALLBACK_IMAGES } from "@/lib/site-defaults";
 export const metadata: Metadata = {
   title: "Why Choose Us",
   description:
-    "The MEHKAM LUXE Difference — premium fragrance selection, modern fragrance solutions, personalised experiences, and attention to every detail.",
+    "The MEHKAM LUXE Difference: premium fragrance selection, discreet cold-air diffusion, personalised experiences, and white-glove setup.",
   alternates: { canonical: "/why-choose-us" },
+  openGraph: {
+    title: "Why Choose Us | MEHKAM LUXE",
+    description:
+      "Learn why wedding planners, luxury hotels, and brands trust MEHKAM LUXE for residue-free event scenting.",
+    url: "/why-choose-us",
+    images: [
+      { url: "/images/hero-why-choose-us.jpg", width: 1200, height: 675 },
+    ],
+  },
 };
 
 const PROMISE_PILLARS = [

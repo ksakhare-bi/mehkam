@@ -67,7 +67,7 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
     shortDescription:
       "Bespoke atmospheric scenting for royal wedding ceremonies, mandaps, receptions, and multi-day celebrations.",
     fullDescription:
-      "Create unforgettable fragrance atmospheres across every chapter of a wedding—from the welcoming warmth of the baraat and floral richness of the pheras to the regal elegance of the evening reception. Each celebration is thoughtfully paired with fragrances that complement your decor, season, and venue architecture.",
+      "Create unforgettable fragrance atmospheres across every chapter of a wedding, from the welcoming warmth of the baraat and floral richness of the pheras to the regal elegance of the evening reception. Each celebration is thoughtfully paired with fragrances that complement your decor, season, and venue architecture.",
     highlights: [
       "Welcome & Entrance Scenting",
       "Mandap & Ceremony Atmospheres",
@@ -178,7 +178,7 @@ export const DEFAULT_EXPERIENCES: ExperienceItem[] = [
     slug: "festival-special",
     title: "Festival & Special Occasion Experiences",
     description:
-      "Celebratory atmospheres infused with timeless Indian heritage—creating warmth, reverence, and joy for cultural and festive gatherings.",
+      "Celebratory atmospheres infused with timeless Indian heritage to create warmth, reverence, and joy for cultural and festive gatherings.",
     suitableEvents: ["Diwali Galas", "Cultural Evenings", "Housewarmings"],
     selectionApproach: "Rich saffron, mogra, oud, and warm spice harmonies.",
     imageUrl: "/images/experience-festival-special.jpg",
@@ -188,7 +188,7 @@ export const DEFAULT_EXPERIENCES: ExperienceItem[] = [
     slug: "personalised",
     title: "Personalised Fragrance Experiences",
     description:
-      "One-on-one fragrance curation tailored to your story, guest mood, and venue character—turning personal milestones into lasting sensory memories.",
+      "One-on-one fragrance curation tailored to your story, guest mood, and venue character to turn personal milestones into lasting sensory memories.",
     suitableEvents: ["Anniversaries", "Milestone Birthdays", "Private Dinners"],
     selectionApproach:
       "Bespoke consultation to pair your preferred scent family with the space.",
