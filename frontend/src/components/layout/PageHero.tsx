@@ -40,7 +40,7 @@ export function PageHero({
           {title}
         </h1>
         {subtitle ? (
-          <p className="mt-6 max-w-xl text-base sm:text-[17px] text-cream/85 font-normal leading-[1.65]">
+          <p className="mt-6 max-w-xl text-base sm:text-[17px] text-cream/85 font-light leading-[1.65]">
             {subtitle}
           </p>
         ) : null}

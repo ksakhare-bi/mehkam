@@ -45,7 +45,7 @@ export function SectionHeader({
       )}
       {subtitle ? (
         <p
-          className={`text-sm md:text-base leading-relaxed max-w-[65ch] ${
+          className={`text-sm md:text-base font-light leading-relaxed max-w-[65ch] ${
             isCentered ? "mx-auto" : ""
           } ${light ? "text-ivory/85" : "text-charcoal/85"}`}
         >

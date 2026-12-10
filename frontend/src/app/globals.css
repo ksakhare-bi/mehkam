@@ -7,14 +7,14 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-ivory: #E9DCC5;
-  --color-cream: #F5EEE4;
-  --color-gold: #B18B58;
-  --color-gold-light: #D2B48A;
-  --color-gold-deep: #8E6B3E;
-  --color-gold-text: #7A5A2E;
-  --color-royal: #553A2D;
-  --color-charcoal: #29231F;
+  --color-ivory: #D9B9B7;
+  --color-cream: #F6EDE5;
+  --color-gold: #B77B70;
+  --color-gold-light: #E8C9A5;
+  --color-gold-deep: #C6A16B;
+  --color-gold-text: #713C48;
+  --color-royal: #713C48;
+  --color-charcoal: #49313A;
   --font-sans: var(--font-montserrat), system-ui, sans-serif;
   --font-display: var(--font-cormorant), Georgia, serif;
   --font-accent: var(--font-playfair), Georgia, serif;
@@ -42,34 +42,34 @@
 }
 
 :root {
-  --royal-ivory: #E9DCC5;
-  --warm-cream: #F5EEE4;
-  --antique-gold: #B18B58;
-  --gold-light: #D2B48A;
-  --gold-deep: #8E6B3E;
-  --gold-text: #7A5A2E;
-  --royal-brown: #553A2D;
-  --deep-charcoal: #29231F;
+  --royal-ivory: #D9B9B7;
+  --warm-cream: #F6EDE5;
+  --antique-gold: #B77B70;
+  --gold-light: #E8C9A5;
+  --gold-deep: #C6A16B;
+  --gold-text: #713C48;
+  --royal-brown: #713C48;
+  --deep-charcoal: #49313A;
   --ease-royal: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --background: #F5EEE4;
-  --foreground: #29231F;
-  --card: #F5EEE4;
-  --card-foreground: #29231F;
-  --popover: #F5EEE4;
-  --popover-foreground: #29231F;
-  --primary: #553A2D;
-  --primary-foreground: #F5EEE4;
-  --secondary: #E9DCC5;
-  --secondary-foreground: #29231F;
-  --muted: #E9DCC5;
-  --muted-foreground: #553A2D;
-  --accent: #B18B58;
-  --accent-foreground: #29231F;
+  --background: #F6EDE5;
+  --foreground: #713C48;
+  --card: #F6EDE5;
+  --card-foreground: #713C48;
+  --popover: #F6EDE5;
+  --popover-foreground: #713C48;
+  --primary: #713C48;
+  --primary-foreground: #F6EDE5;
+  --secondary: #D9B9B7;
+  --secondary-foreground: #713C48;
+  --muted: #D9B9B7;
+  --muted-foreground: #713C48;
+  --accent: #B77B70;
+  --accent-foreground: #F6EDE5;
   --destructive: #991b1b;
-  --border: rgba(177, 139, 88, 0.35);
-  --input: rgba(177, 139, 88, 0.45);
-  --ring: #553A2D;
+  --border: rgba(199, 169, 149, 0.45);
+  --input: rgba(199, 169, 149, 0.55);
+  --ring: #713C48;
   --radius: 0px;
 }
 
@@ -84,7 +84,7 @@
   }
   body {
     background-color: var(--warm-cream);
-    color: var(--deep-charcoal);
+    color: var(--royal-brown);
     line-height: 1.7;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
@@ -96,6 +96,9 @@
     font-weight: 500;
     line-height: 1.08;
     letter-spacing: -0.01em;
+  }
+  h2, h3, h4 {
+    font-weight: 600;
   }
   :focus-visible {
     outline: 2px solid var(--royal-brown);

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -7,12 +8,10 @@ import { Menu, MessageCircle, X } from "lucide-react";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/about-us", label: "About Us" },
   { href: "/our-services", label: "Our Services" },
+  { href: "/about-us", label: "About Us" },
   { href: "/fragrance-experiences", label: "Fragrance Experiences" },
-  { href: "/gallery", label: "Gallery" },
   { href: "/why-choose-us", label: "Why Choose Us" },
-  { href: "/contact-us", label: "Contact Us" },
 ];
 
 export function Navbar({ whatsappNumber }: { whatsappNumber: string }) {
@@ -56,28 +55,20 @@ export function Navbar({ whatsappNumber }: { whatsappNumber: string }) {
         }`}
       >
         <div className="max-w-[95%] mx-auto px-6 h-20 flex items-center justify-between gap-4">
-          {/* Logo Left */}
+          {/* Logo Left (aligned with max-w-7xl sections while right nav stays at 95% edge) */}
           <Link
             href="/"
-            className="flex flex-col items-start leading-none group shrink-0"
+            className="flex items-center shrink-0 xl:ml-[max(0px,calc(47.5vw-40rem))]"
             aria-label="MEHKAM LUXE Home"
           >
-            <span
-              className={`font-display text-2xl font-medium tracking-[0.22em] transition-colors ${
-                scrolled
-                  ? "text-royal group-hover:text-gold-text"
-                  : "text-cream group-hover:text-gold"
-              }`}
-            >
-              MEHKAM
-            </span>
-            <span
-              className={`font-sans text-[9.5px] font-normal tracking-[0.38em] uppercase mt-0.5 pl-0.5 ${
-                scrolled ? "text-gold-text" : "text-gold"
-              }`}
-            >
-              LUXE
-            </span>
+            <Image
+              src="/images/main-logo.png"
+              alt="MEHKAM LUXE"
+              width={60}
+              height={60}
+              priority
+              className="h-16 w-16 object-contain"
+            />
           </Link>
 
           {/* Desktop Navigation Right */}
@@ -119,7 +110,7 @@ export function Navbar({ whatsappNumber }: { whatsappNumber: string }) {
                   : "btn-royal !bg-cream !border-cream !text-charcoal hover:!bg-gold hover:!border-gold"
               }`}
             >
-              Enquire Now
+              Contact Us
             </Link>
           </nav>
 
@@ -129,7 +120,7 @@ export function Navbar({ whatsappNumber }: { whatsappNumber: string }) {
               href="/contact-us"
               className="hidden sm:inline-flex btn-royal !py-2.5 !px-4 !text-[10.5px]"
             >
-              Enquire Now
+              Contact Us
             </Link>
             <button
               type="button"
@@ -157,14 +148,13 @@ export function Navbar({ whatsappNumber }: { whatsappNumber: string }) {
           className="fixed inset-0 z-50 bg-charcoal text-cream flex flex-col justify-between p-6 overflow-y-auto"
         >
           <div className="flex items-center justify-between border-b border-gold/25 pb-4">
-            <div className="flex flex-col leading-none">
-              <span className="font-display text-2xl tracking-[0.22em] text-cream">
-                MEHKAM
-              </span>
-              <span className="text-[10px] tracking-[0.42em] text-gold uppercase mt-0.5">
-                LUXE
-              </span>
-            </div>
+            <Image
+              src="/images/main-logo.png"
+              alt="MEHKAM LUXE"
+              width={52}
+              height={52}
+              className="h-13 w-13 object-contain"
+            />
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
@@ -208,7 +198,7 @@ export function Navbar({ whatsappNumber }: { whatsappNumber: string }) {
               onClick={() => setMobileOpen(false)}
               className="btn-gold-outline w-full sm:w-auto"
             >
-              Enquire Now
+              Contact Us
             </Link>
             <a
               href={waHref}

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { InstagramIcon } from "./InstagramIcon";
@@ -12,25 +13,26 @@ export function Footer({ contact }: { contact: SiteContactInfo }) {
       <div className="max-w-7xl mx-auto px-6 py-16 md:py-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12">
         {/* Column 1: Brand */}
         <div className="lg:col-span-4">
-          <Link href="/" className="inline-flex flex-col leading-none">
-            <span className="font-display text-2xl tracking-[0.22em] text-cream">
-              MEHKAM
-            </span>
-            <span className="text-[10px] tracking-[0.42em] text-gold uppercase mt-1">
-              LUXE
-            </span>
+          <Link href="/" className="inline-block">
+            <Image
+              src="/images/main-logo.png"
+              alt="MEHKAM — Fragrance That Celebrates Moments"
+              width={150}
+              height={150}
+              className="w-36 h-36 object-contain"
+            />
           </Link>
-          <p className="mt-5 font-display italic text-lg text-ivory/85 max-w-xs leading-relaxed">
+          <p className="mt-4 font-display italic text-base font-medium text-cream max-w-xs leading-relaxed">
             {contact.tagline}
           </p>
         </div>
 
         {/* Column 2: Services */}
         <div className="lg:col-span-3">
-          <h3 className="font-sans text-[11px] font-normal uppercase tracking-[0.24em] text-gold-light">
+          <h3 className="font-sans text-[11px] font-semibold uppercase tracking-[0.24em] text-gold-light">
             Services
           </h3>
-          <ul className="mt-5 space-y-2.5 text-sm text-ivory/80 font-light">
+          <ul className="mt-5 space-y-2.5 text-sm text-cream/95 font-medium">
             <li>
               <Link
                 href="/our-services#weddings"
@@ -68,10 +70,20 @@ export function Footer({ contact }: { contact: SiteContactInfo }) {
 
         {/* Column 3: Explore */}
         <div className="lg:col-span-2">
-          <h3 className="font-sans text-[11px] font-normal uppercase tracking-[0.24em] text-gold-light">
+          <h3 className="font-sans text-[11px] font-semibold uppercase tracking-[0.24em] text-gold-light">
             Explore
           </h3>
-          <ul className="mt-5 space-y-2.5 text-sm text-ivory/80 font-light">
+          <ul className="mt-5 space-y-2.5 text-sm text-cream/95 font-medium">
+            <li>
+              <Link href="/" className="hover:text-gold transition-colors">
+                Home
+              </Link>
+            </li>
+            <li>
+              <Link href="/our-services" className="hover:text-gold transition-colors">
+                Our Services
+              </Link>
+            </li>
             <li>
               <Link href="/about-us" className="hover:text-gold transition-colors">
                 About Us
@@ -83,19 +95,6 @@ export function Footer({ contact }: { contact: SiteContactInfo }) {
                 className="hover:text-gold transition-colors"
               >
                 Fragrance Experiences
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/fragrance-collection"
-                className="hover:text-gold transition-colors"
-              >
-                Fragrance Collection
-              </Link>
-            </li>
-            <li>
-              <Link href="/gallery" className="hover:text-gold transition-colors">
-                Gallery
               </Link>
             </li>
             <li>
@@ -119,10 +118,10 @@ export function Footer({ contact }: { contact: SiteContactInfo }) {
 
         {/* Column 4: Contact */}
         <div className="lg:col-span-3">
-          <h3 className="font-sans text-[11px] font-normal uppercase tracking-[0.24em] text-gold-light">
+          <h3 className="font-sans text-[11px] font-semibold uppercase tracking-[0.24em] text-gold-light">
             Contact
           </h3>
-          <ul className="mt-5 space-y-3 text-sm text-ivory/80 font-light">
+          <ul className="mt-5 space-y-3 text-sm text-cream/95 font-medium">
             <li className="flex items-start gap-3">
               <Phone className="h-4 w-4 text-gold shrink-0 mt-1" strokeWidth={1.5} />
               <a
@@ -154,7 +153,7 @@ export function Footer({ contact }: { contact: SiteContactInfo }) {
             </li>
             <li className="flex items-start gap-3">
               <MapPin className="h-4 w-4 text-gold shrink-0 mt-1" strokeWidth={1.5} />
-              <span className="text-ivory/75 text-xs leading-relaxed">
+              <span className="text-cream/90 text-xs font-medium leading-relaxed">
                 {contact.businessAddress} · {contact.serviceLocations}
               </span>
             </li>
@@ -164,7 +163,7 @@ export function Footer({ contact }: { contact: SiteContactInfo }) {
 
       {/* Bottom Bar */}
       <div className="border-t border-cream/10 py-6 px-6">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[10.5px] tracking-[0.22em] text-ivory/55 uppercase">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[10.5px] font-medium tracking-[0.22em] text-cream/80 uppercase">
           <p>© {new Date().getFullYear()} {contact.brandName}</p>
           <p>Weddings · Corporate Events · Festivals · Private Parties</p>
         </div>

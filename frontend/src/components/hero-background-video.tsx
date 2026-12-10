@@ -27,7 +27,7 @@ export function HeroBackgroundVideo({
         alt={fallbackAlt}
         fill
         priority
-        className="object-cover opacity-60 animate-hero-slow"
+        className="object-cover opacity-100 animate-hero-slow"
         sizes="(min-width: 1024px) 80vw, 100vw"
       />
     );
@@ -44,7 +44,7 @@ export function HeroBackgroundVideo({
       preload="auto"
       aria-hidden="true"
       onError={() => setHasError(true)}
-      className="absolute inset-0 h-full w-full object-cover opacity-75"
+      className="absolute inset-0 h-full w-full object-cover opacity-100"
     />
   );
 }

@@ -42,16 +42,30 @@ export default function AboutUsPage() {
         imageUrl={HERO_FALLBACK_IMAGES.aboutHero}
       />
 
-      {/* 1. Our Story — 2-column editorial split with showroom image */}
-      <section className="bg-cream py-20 md:py-28 px-6">
-        <Reveal className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          <div className="lg:col-span-6 space-y-5">
+      {/* 1. Our Story — 50/50 Full-Bleed Split (matching Home Essence of MEHKAM LUXE) */}
+      <section className="grid grid-cols-1 lg:grid-cols-2 min-h-[640px]">
+        <div className="relative min-h-[380px] lg:min-h-[540px] bg-ivory">
+          <Image
+            src="/images/essence-mehkam.jpg"
+            alt="The Essence of MEHKAM LUXE"
+            fill
+            className="object-cover"
+            sizes="(max-width: 1024px) 100vw, 50vw"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-t from-black/35 via-black/15 to-transparent pointer-events-none"
+            aria-hidden="true"
+          />
+        </div>
+
+        <div className="bg-ivory/75 flex items-center px-8 sm:px-14 lg:px-20 py-16 md:py-24">
+          <Reveal className="max-w-lg">
             <p className="eyebrow">Our Story</p>
-            <h2 className="mt-3 font-display text-4xl md:text-5xl font-medium text-royal leading-[1.06] tracking-[-0.015em]">
+            <h2 className="mt-4 font-display text-4xl md:text-5xl text-royal leading-[1.06] tracking-[-0.015em]">
               Fragrance as an emotion.
             </h2>
 
-            <div className="pt-2 space-y-5 text-[15px] md:text-base text-charcoal/80 leading-[1.75] font-normal">
+            <div className="mt-6 space-y-4 text-[15px] text-charcoal/80 leading-[1.7] font-normal">
               <p>
                 MEHKAM LUXE is a luxury fragrance experience brand dedicated to
                 transforming celebrations and special occasions through the art
@@ -68,20 +82,8 @@ export default function AboutUsPage() {
                 discreet diffusion engineering so every space feels effortless.
               </p>
             </div>
-          </div>
-
-          <div className="lg:col-span-6">
-            <div className="relative aspect-[4/3] w-full overflow-hidden bg-ivory ring-1 ring-inset ring-royal/10">
-              <Image
-                src="/images/Gilded Fragrance Boutique Showroom.png"
-                alt="MEHKAM LUXE fragrance atelier and showroom"
-                fill
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 45vw"
-              />
-            </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </section>
 
       {/* 2. Vision, Mission, Philosophy — 3 columns with vertical dividers on warm ivory */}
