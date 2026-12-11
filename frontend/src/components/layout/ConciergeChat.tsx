@@ -35,6 +35,37 @@ const WELCOME_MESSAGE: ChatMessage = {
   followUps: CONCIERGE_FAQS.filter((f) => QUICK_FAQ_IDS.includes(f.id)),
 };
 
+function renderMessageContent(text: string) {
+  const firstIdx = text.search(/\b1\)\s+/);
+  if (firstIdx === -1 || !/\b2\)\s+/.test(text)) {
+    return text;
+  }
+
+  const intro = text.slice(0, firstIdx).trim();
+  const listPart = text.slice(firstIdx);
+  const rawItems = listPart
+    .split(/(?:,\s*(?:and\s+)?|\s+)\b\d+\)\s+/)
+    .map((s) => s.replace(/^\d+\)\s+/, "").replace(/[.,\s]+$/, "").trim())
+    .filter(Boolean);
+
+  if (rawItems.length < 2) {
+    return text;
+  }
+
+  return (
+    <div>
+      {intro ? <p>{intro}</p> : null}
+      <ol className="mt-1.5 space-y-1 list-decimal pl-4">
+        {rawItems.map((item, idx) => (
+          <li key={idx} className="leading-relaxed">
+            {item}
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 export function ConciergeChat({
   open,
   onClose,
@@ -48,6 +79,7 @@ export function ConciergeChat({
 }) {
   const [messages, setMessages] = useState<ChatMessage[]>([WELCOME_MESSAGE]);
   const [input, setInput] = useState("");
+  const [isTyping, setIsTyping] = useState(false);
   const [showEnquiryForm, setShowEnquiryForm] = useState(false);
   const [enquirySubmitted, setEnquirySubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -62,6 +94,22 @@ export function ConciergeChat({
   });
 
   const scrollRef = useRef<HTMLDivElement>(null);
+  const replyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    if (!open || window.innerWidth >= 640) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [open]);
+
+  useEffect(() => {
+    return () => {
+      if (replyTimerRef.current) clearTimeout(replyTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -92,7 +140,7 @@ export function ConciergeChat({
     if (open && scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
-  }, [messages, open, showEnquiryForm]);
+  }, [messages, open, showEnquiryForm, isTyping]);
 
   if (!open) return null;
 
@@ -112,67 +160,68 @@ export function ConciergeChat({
         )
       : undefined;
 
-  const handleFaqClick = (entry: FaqEntry) => {
-    const followUps = getFollowUps(entry);
-
+  const queueReply = (
+    userText: string,
+    reply: Omit<ChatMessage, "id" | "role">
+  ) => {
+    if (replyTimerRef.current) clearTimeout(replyTimerRef.current);
     setMessages((prev) => [
       ...prev,
-      { id: `u-${Date.now()}`, role: "user", text: entry.question },
-      {
-        id: `a-${Date.now() + 1}`,
-        role: "assistant",
-        text: entry.answer,
-        followUps,
-      },
+      { id: `u-${Date.now()}`, role: "user", text: userText },
     ]);
+    setIsTyping(true);
+    replyTimerRef.current = setTimeout(() => {
+      setIsTyping(false);
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `a-${Date.now()}`,
+          role: "assistant",
+          ...reply,
+        },
+      ]);
+    }, 2000);
+  };
+
+  const handleFaqClick = (entry: FaqEntry) => {
+    if (isTyping) return;
+    queueReply(entry.question, {
+      text: entry.answer,
+      followUps: getFollowUps(entry),
+    });
   };
 
   const handleSend = (e: React.FormEvent) => {
     e.preventDefault();
+    if (isTyping) return;
     const trimmed = input.trim();
     if (!trimmed) return;
 
     const match = findFaqMatch(trimmed);
-    const userMsg: ChatMessage = {
-      id: `u-${Date.now()}`,
-      role: "user",
-      text: trimmed,
-    };
 
     if (match) {
-      const followUps = getFollowUps(match);
-      setMessages((prev) => [
-        ...prev,
-        userMsg,
-        {
-          id: `a-${Date.now() + 1}`,
-          role: "assistant",
-          text: match.answer,
-          followUps,
-        },
-      ]);
+      queueReply(trimmed, {
+        text: match.answer,
+        followUps: getFollowUps(match),
+      });
     } else {
       setLeadForm((prev) => ({
         ...prev,
         message: prev.message || trimmed,
       }));
-      setMessages((prev) => [
-        ...prev,
-        userMsg,
-        {
-          id: `a-${Date.now() + 1}`,
-          role: "assistant",
-          text: "We'd love to assist you personally with that. Please reach out to our team directly on WhatsApp or Instagram, or leave your details below.",
-          recommendSocial: true,
-          userQuery: trimmed,
-        },
-      ]);
+      queueReply(trimmed, {
+        text: "We'd love to assist you personally with that. Please reach out to our team directly on WhatsApp or Instagram, or leave your details below.",
+        recommendSocial: true,
+        userQuery: trimmed,
+      });
     }
 
     setInput("");
   };
 
   const handleClear = () => {
+    if (replyTimerRef.current) clearTimeout(replyTimerRef.current);
+    setIsTyping(false);
     setMessages([WELCOME_MESSAGE]);
     setShowEnquiryForm(false);
     setEnquirySubmitted(false);
@@ -223,11 +272,12 @@ export function ConciergeChat({
   return (
     <div
       role="dialog"
+      aria-modal="true"
       aria-label="MEHKAM LUXE Concierge"
-      className="fixed bottom-20 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[390px] max-h-[min(500px,79vh)] flex flex-col bg-cream border border-royal/15 shadow-[0_24px_60px_-15px_rgba(41,35,31,0.35)] rounded-2xl overflow-hidden"
+      className="fixed inset-0 h-[100dvh] sm:inset-auto sm:bottom-20 sm:right-6 z-50 w-full sm:w-[390px] sm:h-auto sm:max-h-[min(500px,79vh)] flex flex-col bg-cream sm:border sm:border-royal/15 sm:shadow-[0_24px_60px_-15px_rgba(41,35,31,0.35)] rounded-none sm:rounded-2xl overflow-hidden"
     >
       {/* Header */}
-      <div className="bg-royal text-cream px-3.5 py-2.5 flex items-center justify-between border-b border-gold/25">
+      <div className="bg-royal text-cream pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 px-4 sm:py-2.5 sm:px-3.5 flex items-center justify-between border-b border-gold/25 shrink-0">
         <div className="flex items-center gap-2.5">
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cream/10 border border-gold/35 overflow-hidden p-0.5">
             <Image
@@ -243,7 +293,7 @@ export function ConciergeChat({
               MEHKAM LUXE
             </p>
             <p className="text-[11px] text-cream/75 leading-tight mt-0.5">
-              Event Fragrance Concierge
+              Ask Us Anything
             </p>
           </div>
         </div>
@@ -289,7 +339,9 @@ export function ConciergeChat({
                   : "bg-white text-charcoal border border-royal/10 rounded-bl-sm"
               }`}
             >
-              {msg.text}
+              {msg.role === "assistant"
+                ? renderMessageContent(msg.text)
+                : msg.text}
             </div>
 
             {msg.recommendSocial ? (
@@ -330,8 +382,9 @@ export function ConciergeChat({
                   <button
                     key={faq.id}
                     type="button"
+                    disabled={isTyping}
                     onClick={() => handleFaqClick(faq)}
-                    className="text-left px-2.5 py-1 rounded-full bg-white hover:bg-ivory border border-royal/15 hover:border-gold/60 text-[11px] text-royal font-medium transition-colors cursor-pointer shadow-2xs"
+                    className="text-left px-2.5 py-1 rounded-full bg-white hover:bg-ivory border border-royal/15 hover:border-gold/60 text-[11px] text-royal font-medium transition-colors cursor-pointer shadow-2xs disabled:opacity-50"
                   >
                     {faq.question}
                   </button>
@@ -340,6 +393,16 @@ export function ConciergeChat({
             ) : null}
           </div>
         ))}
+
+        {isTyping ? (
+          <div className="flex flex-col items-start" aria-live="polite" aria-label="Typing">
+            <div className="px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-white border border-royal/10 shadow-xs flex items-center gap-1.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-royal/60 animate-bounce [animation-delay:0ms]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-royal/60 animate-bounce [animation-delay:150ms]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-royal/60 animate-bounce [animation-delay:300ms]" />
+            </div>
+          </div>
+        ) : null}
 
         {/* Optional Inline Enquiry History Saver */}
         {showEnquiryForm ? (
@@ -425,7 +488,7 @@ export function ConciergeChat({
       {/* Input Bar */}
       <form
         onSubmit={handleSend}
-        className="p-2.5 bg-white border-t border-royal/10 flex items-center gap-2"
+        className="p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:p-2.5 bg-white border-t border-royal/10 flex items-center gap-2 shrink-0"
       >
         <input
           type="text"
@@ -433,14 +496,14 @@ export function ConciergeChat({
           onChange={(e) => setInput(e.target.value)}
           placeholder="Ask about services, scents, pricing..."
           aria-label="Ask a question"
-          className="flex-1 px-3 py-1.5 text-xs bg-cream/70 border border-royal/15 rounded-full text-charcoal placeholder:text-charcoal/50 focus:outline-none focus:border-gold"
+          className="flex-1 px-4 py-2 sm:px-3 sm:py-1.5 text-base sm:text-xs bg-cream/70 border border-royal/15 rounded-full text-charcoal placeholder:text-charcoal/50 focus:outline-none focus:border-gold"
         />
         <button
           type="submit"
           aria-label="Send question"
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-royal text-cream hover:bg-gold hover:text-charcoal transition-colors cursor-pointer"
+          className="flex h-10 w-10 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full bg-royal text-cream hover:bg-gold hover:text-charcoal transition-colors cursor-pointer"
         >
-          <Send className="h-3.5 w-3.5" />
+          <Send className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
         </button>
       </form>
     </div>

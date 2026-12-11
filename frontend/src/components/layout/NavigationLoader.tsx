@@ -7,11 +7,9 @@ export function NavigationLoader() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [navigating, setNavigating] = useState(false);
-  const [showPill, setShowPill] = useState(false);
   const [progress, setProgress] = useState(0);
 
   const showTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const pillTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const trickleRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const safetyRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const hideRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -19,7 +17,6 @@ export function NavigationLoader() {
 
   const clearTimers = () => {
     if (showTimerRef.current) clearTimeout(showTimerRef.current);
-    if (pillTimerRef.current) clearTimeout(pillTimerRef.current);
     if (trickleRef.current) clearInterval(trickleRef.current);
     if (safetyRef.current) clearTimeout(safetyRef.current);
     if (hideRef.current) clearTimeout(hideRef.current);
@@ -29,7 +26,6 @@ export function NavigationLoader() {
     clearTimers();
     activeRef.current = false;
     setNavigating(false);
-    setShowPill(false);
     setProgress(0);
   };
 
@@ -37,7 +33,6 @@ export function NavigationLoader() {
     const wasVisible = activeRef.current;
     clearTimers();
     activeRef.current = false;
-    setShowPill(false);
 
     if (!wasVisible) {
       setNavigating(false);
@@ -70,10 +65,6 @@ export function NavigationLoader() {
         activeRef.current = true;
         setNavigating(true);
         setProgress(25);
-
-        pillTimerRef.current = setTimeout(() => {
-          setShowPill(true);
-        }, 120);
 
         trickleRef.current = setInterval(() => {
           setProgress((prev) => {
@@ -152,31 +143,14 @@ export function NavigationLoader() {
   if (!navigating) return null;
 
   return (
-    <>
-      {/* Top Progress Bar */}
+    <div
+      aria-hidden="true"
+      className="fixed top-0 inset-x-0 z-[100] h-[3px] pointer-events-none bg-transparent"
+    >
       <div
-        aria-hidden="true"
-        className="fixed top-0 inset-x-0 z-[100] h-[3px] pointer-events-none bg-transparent"
-      >
-        <div
-          className="h-full bg-gradient-to-r from-gold-light via-gold to-royal transition-all duration-100 ease-out shadow-[0_0_10px_rgba(177,139,88,0.65)]"
-          style={{ width: `${progress}%` }}
-        />
-      </div>
-
-      {/* Subtle Loading Pill for slower transitions */}
-      {showPill ? (
-        <div
-          role="status"
-          aria-live="polite"
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] pointer-events-none flex items-center gap-3 bg-cream/95 backdrop-blur-md border border-gold/50 px-5 py-2.5 rounded-full shadow-xl"
-        >
-          <span className="h-5 w-5 rounded-full border-2 border-gold/30 border-t-royal animate-spin" />
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-royal">
-            MEHKAM LUXE · Loading
-          </span>
-        </div>
-      ) : null}
-    </>
+        className="h-full bg-gradient-to-r from-gold-light via-gold to-royal transition-all duration-100 ease-out shadow-[0_0_10px_rgba(177,139,88,0.65)]"
+        style={{ width: `${progress}%` }}
+      />
+    </div>
   );
 }

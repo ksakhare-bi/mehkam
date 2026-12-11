@@ -139,7 +139,9 @@ export function WhatsAppFloat({
               ? "Close concierge menu"
               : "Open concierge, WhatsApp, or Instagram"
           }
-          className="flex h-12 w-12 md:h-13 md:w-13 items-center justify-center rounded-full bg-charcoal text-cream border border-gold/70 shadow-xl transition-all duration-300 hover:bg-gold hover:text-charcoal hover:scale-105 cursor-pointer"
+          className={`${
+            chatOpen ? "hidden sm:flex" : "flex"
+          } h-12 w-12 md:h-13 md:w-13 items-center justify-center rounded-full bg-charcoal text-cream border border-gold/70 shadow-xl transition-all duration-300 hover:bg-gold hover:text-charcoal hover:scale-105 cursor-pointer`}
         >
           {menuOpen || chatOpen ? (
             <X className="h-5 w-5" strokeWidth={1.6} />
