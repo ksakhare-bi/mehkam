@@ -70,7 +70,7 @@ export default async function FragranceExperiencesPage() {
             <Reveal key={exp.id}>
               <article
                 id={exp.slug}
-                className="py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center"
+                className="py-12 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-16 items-center"
               >
                 <div
                   className={`lg:col-span-5 ${
@@ -152,7 +152,7 @@ export default async function FragranceExperiencesPage() {
             {OLFACTORY_FAMILIES.map((fam, idx) => (
               <Reveal key={fam.name} delay={idx * 70}>
                 <div className="bg-cream border border-royal/15 h-full flex flex-col">
-                  <div className="relative aspect-[3/4] w-full overflow-hidden bg-charcoal/10">
+                  <div className="relative h-[240px] sm:h-[260px] w-full overflow-hidden bg-charcoal/10">
                     <Image
                       src={fam.imageUrl}
                       alt={`${fam.name} fragrance family`}
