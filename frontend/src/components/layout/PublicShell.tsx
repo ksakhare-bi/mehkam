@@ -14,7 +14,10 @@ export async function PublicShell({ children }: { children: ReactNode }) {
         {children}
       </main>
       <Footer contact={contact} />
-      <WhatsAppFloat whatsappNumber={contact.whatsappNumber} />
+      <WhatsAppFloat
+        whatsappNumber={contact.whatsappNumber}
+        instagramUrl={contact.instagramUrl}
+      />
     </>
   );
 }

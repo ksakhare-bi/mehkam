@@ -9,19 +9,27 @@ import type { SiteContactInfo } from "@/lib/site-defaults";
  */
 export function Footer({ contact }: { contact: SiteContactInfo }) {
   return (
-    <footer className="bg-charcoal text-cream border-t border-gold/20 pb-20 md:pb-0">
-      <div className="max-w-7xl mx-auto px-6 py-16 md:py-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12">
+    <footer className="bg-charcoal text-cream border-t border-gold/20">
+      <div className="max-w-7xl mx-auto px-6 py-12 md:py-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-12">
         {/* Column 1: Brand */}
-        <div className="lg:col-span-4">
-          <div className="inline-flex flex-col items-center text-center max-w-xs">
-            <Link href="/" className="inline-block">
+        <div className="lg:col-span-4 flex justify-center sm:justify-start">
+          <div className="flex flex-col items-center text-center sm:items-start sm:text-left max-w-xs">
+            <Link href="/" className="inline-flex items-center gap-3.5">
               <Image
                 src="/images/main-logo.png"
                 alt="MEHKAM — Fragrance That Celebrates Moments"
-                width={150}
-                height={150}
-                className="w-40 h-40 object-contain"
+                width={128}
+                height={128}
+                className="w-24 h-24 sm:w-28 sm:h-28 object-contain shrink-0"
               />
+              <span className="flex flex-col items-start text-left leading-none">
+                <span className="font-display text-2xl sm:text-[1.7rem] font-semibold tracking-[0.22em] uppercase text-cream">
+                  MEHKAM
+                </span>
+                <span className="mt-1.5 text-[10px] sm:text-[11px] font-medium tracking-[0.42em] uppercase text-gold-light">
+                  LUXE
+                </span>
+              </span>
             </Link>
             <p className="mt-4 font-display italic text-base font-medium text-cream leading-relaxed">
               {contact.tagline}
@@ -165,9 +173,11 @@ export function Footer({ contact }: { contact: SiteContactInfo }) {
 
       {/* Bottom Bar */}
       <div className="border-t border-cream/10 py-6 px-6">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[10.5px] font-medium tracking-[0.22em] text-cream/80 uppercase">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2.5 text-center md:text-left text-[10.5px] font-medium tracking-[0.16em] sm:tracking-[0.22em] text-cream/80 uppercase">
           <p>© {new Date().getFullYear()} {contact.brandName}</p>
-          <p>Weddings · Corporate Events · Festivals · Private Parties</p>
+          <p className="text-center md:text-right leading-relaxed">
+            Weddings · Corporate Events · Festivals · Private Parties
+          </p>
         </div>
       </div>
     </footer>

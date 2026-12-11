@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, MessageCircle, X } from "lucide-react";
+import { Menu, MessageCircle, Phone, X } from "lucide-react";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -54,27 +54,43 @@ export function Navbar({ whatsappNumber }: { whatsappNumber: string }) {
             : "bg-gradient-to-b from-black/75 via-black/40 to-transparent pt-0.5"
         }`}
       >
-        <div className="max-w-full xl:max-w-[95%] mx-auto px-2 sm:px-6 h-20 md:h-24 flex items-center justify-between gap-3 sm:gap-4">
-          {/* Logo Left (aligned with max-w-7xl sections while right nav stays at 95% edge) */}
+        <div className="max-w-full xl:max-w-[95%] mx-auto px-0.5 sm:px-6 h-20 sm:h-24 md:h-26 flex items-center justify-between gap-1 sm:gap-4">
+          {/* Logo Left */}
           <Link
             href="/"
-            className="flex items-center shrink-0 xl:ml-[max(0px,calc(47.5vw-40rem))]"
+            className="flex items-center gap-2.5 sm:gap-3 shrink-0"
             aria-label="MEHKAM LUXE Home"
           >
             <Image
               src="/images/main-logo.png"
               alt="MEHKAM LUXE"
-              width={84}
-              height={84}
+              width={112}
+              height={112}
               priority
-              className="h-14 w-14 md:h-[85px] md:w-[85px] object-contain"
+              className="h-18 w-18 sm:h-24 sm:w-24 md:h-26 md:w-26 object-contain"
             />
+            <span className="flex flex-col leading-none">
+              <span
+                className={`font-display text-lg sm:text-xl md:text-2xl font-semibold tracking-[0.22em] -ml-2 sm:-ml-0 uppercase transition-colors ${
+                  scrolled ? "text-royal" : "text-cream drop-shadow-xs"
+                }`}
+              >
+                MEHKAM
+              </span>
+              <span
+                className={`mt-1 text-[9px] -ml-2 sm:-ml-0 sm:text-[10px] font-medium tracking-[0.42em] uppercase transition-colors ${
+                  scrolled ? "text-gold-text" : "text-gold-light drop-shadow-xs"
+                }`}
+              >
+                LUXE
+              </span>
+            </span>
           </Link>
 
           {/* Desktop Navigation Right */}
           <nav
             aria-label="Main Navigation"
-            className="hidden xl:flex items-center gap-7"
+            className="hidden xl:flex items-center gap-7 -translate-y-1.5"
           >
             {NAV_LINKS.map((link) => {
               const isActive =
@@ -115,19 +131,30 @@ export function Navbar({ whatsappNumber }: { whatsappNumber: string }) {
           </nav>
 
           {/* Mobile / Tablet Menu Toggle */}
-          <div className="flex xl:hidden items-center gap-3">
+          <div className="flex xl:hidden items-center gap-2 sm:-translate-y-1 md:-translate-y-1.5 mr-3 sm:mr-0">
             <Link
               href="/contact-us"
-              className="hidden sm:inline-flex btn-royal !py-2.5 !px-4 !text-[10.5px]"
+              className="!hidden md:!inline-flex btn-royal !py-2.5 !px-4 !text-[10.5px]"
             >
               Contact Us
+            </Link>
+            <Link
+              href="/contact-us"
+              aria-label="Contact Us"
+              className={`min-h-[44px] min-w-[44px] flex md:hidden items-center justify-center border transition-colors ${
+                scrolled
+                  ? "text-royal border-royal/20 hover:border-gold"
+                  : "text-cream border-gold/60 hover:text-gold"
+              }`}
+            >
+              <Phone className="h-4 w-4" strokeWidth={1.4} />
             </Link>
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
               aria-expanded={mobileOpen}
-              className={`min-h-[44px] min-w-[44px] flex items-center justify-center border transition-colors ${
+              className={`min-h-[44px] min-w-[44px] flex items-center justify-center border transition-colors px-1 ${
                 scrolled
                   ? "text-royal border-royal/20 hover:border-gold"
                   : "text-cream border-gold/60 hover:text-gold"
@@ -148,13 +175,28 @@ export function Navbar({ whatsappNumber }: { whatsappNumber: string }) {
           className="fixed inset-0 z-50 bg-charcoal text-cream flex flex-col justify-between p-6 overflow-y-auto"
         >
           <div className="flex items-center justify-between border-b border-gold/25 pb-4">
-            <Image
-              src="/images/main-logo.png"
-              alt="MEHKAM LUXE"
-              width={52}
-              height={52}
-              className="h-13 w-13 object-contain"
-            />
+            <Link
+              href="/"
+              onClick={() => setMobileOpen(false)}
+              className="flex items-center gap-2.5 sm:gap-3 shrink-0"
+              aria-label="MEHKAM LUXE Home"
+            >
+              <Image
+                src="/images/main-logo.png"
+                alt="MEHKAM LUXE"
+                width={112}
+                height={112}
+                className="h-18 w-18 sm:h-24 sm:w-24 object-contain"
+              />
+              <span className="flex flex-col leading-none">
+                <span className="font-display text-lg sm:text-xl font-semibold tracking-[0.22em] -ml-2 sm:-ml-0 uppercase text-cream">
+                  MEHKAM
+                </span>
+                <span className="mt-1 text-[9px] -ml-2 sm:-ml-0 sm:text-[10px] font-medium tracking-[0.42em] uppercase text-gold-light">
+                  LUXE
+                </span>
+              </span>
+            </Link>
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
@@ -167,7 +209,7 @@ export function Navbar({ whatsappNumber }: { whatsappNumber: string }) {
 
           <nav
             aria-label="Mobile Navigation Links"
-            className="my-auto py-8 flex flex-col items-center gap-4 text-center"
+            className="my-auto py-8 flex flex-col items-center gap-5 text-center"
           >
             {NAV_LINKS.map((link) => {
               const isActive =
@@ -179,7 +221,7 @@ export function Navbar({ whatsappNumber }: { whatsappNumber: string }) {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`min-h-[44px] flex items-center font-display text-3xl tracking-wide transition-colors ${
+                  className={`min-h-[44px] flex items-center font-display text-2xl tracking-wide transition-colors ${
                     isActive ? "text-gold italic" : "text-cream hover:text-gold"
                   }`}
                 >

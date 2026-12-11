@@ -1,0 +1,448 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import {
+  CheckCircle2,
+  MessageCircle,
+  Send,
+  Trash2,
+  X,
+} from "lucide-react";
+import {
+  CONCIERGE_FAQS,
+  QUICK_FAQ_IDS,
+  findFaqMatch,
+  type FaqEntry,
+} from "@/lib/concierge-faq";
+import { InstagramIcon } from "./InstagramIcon";
+
+interface ChatMessage {
+  id: string;
+  role: "assistant" | "user";
+  text: string;
+  followUps?: FaqEntry[];
+  recommendSocial?: boolean;
+  userQuery?: string;
+}
+
+const STORAGE_KEY = "mehkam_concierge_history_v1";
+
+const WELCOME_MESSAGE: ChatMessage = {
+  id: "welcome",
+  role: "assistant",
+  text: "Hello and welcome to MEHKAM LUXE. How can we help with your upcoming celebration or space? Choose a topic below or type your question.",
+  followUps: CONCIERGE_FAQS.filter((f) => QUICK_FAQ_IDS.includes(f.id)),
+};
+
+export function ConciergeChat({
+  open,
+  onClose,
+  whatsappNumber,
+  instagramUrl,
+}: {
+  open: boolean;
+  onClose: () => void;
+  whatsappNumber: string;
+  instagramUrl: string;
+}) {
+  const [messages, setMessages] = useState<ChatMessage[]>([WELCOME_MESSAGE]);
+  const [input, setInput] = useState("");
+  const [showEnquiryForm, setShowEnquiryForm] = useState(false);
+  const [enquirySubmitted, setEnquirySubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [enquiryError, setEnquiryError] = useState("");
+  const [leadForm, setLeadForm] = useState({
+    fullName: "",
+    mobile: "",
+    email: "",
+    eventLocation: "",
+    eventType: "Wedding Fragrance Experiences",
+    message: "",
+  });
+
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const t = setTimeout(() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw) as ChatMessage[];
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            setMessages(parsed);
+          }
+        }
+      } catch {
+        // Ignore storage read errors
+      }
+    }, 0);
+    return () => clearTimeout(t);
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(messages.slice(-25)));
+    } catch {
+      // Ignore storage write errors
+    }
+  }, [messages]);
+
+  useEffect(() => {
+    if (open && scrollRef.current) {
+      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+    }
+  }, [messages, open, showEnquiryForm]);
+
+  if (!open) return null;
+
+  const cleanNumber = whatsappNumber.replace(/\D/g, "") || "919820000000";
+  const buildWaUrl = (query?: string) => {
+    const text = query
+      ? `Hello MEHKAM LUXE, I have a question: ${query}`
+      : "Hello MEHKAM LUXE, I'd like to enquire about a bespoke fragrance experience.";
+    return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(text)}`;
+  };
+
+  const getFollowUps = (entry: FaqEntry) =>
+    entry.followUpIds
+      ? CONCIERGE_FAQS.filter((f) => entry.followUpIds?.includes(f.id)).slice(
+          0,
+          2
+        )
+      : undefined;
+
+  const handleFaqClick = (entry: FaqEntry) => {
+    const followUps = getFollowUps(entry);
+
+    setMessages((prev) => [
+      ...prev,
+      { id: `u-${Date.now()}`, role: "user", text: entry.question },
+      {
+        id: `a-${Date.now() + 1}`,
+        role: "assistant",
+        text: entry.answer,
+        followUps,
+      },
+    ]);
+  };
+
+  const handleSend = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = input.trim();
+    if (!trimmed) return;
+
+    const match = findFaqMatch(trimmed);
+    const userMsg: ChatMessage = {
+      id: `u-${Date.now()}`,
+      role: "user",
+      text: trimmed,
+    };
+
+    if (match) {
+      const followUps = getFollowUps(match);
+      setMessages((prev) => [
+        ...prev,
+        userMsg,
+        {
+          id: `a-${Date.now() + 1}`,
+          role: "assistant",
+          text: match.answer,
+          followUps,
+        },
+      ]);
+    } else {
+      setLeadForm((prev) => ({
+        ...prev,
+        message: prev.message || trimmed,
+      }));
+      setMessages((prev) => [
+        ...prev,
+        userMsg,
+        {
+          id: `a-${Date.now() + 1}`,
+          role: "assistant",
+          text: "We'd love to assist you personally with that. Please reach out to our team directly on WhatsApp or Instagram, or leave your details below.",
+          recommendSocial: true,
+          userQuery: trimmed,
+        },
+      ]);
+    }
+
+    setInput("");
+  };
+
+  const handleClear = () => {
+    setMessages([WELCOME_MESSAGE]);
+    setShowEnquiryForm(false);
+    setEnquirySubmitted(false);
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignore
+    }
+  };
+
+  const handleEnquirySubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setEnquiryError("");
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...leadForm,
+          serviceRequired: leadForm.eventType,
+        }),
+      });
+      const data = (await res.json()) as { error?: string };
+      if (!res.ok) {
+        setEnquiryError(
+          data.error || "Please check your details and try again."
+        );
+      } else {
+        setEnquirySubmitted(true);
+        setShowEnquiryForm(false);
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `a-${Date.now()}`,
+            role: "assistant",
+            text: "Thank you. Your enquiry has been saved with our team, and we will reach out shortly. You can also message us on WhatsApp or Instagram anytime.",
+          },
+        ]);
+      }
+    } catch {
+      setEnquiryError("Unable to save enquiry right now. Please try WhatsApp.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div
+      role="dialog"
+      aria-label="MEHKAM LUXE Concierge"
+      className="fixed bottom-20 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[390px] max-h-[min(500px,79vh)] flex flex-col bg-cream border border-royal/15 shadow-[0_24px_60px_-15px_rgba(41,35,31,0.35)] rounded-2xl overflow-hidden"
+    >
+      {/* Header */}
+      <div className="bg-royal text-cream px-3.5 py-2.5 flex items-center justify-between border-b border-gold/25">
+        <div className="flex items-center gap-2.5">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cream/10 border border-gold/35 overflow-hidden p-0.5">
+            <Image
+              src="/images/main-logo.png"
+              alt="MEHKAM LUXE"
+              width={32}
+              height={32}
+              className="h-full w-full object-contain"
+            />
+          </div>
+          <div>
+            <p className="text-[13px] font-semibold tracking-wide text-cream leading-tight">
+              MEHKAM LUXE
+            </p>
+            <p className="text-[11px] text-cream/75 leading-tight mt-0.5">
+              Event Fragrance Concierge
+            </p>
+          </div>
+        </div>
+        <div className="flex items-center gap-0.5">
+          {messages.length > 1 || showEnquiryForm || enquirySubmitted ? (
+            <button
+              type="button"
+              onClick={handleClear}
+              title="Clear conversation"
+              aria-label="Clear conversation"
+              className="p-1.5 rounded-full text-cream/70 hover:text-cream hover:bg-cream/10 transition-colors cursor-pointer"
+            >
+              <Trash2 className="h-3.5 w-3.5" strokeWidth={1.6} />
+            </button>
+          ) : null}
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close concierge"
+            className="p-1.5 rounded-full text-cream/75 hover:text-cream hover:bg-cream/10 transition-colors cursor-pointer"
+          >
+            <X className="h-3.5 w-3.5" strokeWidth={1.6} />
+          </button>
+        </div>
+      </div>
+
+      {/* Messages */}
+      <div
+        ref={scrollRef}
+        className="flex-1 overflow-y-auto px-3.5 py-3 space-y-2.5 bg-cream"
+      >
+        {messages.map((msg) => (
+          <div
+            key={msg.id}
+            className={`flex flex-col ${
+              msg.role === "user" ? "items-end" : "items-start"
+            }`}
+          >
+            <div
+              className={`max-w-[86%] px-3 py-2 rounded-2xl leading-relaxed text-xs shadow-xs ${
+                msg.role === "user"
+                  ? "bg-royal text-cream rounded-br-sm"
+                  : "bg-white text-charcoal border border-royal/10 rounded-bl-sm"
+              }`}
+            >
+              {msg.text}
+            </div>
+
+            {msg.recommendSocial ? (
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                <a
+                  href={buildWaUrl(msg.userQuery)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-royal text-cream text-[11px] font-medium hover:bg-gold hover:text-charcoal transition-colors shadow-xs"
+                >
+                  <MessageCircle className="h-3 w-3" />
+                  WhatsApp
+                </a>
+                <a
+                  href={instagramUrl || "https://instagram.com/mehkamluxe"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-royal text-cream text-[11px] font-medium hover:bg-gold hover:text-charcoal transition-colors shadow-xs"
+                >
+                  <InstagramIcon className="h-3 w-3" />
+                  Instagram
+                </a>
+                {!enquirySubmitted ? (
+                  <button
+                    type="button"
+                    onClick={() => setShowEnquiryForm(true)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-royal border border-royal/20 text-[11px] font-medium hover:border-gold transition-colors cursor-pointer shadow-xs"
+                  >
+                    Leave Details
+                  </button>
+                ) : null}
+              </div>
+            ) : null}
+
+            {msg.followUps && msg.followUps.length > 0 ? (
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {msg.followUps.map((faq) => (
+                  <button
+                    key={faq.id}
+                    type="button"
+                    onClick={() => handleFaqClick(faq)}
+                    className="text-left px-2.5 py-1 rounded-full bg-white hover:bg-ivory border border-royal/15 hover:border-gold/60 text-[11px] text-royal font-medium transition-colors cursor-pointer shadow-2xs"
+                  >
+                    {faq.question}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        ))}
+
+        {/* Optional Inline Enquiry History Saver */}
+        {showEnquiryForm ? (
+          <form
+            onSubmit={handleEnquirySubmit}
+            className="p-3.5 bg-white border border-royal/15 rounded-2xl space-y-2.5 shadow-xs"
+          >
+            <div className="flex items-center justify-between">
+              <p className="text-xs font-semibold text-royal">
+                Leave Your Enquiry Details
+              </p>
+              <button
+                type="button"
+                onClick={() => setShowEnquiryForm(false)}
+                className="text-xs text-charcoal/60 hover:text-royal cursor-pointer"
+              >
+                Cancel
+              </button>
+            </div>
+            <input
+              type="text"
+              required
+              placeholder="Full Name"
+              value={leadForm.fullName}
+              onChange={(e) =>
+                setLeadForm((p) => ({ ...p, fullName: e.target.value }))
+              }
+              className="w-full px-3 py-2 text-xs bg-cream/60 border border-royal/15 rounded-xl focus:outline-none focus:border-gold"
+            />
+            <div className="grid grid-cols-2 gap-2">
+              <input
+                type="tel"
+                required
+                placeholder="Mobile Number"
+                value={leadForm.mobile}
+                onChange={(e) =>
+                  setLeadForm((p) => ({ ...p, mobile: e.target.value }))
+                }
+                className="w-full px-3 py-2 text-xs bg-cream/60 border border-royal/15 rounded-xl focus:outline-none focus:border-gold"
+              />
+              <input
+                type="email"
+                required
+                placeholder="Email"
+                value={leadForm.email}
+                onChange={(e) =>
+                  setLeadForm((p) => ({ ...p, email: e.target.value }))
+                }
+                className="w-full px-3 py-2 text-xs bg-cream/60 border border-royal/15 rounded-xl focus:outline-none focus:border-gold"
+              />
+            </div>
+            <input
+              type="text"
+              required
+              placeholder="Event City / Venue"
+              value={leadForm.eventLocation}
+              onChange={(e) =>
+                setLeadForm((p) => ({ ...p, eventLocation: e.target.value }))
+              }
+              className="w-full px-3 py-2 text-xs bg-cream/60 border border-royal/15 rounded-xl focus:outline-none focus:border-gold"
+            />
+            {enquiryError ? (
+              <p className="text-[11px] text-red-700">{enquiryError}</p>
+            ) : null}
+            <button
+              type="submit"
+              disabled={submitting}
+              className="w-full py-2 rounded-xl bg-royal text-cream text-xs font-medium hover:bg-gold hover:text-charcoal transition-colors disabled:opacity-60 cursor-pointer"
+            >
+              {submitting ? "Saving..." : "Submit Enquiry"}
+            </button>
+          </form>
+        ) : null}
+
+        {enquirySubmitted ? (
+          <div className="flex items-center gap-1.5 text-xs text-royal/80 px-1">
+            <CheckCircle2 className="h-3.5 w-3.5 text-gold" />
+            <span>Enquiry saved with MEHKAM LUXE.</span>
+          </div>
+        ) : null}
+      </div>
+
+      {/* Input Bar */}
+      <form
+        onSubmit={handleSend}
+        className="p-2.5 bg-white border-t border-royal/10 flex items-center gap-2"
+      >
+        <input
+          type="text"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          placeholder="Ask about services, scents, pricing..."
+          aria-label="Ask a question"
+          className="flex-1 px-3 py-1.5 text-xs bg-cream/70 border border-royal/15 rounded-full text-charcoal placeholder:text-charcoal/50 focus:outline-none focus:border-gold"
+        />
+        <button
+          type="submit"
+          aria-label="Send question"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-royal text-cream hover:bg-gold hover:text-charcoal transition-colors cursor-pointer"
+        >
+          <Send className="h-3.5 w-3.5" />
+        </button>
+      </form>
+    </div>
+  );
+}

@@ -119,7 +119,7 @@
   border-radius: 999px 999px 0 0;
   pointer-events: none;
   opacity: 0.78;
-  transition: inset 0.4s var(--ease-royal), opacity 0.4s ease;
+  transition: inset 0.2s var(--ease-royal), opacity 0.2s ease;
 }
 .arch-frame:hover::before {
   inset: -8px;
@@ -192,7 +192,7 @@
   color: var(--gold-light);
 }
 
-/* Sharp Rectangular Royal Buttons (0px radius, 0.4s transitions) */
+/* Sharp Rectangular Royal Buttons (0px radius, 0.2s transitions) */
 .btn-royal {
   display: inline-flex;
   align-items: center;
@@ -207,7 +207,7 @@
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.22em;
-  transition: all 0.4s var(--ease-royal);
+  transition: all 0.2s var(--ease-royal);
 }
 .btn-royal:hover {
   background-color: var(--antique-gold);
@@ -236,7 +236,7 @@
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.22em;
-  transition: all 0.4s var(--ease-royal);
+  transition: all 0.2s var(--ease-royal);
 }
 .btn-gold-outline:hover {
   background-color: var(--antique-gold);
@@ -260,7 +260,7 @@
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.22em;
-  transition: all 0.4s var(--ease-royal);
+  transition: all 0.2s var(--ease-royal);
 }
 .btn-dark-outline:hover {
   background-color: var(--royal-brown);
@@ -273,7 +273,7 @@
 
 .link-gold {
   background: linear-gradient(var(--antique-gold), var(--antique-gold)) 0 100% / 0 1px no-repeat;
-  transition: background-size 0.4s var(--ease-royal);
+  transition: background-size 0.2s var(--ease-royal);
 }
 .link-gold:hover,
 .link-gold:focus-visible {
@@ -284,7 +284,7 @@
   position: relative;
   border: 1px solid rgba(177, 139, 88, 0.35);
   background-color: var(--warm-cream);
-  transition: transform 0.4s var(--ease-royal), border-color 0.4s ease, box-shadow 0.4s ease;
+  transition: transform 0.2s var(--ease-royal), border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .jharokha-card:hover {
   transform: translateY(-4px);
@@ -321,12 +321,12 @@
 }
 
 .reveal-base {
-  transition: opacity 600ms var(--ease-royal), transform 600ms var(--ease-royal);
+  transition: opacity 220ms var(--ease-royal), transform 220ms var(--ease-royal);
   will-change: opacity, transform;
 }
 .reveal-hidden {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(12px);
 }
 .reveal-visible {
   opacity: 1;

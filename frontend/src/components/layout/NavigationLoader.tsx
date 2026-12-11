@@ -10,26 +10,46 @@ export function NavigationLoader() {
   const [showPill, setShowPill] = useState(false);
   const [progress, setProgress] = useState(0);
 
+  const showTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pillTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const trickleRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const safetyRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const hideRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const activeRef = useRef(false);
 
   const clearTimers = () => {
+    if (showTimerRef.current) clearTimeout(showTimerRef.current);
     if (pillTimerRef.current) clearTimeout(pillTimerRef.current);
     if (trickleRef.current) clearInterval(trickleRef.current);
     if (safetyRef.current) clearTimeout(safetyRef.current);
     if (hideRef.current) clearTimeout(hideRef.current);
   };
 
-  const finishNavigation = () => {
+  const resetImmediate = () => {
     clearTimers();
-    setProgress(100);
+    activeRef.current = false;
+    setNavigating(false);
     setShowPill(false);
+    setProgress(0);
+  };
+
+  const finishNavigation = () => {
+    const wasVisible = activeRef.current;
+    clearTimers();
+    activeRef.current = false;
+    setShowPill(false);
+
+    if (!wasVisible) {
+      setNavigating(false);
+      setProgress(0);
+      return;
+    }
+
+    setProgress(100);
     hideRef.current = setTimeout(() => {
       setNavigating(false);
       setProgress(0);
-    }, 220);
+    }, 90);
   };
 
   useEffect(() => {
@@ -43,27 +63,30 @@ export function NavigationLoader() {
   useEffect(() => {
     const startNavigation = () => {
       clearTimers();
-      setNavigating(true);
-      setProgress(22);
+      activeRef.current = false;
 
-      // Show subtle center pill only if transition takes > 140ms
-      pillTimerRef.current = setTimeout(() => {
-        setShowPill(true);
-      }, 140);
+      // Delay showing loader by 100ms so instant/prefetched transitions have zero flicker
+      showTimerRef.current = setTimeout(() => {
+        activeRef.current = true;
+        setNavigating(true);
+        setProgress(25);
 
-      // Smoothly trickle progress up to 88%
-      trickleRef.current = setInterval(() => {
-        setProgress((prev) => {
-          if (prev >= 88) return prev;
-          const step = prev < 55 ? 8 : prev < 75 ? 4 : 1.5;
-          return Math.min(88, prev + step);
-        });
-      }, 180);
+        pillTimerRef.current = setTimeout(() => {
+          setShowPill(true);
+        }, 120);
 
-      // Safety timeout so loader never stays stuck
-      safetyRef.current = setTimeout(() => {
-        finishNavigation();
-      }, 8000);
+        trickleRef.current = setInterval(() => {
+          setProgress((prev) => {
+            if (prev >= 88) return prev;
+            const step = prev < 55 ? 8 : prev < 75 ? 4 : 1.5;
+            return Math.min(88, prev + step);
+          });
+        }, 180);
+
+        safetyRef.current = setTimeout(() => {
+          resetImmediate();
+        }, 6000);
+      }, 100);
     };
 
     const handleClick = (e: MouseEvent) => {
@@ -110,15 +133,17 @@ export function NavigationLoader() {
       }
     };
 
-    const handlePopState = () => {
-      startNavigation();
+    const handleInstantRestore = () => {
+      resetImmediate();
     };
 
     document.addEventListener("click", handleClick, true);
-    window.addEventListener("popstate", handlePopState);
+    window.addEventListener("popstate", handleInstantRestore);
+    window.addEventListener("pageshow", handleInstantRestore);
     return () => {
       document.removeEventListener("click", handleClick, true);
-      window.removeEventListener("popstate", handlePopState);
+      window.removeEventListener("popstate", handleInstantRestore);
+      window.removeEventListener("pageshow", handleInstantRestore);
       clearTimers();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -134,7 +159,7 @@ export function NavigationLoader() {
         className="fixed top-0 inset-x-0 z-[100] h-[3px] pointer-events-none bg-transparent"
       >
         <div
-          className="h-full bg-gradient-to-r from-gold-light via-gold to-royal transition-all duration-200 ease-out shadow-[0_0_10px_rgba(177,139,88,0.65)]"
+          className="h-full bg-gradient-to-r from-gold-light via-gold to-royal transition-all duration-100 ease-out shadow-[0_0_10px_rgba(177,139,88,0.65)]"
           style={{ width: `${progress}%` }}
         />
       </div>

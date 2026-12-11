@@ -37,17 +37,19 @@ export function Reveal({ children, delay = 0, className = "" }: RevealProps) {
           }
         }
       },
-      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.05, rootMargin: "0px 0px 0px 0px" }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
+  const effectiveDelay = delay ? Math.min(Math.round(delay * 0.4), 100) : 0;
+
   return (
     <div
       ref={ref}
-      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
+      style={effectiveDelay ? { transitionDelay: `${effectiveDelay}ms` } : undefined}
       className={`reveal-base ${
         visible ? "reveal-visible" : "reveal-hidden"
       } ${className}`}
