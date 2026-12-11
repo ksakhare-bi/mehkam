@@ -95,13 +95,58 @@ export function ConciergeChat({
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const replyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [vvStyle, setVvStyle] = useState<{ top: number; height: number } | null>(
+    null
+  );
 
   useEffect(() => {
-    if (!open || window.innerWidth >= 640) return;
+    if (!open || window.innerWidth >= 640) {
+      const resetTimer = setTimeout(() => setVvStyle(null), 0);
+      return () => clearTimeout(resetTimer);
+    }
+
+    const scrollY = window.scrollY;
+    const prevPosition = document.body.style.position;
+    const prevTop = document.body.style.top;
+    const prevWidth = document.body.style.width;
     const prevOverflow = document.body.style.overflow;
+
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${scrollY}px`;
+    document.body.style.width = "100%";
     document.body.style.overflow = "hidden";
+
+    const updateViewport = () => {
+      if (window.innerWidth >= 640) {
+        setVvStyle(null);
+        return;
+      }
+      const vv = window.visualViewport;
+      if (vv) {
+        setVvStyle({
+          top: Math.max(0, vv.offsetTop),
+          height: vv.height,
+        });
+      }
+    };
+
+    const rafId = requestAnimationFrame(updateViewport);
+    const vv = window.visualViewport;
+    vv?.addEventListener("resize", updateViewport);
+    vv?.addEventListener("scroll", updateViewport);
+    window.addEventListener("resize", updateViewport);
+
     return () => {
+      cancelAnimationFrame(rafId);
+      vv?.removeEventListener("resize", updateViewport);
+      vv?.removeEventListener("scroll", updateViewport);
+      window.removeEventListener("resize", updateViewport);
+
+      document.body.style.position = prevPosition;
+      document.body.style.top = prevTop;
+      document.body.style.width = prevWidth;
       document.body.style.overflow = prevOverflow;
+      window.scrollTo(0, scrollY);
     };
   }, [open]);
 
@@ -140,7 +185,7 @@ export function ConciergeChat({
     if (open && scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
-  }, [messages, open, showEnquiryForm, isTyping]);
+  }, [messages, open, showEnquiryForm, isTyping, vvStyle?.height]);
 
   if (!open) return null;
 
@@ -274,20 +319,23 @@ export function ConciergeChat({
       role="dialog"
       aria-modal="true"
       aria-label="MEHKAM LUXE Concierge"
+      style={
+        vvStyle
+          ? { top: vvStyle.top, height: vvStyle.height, bottom: "auto" }
+          : undefined
+      }
       className="fixed inset-0 h-[100dvh] sm:inset-auto sm:bottom-20 sm:right-6 z-50 w-full sm:w-[390px] sm:h-auto sm:max-h-[min(500px,79vh)] flex flex-col bg-cream sm:border sm:border-royal/15 sm:shadow-[0_24px_60px_-15px_rgba(41,35,31,0.35)] rounded-none sm:rounded-2xl overflow-hidden"
     >
       {/* Header */}
-      <div className="bg-royal text-cream pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 px-4 sm:py-2.5 sm:px-3.5 flex items-center justify-between border-b border-gold/25 shrink-0">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cream/10 border border-gold/35 overflow-hidden p-0.5">
-            <Image
-              src="/images/main-logo.png"
-              alt="MEHKAM LUXE"
-              width={32}
-              height={32}
-              className="h-full w-full object-contain"
-            />
-          </div>
+      <div className="bg-royal text-cream pt-[max(0.74rem,env(safe-area-inset-top))] pb-2 px-4 sm:py-2.5 sm:px-3.5 flex items-center justify-between border-b border-gold/25 shrink-0">
+        <div className="flex items-center gap-2">
+          <Image
+            src="/images/main-logo.png"
+            alt="MEHKAM LUXE"
+            width={48}
+            height={48}
+            className="h-13 w-13 sm:h-12 sm:w-12 shrink-0 object-fill"
+          />
           <div>
             <p className="text-[13px] font-semibold tracking-wide text-cream leading-tight">
               MEHKAM LUXE
@@ -323,7 +371,7 @@ export function ConciergeChat({
       {/* Messages */}
       <div
         ref={scrollRef}
-        className="flex-1 overflow-y-auto px-3.5 py-3 space-y-2.5 bg-cream"
+        className="flex-1 min-h-0 overflow-y-auto px-3.5 py-3 space-y-2.5 bg-cream"
       >
         {messages.map((msg) => (
           <div
