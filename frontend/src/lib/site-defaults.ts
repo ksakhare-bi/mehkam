@@ -33,3 +33,11 @@ export const HERO_FALLBACK_IMAGES = {
   whyHero: "/images/hero-why-choose-us.jpg",
   contactHero: "/images/hero-contact-us.jpg",
 };
+
+export const HERO_MOBILE_IMAGES = {
+  aboutHero: "/images/hero-about-us-mobile.jpg",
+  servicesHero: "/images/hero-our-services-mobile.jpg",
+  experiencesHero: "/images/hero-fragrance-experiences-mobile.jpg",
+  whyHero: "/images/hero-why-choose-us-mobile.jpg",
+  contactHero: "/images/hero-contact-us-mobile.jpg",
+};

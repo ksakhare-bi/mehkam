@@ -5,6 +5,7 @@ interface PageHeroProps {
   title: string;
   subtitle?: string;
   imageUrl: string;
+  mobileImageUrl?: string;
   framed?: boolean;
 }
 
@@ -13,18 +14,42 @@ export function PageHero({
   title,
   subtitle,
   imageUrl,
+  mobileImageUrl,
 }: PageHeroProps) {
   return (
     <section className="relative min-h-[100svh] pt-20 md:pt-24 flex flex-col justify-end overflow-hidden bg-charcoal text-cream">
-      <Image
-        src={imageUrl}
-        alt={title}
-        fill
-        priority
-        quality={90}
-        className="object-cover object-center opacity-100 md:animate-hero-slow"
-        sizes="(max-width: 768px) 200vw, 100vw"
-      />
+      {mobileImageUrl ? (
+        <>
+          <Image
+            src={mobileImageUrl}
+            alt={title}
+            fill
+            priority
+            quality={90}
+            className="object-cover object-center opacity-100 md:hidden"
+            sizes="100vw"
+          />
+          <Image
+            src={imageUrl}
+            alt={title}
+            fill
+            priority
+            quality={90}
+            className="hidden md:block object-cover object-center opacity-100 md:animate-hero-slow"
+            sizes="100vw"
+          />
+        </>
+      ) : (
+        <Image
+          src={imageUrl}
+          alt={title}
+          fill
+          priority
+          quality={90}
+          className="object-cover object-center opacity-100 md:animate-hero-slow"
+          sizes="(max-width: 768px) 200vw, 100vw"
+        />
+      )}
       <div
         className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/45 to-black/25"
         aria-hidden="true"

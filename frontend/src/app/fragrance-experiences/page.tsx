@@ -4,7 +4,7 @@ import { PublicShell } from "@/components/layout/PublicShell";
 import { PageHero } from "@/components/layout/PageHero";
 import { PreFooterCTA } from "@/components/layout/PreFooterCTA";
 import { Reveal } from "@/components/layout/Reveal";
-import { HERO_FALLBACK_IMAGES } from "@/lib/site-defaults";
+import { HERO_FALLBACK_IMAGES, HERO_MOBILE_IMAGES } from "@/lib/site-defaults";
 import { getExperiences } from "@/lib/content-service";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -62,6 +62,7 @@ export default async function FragranceExperiencesPage() {
         title="The Art of Creating Memorable Atmospheres."
         subtitle="Discover how thoughtfully selected fragrances can transform the atmosphere of your special occasion."
         imageUrl={HERO_FALLBACK_IMAGES.experiencesHero}
+        mobileImageUrl={HERO_MOBILE_IMAGES.experiencesHero}
       />
 
       <section className="bg-cream px-6">
