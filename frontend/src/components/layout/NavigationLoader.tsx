@@ -169,11 +169,11 @@ export function NavigationLoader() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] pointer-events-none flex items-center gap-2.5 bg-cream/95 backdrop-blur-md border border-gold/45 px-4 py-2 rounded-full shadow-lg"
+          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] pointer-events-none flex items-center gap-3 bg-cream/95 backdrop-blur-md border border-gold/50 px-5 py-2.5 rounded-full shadow-xl"
         >
-          <span className="h-3.5 w-3.5 rounded-full border-2 border-gold/30 border-t-royal animate-spin" />
-          <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-royal">
-            Loading
+          <span className="h-5 w-5 rounded-full border-2 border-gold/30 border-t-royal animate-spin" />
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-royal">
+            MEHKAM LUXE · Loading
           </span>
         </div>
       ) : null}

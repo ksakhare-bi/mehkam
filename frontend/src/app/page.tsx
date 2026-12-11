@@ -197,7 +197,7 @@ export default async function HomePage() {
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <Link
               href="/our-services"
-              className="btn-gold-outline !border-cream/80 !text-cream hover:!bg-cream hover:!text-charcoal"
+              className="btn-gold-outline !border-cream/80 !text-cream hover:!bg-cream hover:!text-charcoal !px-5 sm:!px-8"
             >
               Explore Our Services
             </Link>
@@ -251,7 +251,7 @@ export default async function HomePage() {
                   <p className="text-base text-charcoal/75 font-medium leading-relaxed">
                     {service.shortDescription}
                   </p>
-                  <span className="inline-flex items-center gap-1 text-xs uppercase tracking-[0.2em] text-royal group-hover:text-gold-text transition-colors pt-1">
+                  <span className="inline-flex items-center gap-1 text-xs uppercase tracking-[0.2em] text-royal group-hover:text-gold-text transition-colors pt-4 sm:pt-1">
                     <span className="sm:hidden">Discover More</span>
                     <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </span>
@@ -363,7 +363,7 @@ export default async function HomePage() {
             {SHOWCASE_CARDS.map((item, idx) => (
               <Reveal key={item.title} delay={idx * 70}>
                 <Link href="/our-services" className="group block">
-                  <div className="relative aspect-[3/4] w-full overflow-hidden bg-royal/20 ring-1 ring-inset ring-cream/10">
+                  <div className="relative h-[240px] sm:h-[260px] w-full overflow-hidden bg-royal/20 ring-1 ring-inset ring-cream/10">
                     <Image
                       src={item.imageUrl}
                       alt={item.title}
@@ -421,7 +421,7 @@ export default async function HomePage() {
                     href="/fragrance-experiences"
                     className="group grid grid-cols-1 sm:grid-cols-5 h-full bg-ivory/45 border border-royal/15 hover:border-gold/80 transition-all duration-500 overflow-hidden"
                   >
-                    <div className="relative sm:col-span-2 min-h-[160px] sm:min-h-[230px] overflow-hidden bg-charcoal/10">
+                    <div className="relative sm:col-span-2 h-[240px] sm:h-full sm:min-h-[260px] overflow-hidden bg-charcoal/10">
                       <Image
                         src={env.imageUrl}
                         alt={env.title}
@@ -484,7 +484,7 @@ export default async function HomePage() {
                     href="/fragrance-experiences"
                     className="group flex flex-col h-full bg-ivory/40 border border-royal/15 hover:border-gold/80 transition-all duration-500"
                   >
-                    <div className="relative aspect-[3/4] w-full overflow-hidden bg-charcoal/10">
+                    <div className="relative h-[240px] sm:h-[260px] w-full overflow-hidden bg-charcoal/10">
                       <Image
                         src={fam.imageUrl}
                         alt={`${fam.name} fragrance family`}
