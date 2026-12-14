@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Eye, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { AdminShell } from "@/components/admin/AdminShell";
+import { DeleteConfirmDialog } from "@/components/admin/DeleteConfirmDialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -63,6 +64,8 @@ export default function AdminEnquiriesPage() {
   const [selectedEnquiry, setSelectedEnquiry] = useState<EnquiryRow | null>(
     null
   );
+  const [deleteTarget, setDeleteTarget] = useState<EnquiryRow | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -113,14 +116,21 @@ export default function AdminEnquiriesPage() {
     }
   }
 
-  async function deleteEnquiry(id: string) {
+  async function handleConfirmDelete() {
+    if (!deleteTarget) return;
+    setDeleting(true);
     try {
-      const res = await fetch(`/api/enquiries?id=${id}`, { method: "DELETE" });
+      const res = await fetch(`/api/enquiries?id=${deleteTarget.id}`, {
+        method: "DELETE",
+      });
       if (!res.ok) {
         toast.error("Failed to delete enquiry");
         return;
       }
-      setSelectedEnquiry((prev) => (prev && prev.id === id ? null : prev));
+      setSelectedEnquiry((prev) =>
+        prev && prev.id === deleteTarget.id ? null : prev
+      );
+      setDeleteTarget(null);
       toast.success("Enquiry deleted");
       if (items.length === 1 && page > 1) {
         setLoading(true);
@@ -131,6 +141,8 @@ export default function AdminEnquiriesPage() {
       }
     } catch {
       toast.error("Error deleting enquiry");
+    } finally {
+      setDeleting(false);
     }
   }
 
@@ -282,7 +294,7 @@ export default function AdminEnquiriesPage() {
                           type="button"
                           variant="ghost"
                           size="icon"
-                          onClick={() => deleteEnquiry(item.id)}
+                          onClick={() => setDeleteTarget(item)}
                           aria-label="Delete enquiry"
                           title="Delete enquiry"
                           className="h-8 w-8 text-red-700 hover:bg-red-50 hover:text-red-800"
@@ -429,7 +441,7 @@ export default function AdminEnquiriesPage() {
                     type="button"
                     variant="destructive"
                     size="sm"
-                    onClick={() => deleteEnquiry(selectedEnquiry.id)}
+                    onClick={() => setDeleteTarget(selectedEnquiry)}
                     className="rounded-none text-xs"
                   >
                     <Trash2 className="h-3.5 w-3.5 mr-1.5" />
@@ -441,6 +453,17 @@ export default function AdminEnquiriesPage() {
           ) : null}
         </DialogContent>
       </Dialog>
+
+      <DeleteConfirmDialog
+        open={Boolean(deleteTarget)}
+        onOpenChange={(open) => {
+          if (!open) setDeleteTarget(null);
+        }}
+        title="Delete Enquiry"
+        itemName={deleteTarget?.fullName}
+        loading={deleting}
+        onConfirm={handleConfirmDelete}
+      />
     </AdminShell>
   );
 }

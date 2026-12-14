@@ -6,6 +6,7 @@ import { Loader2, Pencil, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { CloudinaryUploadButton } from "@/components/admin/CloudinaryUploadButton";
+import { DeleteConfirmDialog } from "@/components/admin/DeleteConfirmDialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -59,6 +60,8 @@ export default function AdminFragrancesPage() {
   const [editing, setEditing] = useState<FragranceRow | null>(null);
   const [editApps, setEditApps] = useState("");
   const [updating, setUpdating] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<FragranceRow | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     fetch("/api/fragrances")
@@ -151,15 +154,26 @@ export default function AdminFragrancesPage() {
     }
   }
 
-  async function handleDelete(id: string) {
-    const res = await fetch(`/api/fragrances?id=${id}`, { method: "DELETE" });
-    if (!res.ok) {
-      toast.error("Failed to delete fragrance");
-      return;
+  async function handleConfirmDelete() {
+    if (!deleteTarget) return;
+    setDeleting(true);
+    try {
+      const res = await fetch(`/api/fragrances?id=${deleteTarget.id}`, {
+        method: "DELETE",
+      });
+      if (!res.ok) {
+        toast.error("Failed to delete fragrance");
+        return;
+      }
+      const data = await res.json();
+      setItems(
+        data.items || items.filter((item) => item.id !== deleteTarget.id)
+      );
+      setDeleteTarget(null);
+      toast.success("Fragrance removed");
+    } finally {
+      setDeleting(false);
     }
-    const data = await res.json();
-    setItems(data.items || items.filter((item) => item.id !== id));
-    toast.success("Fragrance removed");
   }
 
   return (
@@ -370,7 +384,7 @@ export default function AdminFragrancesPage() {
                       type="button"
                       variant="ghost"
                       size="icon"
-                      onClick={() => handleDelete(item.id)}
+                      onClick={() => setDeleteTarget(item)}
                       aria-label="Delete fragrance"
                       className="text-red-700 hover:bg-red-50 hover:text-red-800"
                     >
@@ -563,6 +577,17 @@ export default function AdminFragrancesPage() {
           ) : null}
         </DialogContent>
       </Dialog>
+
+      <DeleteConfirmDialog
+        open={Boolean(deleteTarget)}
+        onOpenChange={(open) => {
+          if (!open) setDeleteTarget(null);
+        }}
+        title="Delete Fragrance"
+        itemName={deleteTarget?.name}
+        loading={deleting}
+        onConfirm={handleConfirmDelete}
+      />
     </AdminShell>
   );
 }

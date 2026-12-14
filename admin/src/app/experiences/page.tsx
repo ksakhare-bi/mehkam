@@ -6,6 +6,7 @@ import { Loader2, Pencil, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { CloudinaryUploadButton } from "@/components/admin/CloudinaryUploadButton";
+import { DeleteConfirmDialog } from "@/components/admin/DeleteConfirmDialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -46,6 +47,8 @@ export default function AdminExperiencesPage() {
   const [editing, setEditing] = useState<ExperienceRow | null>(null);
   const [editEvents, setEditEvents] = useState("");
   const [updating, setUpdating] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<ExperienceRow | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     fetch("/api/experiences")
@@ -134,15 +137,26 @@ export default function AdminExperiencesPage() {
     }
   }
 
-  async function handleDelete(id: string) {
-    const res = await fetch(`/api/experiences?id=${id}`, { method: "DELETE" });
-    if (!res.ok) {
-      toast.error("Failed to delete experience");
-      return;
+  async function handleConfirmDelete() {
+    if (!deleteTarget) return;
+    setDeleting(true);
+    try {
+      const res = await fetch(`/api/experiences?id=${deleteTarget.id}`, {
+        method: "DELETE",
+      });
+      if (!res.ok) {
+        toast.error("Failed to delete experience");
+        return;
+      }
+      const data = await res.json();
+      setItems(
+        data.items || items.filter((item) => item.id !== deleteTarget.id)
+      );
+      setDeleteTarget(null);
+      toast.success("Experience deleted");
+    } finally {
+      setDeleting(false);
     }
-    const data = await res.json();
-    setItems(data.items || items.filter((item) => item.id !== id));
-    toast.success("Experience deleted");
   }
 
   return (
@@ -339,7 +353,7 @@ export default function AdminExperiencesPage() {
                     type="button"
                     variant="ghost"
                     size="icon"
-                    onClick={() => handleDelete(item.id)}
+                    onClick={() => setDeleteTarget(item)}
                     className="text-red-700 hover:bg-red-50 hover:text-red-800"
                     aria-label="Delete experience"
                   >
@@ -508,6 +522,17 @@ export default function AdminExperiencesPage() {
           ) : null}
         </DialogContent>
       </Dialog>
+
+      <DeleteConfirmDialog
+        open={Boolean(deleteTarget)}
+        onOpenChange={(open) => {
+          if (!open) setDeleteTarget(null);
+        }}
+        title="Delete Experience"
+        itemName={deleteTarget?.title}
+        loading={deleting}
+        onConfirm={handleConfirmDelete}
+      />
     </AdminShell>
   );
 }
