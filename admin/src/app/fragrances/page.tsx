@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { Pencil, Trash2 } from "lucide-react";
+import { Loader2, Pencil, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { CloudinaryUploadButton } from "@/components/admin/CloudinaryUploadButton";
@@ -44,6 +44,7 @@ interface FragranceRow {
 
 export default function AdminFragrancesPage() {
   const [items, setItems] = useState<FragranceRow[]>([]);
+  const [loading, setLoading] = useState(true);
   const [name, setName] = useState("");
   const [family, setFamily] = useState<string>(FAMILIES[0]);
   const [scentProfile, setScentProfile] = useState("");
@@ -63,7 +64,8 @@ export default function AdminFragrancesPage() {
     fetch("/api/fragrances")
       .then((res) => res.json())
       .then((data) => setItems(data.items || []))
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => setLoading(false));
   }, []);
 
   async function handleCreate(e: React.FormEvent) {
@@ -90,7 +92,7 @@ export default function AdminFragrancesPage() {
         toast.error(data.error || "Failed to add fragrance");
         return;
       }
-      setItems((prev) => [...prev, data.item]);
+      setItems(data.items || [...items, data.item]);
       setName("");
       setScentProfile("");
       setTopNotes("");
@@ -128,7 +130,7 @@ export default function AdminFragrancesPage() {
           baseNotes: editing.baseNotes || "",
           eventApplications: editApps,
           imageUrl: editing.imageUrl || "",
-          order: editing.order ?? 1,
+          order: Math.max(1, editing.order ?? 1),
         }),
       });
       const data = await res.json();
@@ -136,10 +138,11 @@ export default function AdminFragrancesPage() {
         toast.error(data.error || "Failed to update fragrance");
         return;
       }
-      setItems((prev) =>
-        prev
-          .map((item) => (item.id === editing.id ? data.item : item))
-          .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+      setItems(
+        data.items ||
+          items
+            .map((item) => (item.id === editing.id ? data.item : item))
+            .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
       );
       setEditing(null);
       toast.success("Fragrance updated");
@@ -154,7 +157,8 @@ export default function AdminFragrancesPage() {
       toast.error("Failed to delete fragrance");
       return;
     }
-    setItems((prev) => prev.filter((item) => item.id !== id));
+    const data = await res.json();
+    setItems(data.items || items.filter((item) => item.id !== id));
     toast.success("Fragrance removed");
   }
 
@@ -297,7 +301,13 @@ export default function AdminFragrancesPage() {
         </Card>
 
         <div className="lg:col-span-7 space-y-4">
-          {items.map((item) => {
+          {loading ? (
+            <div className="jharokha-card p-10 flex items-center justify-center gap-3 text-xs uppercase tracking-[0.18em] text-royal/80">
+              <Loader2 className="h-4 w-4 animate-spin text-gold-text" />
+              <span>Loading fragrances...</span>
+            </div>
+          ) : (
+            items.map((item) => {
             const notes = [item.topNotes, item.middleNotes, item.baseNotes]
               .filter(Boolean)
               .join(" · ");
@@ -370,7 +380,8 @@ export default function AdminFragrancesPage() {
                 </CardContent>
               </Card>
             );
-          })}
+          })
+          )}
         </div>
       </div>
 
@@ -390,7 +401,7 @@ export default function AdminFragrancesPage() {
                 </DialogTitle>
               </DialogHeader>
               <form onSubmit={handleUpdate} className="space-y-4 mt-2">
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="space-y-1.5">
                     <Label className="text-[11px] uppercase tracking-[0.16em]">
                       Fragrance Name *
@@ -425,6 +436,27 @@ export default function AdminFragrancesPage() {
                         ))}
                       </SelectContent>
                     </Select>
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label className="text-[11px] uppercase tracking-[0.16em]">
+                      Order
+                    </Label>
+                    <Input
+                      type="number"
+                      min={1}
+                      max={Math.max(1, items.length)}
+                      value={editing.order ?? ""}
+                      onChange={(e) =>
+                        setEditing({
+                          ...editing,
+                          order:
+                            e.target.value === ""
+                              ? undefined
+                              : Number(e.target.value),
+                        })
+                      }
+                      className="rounded-none bg-white"
+                    />
                   </div>
                 </div>
 

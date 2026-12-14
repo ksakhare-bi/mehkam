@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import { enqueueCloudinaryCleanup } from "@/lib/media-cleanup-queue";
+import { syncCollectionOrder } from "@/lib/order-helpers";
 import { FragranceModel } from "@/models/Fragrance";
 import { DEFAULT_FRAGRANCES } from "@/lib/defaults";
 
@@ -64,10 +65,17 @@ export async function POST(request: Request) {
     isFeatured: body.isFeatured !== false,
     order: nextOrder,
   });
-  return NextResponse.json(
-    { item: { ...created.toObject(), id: String(created._id) } },
-    { status: 201 }
+  const items = await syncCollectionOrder(
+    FragranceModel,
+    String(created._id),
+    body.order !== undefined && body.order !== "" ? Number(body.order) : undefined
   );
+  const item =
+    items.find((i) => i.id === String(created._id)) || {
+      ...created.toObject(),
+      id: String(created._id),
+    };
+  return NextResponse.json({ item, items }, { status: 201 });
 }
 
 export async function PATCH(request: Request) {
@@ -126,7 +134,17 @@ export async function PATCH(request: Request) {
   if (!updated) {
     return NextResponse.json({ error: "Fragrance not found" }, { status: 404 });
   }
-  return NextResponse.json({ item: { ...updated, id: String(updated._id) } });
+  const items = await syncCollectionOrder(
+    FragranceModel,
+    String(updated._id),
+    body.order !== undefined ? Number(body.order) : undefined
+  );
+  const item =
+    items.find((i) => i.id === String(updated._id)) || {
+      ...updated,
+      id: String(updated._id),
+    };
+  return NextResponse.json({ item, items });
 }
 
 export async function DELETE(request: Request) {
@@ -154,5 +172,6 @@ export async function DELETE(request: Request) {
       imageUrl: deleted.imageUrl,
     });
   }
-  return NextResponse.json({ ok: true });
+  const items = await syncCollectionOrder(FragranceModel);
+  return NextResponse.json({ ok: true, items });
 }

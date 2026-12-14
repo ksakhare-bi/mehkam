@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { Pencil, Trash2 } from "lucide-react";
+import { Loader2, Pencil, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { CloudinaryUploadButton } from "@/components/admin/CloudinaryUploadButton";
@@ -34,6 +34,7 @@ interface ExperienceRow {
 
 export default function AdminExperiencesPage() {
   const [items, setItems] = useState<ExperienceRow[]>([]);
+  const [loading, setLoading] = useState(true);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [suitableEvents, setSuitableEvents] = useState("");
@@ -50,7 +51,8 @@ export default function AdminExperiencesPage() {
     fetch("/api/experiences")
       .then((res) => res.json())
       .then((data) => setItems(data.items || []))
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => setLoading(false));
   }, []);
 
   async function handleCreate(e: React.FormEvent) {
@@ -78,7 +80,7 @@ export default function AdminExperiencesPage() {
         toast.error(data.error || "Failed to add experience");
         return;
       }
-      setItems((prev) => [...prev, data.item]);
+      setItems(data.items || [...items, data.item]);
       setTitle("");
       setDescription("");
       setSuitableEvents("");
@@ -111,7 +113,7 @@ export default function AdminExperiencesPage() {
           suitableEvents: editEvents,
           selectionApproach: editing.selectionApproach || "",
           imageUrl: editing.imageUrl || "",
-          order: editing.order ?? 1,
+          order: Math.max(1, editing.order ?? 1),
         }),
       });
       const data = await res.json();
@@ -119,10 +121,11 @@ export default function AdminExperiencesPage() {
         toast.error(data.error || "Failed to update experience");
         return;
       }
-      setItems((prev) =>
-        prev
-          .map((item) => (item.id === editing.id ? data.item : item))
-          .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+      setItems(
+        data.items ||
+          items
+            .map((item) => (item.id === editing.id ? data.item : item))
+            .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
       );
       setEditing(null);
       toast.success("Experience updated");
@@ -137,7 +140,8 @@ export default function AdminExperiencesPage() {
       toast.error("Failed to delete experience");
       return;
     }
-    setItems((prev) => prev.filter((item) => item.id !== id));
+    const data = await res.json();
+    setItems(data.items || items.filter((item) => item.id !== id));
     toast.success("Experience deleted");
   }
 
@@ -266,7 +270,13 @@ export default function AdminExperiencesPage() {
         </Card>
 
         <div className="lg:col-span-7 space-y-4">
-          {items.map((item) => (
+          {loading ? (
+            <div className="jharokha-card p-10 flex items-center justify-center gap-3 text-xs uppercase tracking-[0.18em] text-royal/80">
+              <Loader2 className="h-4 w-4 animate-spin text-gold-text" />
+              <span>Loading experiences...</span>
+            </div>
+          ) : (
+            items.map((item) => (
             <Card
               key={item.id}
               className="jharokha-card rounded-none shadow-none"
@@ -338,7 +348,8 @@ export default function AdminExperiencesPage() {
                 </div>
               </CardContent>
             </Card>
-          ))}
+          ))
+          )}
         </div>
       </div>
 
@@ -379,11 +390,15 @@ export default function AdminExperiencesPage() {
                     <Input
                       type="number"
                       min={1}
-                      value={editing.order ?? 1}
+                      max={Math.max(1, items.length)}
+                      value={editing.order ?? ""}
                       onChange={(e) =>
                         setEditing({
                           ...editing,
-                          order: Number(e.target.value || 1),
+                          order:
+                            e.target.value === ""
+                              ? undefined
+                              : Number(e.target.value),
                         })
                       }
                       className="rounded-none bg-white"

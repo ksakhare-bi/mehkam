@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { Pencil, Trash2 } from "lucide-react";
+import { Loader2, Pencil, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { CloudinaryUploadButton } from "@/components/admin/CloudinaryUploadButton";
@@ -35,6 +35,7 @@ interface ServiceRow {
 
 export default function AdminServicesPage() {
   const [items, setItems] = useState<ServiceRow[]>([]);
+  const [loading, setLoading] = useState(true);
   const [numberLabel, setNumberLabel] = useState("SERVICE 05");
   const [title, setTitle] = useState("");
   const [shortDescription, setShortDescription] = useState("");
@@ -55,7 +56,8 @@ export default function AdminServicesPage() {
         setItems(list);
         setNumberLabel(`SERVICE ${String(list.length + 1).padStart(2, "0")}`);
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => setLoading(false));
   }, []);
 
   async function handleCreate(e: React.FormEvent) {
@@ -83,7 +85,7 @@ export default function AdminServicesPage() {
         toast.error(data.error || "Failed to add service");
         return;
       }
-      const next = [...items, data.item];
+      const next = data.items || [...items, data.item];
       setItems(next);
       setNumberLabel(`SERVICE ${String(next.length + 1).padStart(2, "0")}`);
       setTitle("");
@@ -118,7 +120,7 @@ export default function AdminServicesPage() {
           fullDescription: editing.fullDescription || editing.shortDescription,
           highlights: editHighlights,
           imageUrl: editing.imageUrl,
-          order: editing.order ?? 1,
+          order: Math.max(1, editing.order ?? 1),
         }),
       });
       const data = await res.json();
@@ -126,10 +128,11 @@ export default function AdminServicesPage() {
         toast.error(data.error || "Failed to update service");
         return;
       }
-      setItems((prev) =>
-        prev
-          .map((item) => (item.id === editing.id ? data.item : item))
-          .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+      setItems(
+        data.items ||
+          items
+            .map((item) => (item.id === editing.id ? data.item : item))
+            .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
       );
       setEditing(null);
       toast.success("Service updated");
@@ -144,7 +147,8 @@ export default function AdminServicesPage() {
       toast.error("Failed to delete service");
       return;
     }
-    setItems((prev) => prev.filter((item) => item.id !== id));
+    const data = await res.json();
+    setItems(data.items || items.filter((item) => item.id !== id));
     toast.success("Service deleted");
   }
 
@@ -278,7 +282,13 @@ export default function AdminServicesPage() {
         </Card>
 
         <div className="lg:col-span-7 space-y-4">
-          {items.map((item) => (
+          {loading ? (
+            <div className="jharokha-card p-10 flex items-center justify-center gap-3 text-xs uppercase tracking-[0.18em] text-royal/80">
+              <Loader2 className="h-4 w-4 animate-spin text-gold-text" />
+              <span>Loading services...</span>
+            </div>
+          ) : (
+            items.map((item) => (
             <Card
               key={item.id}
               className="jharokha-card rounded-none shadow-none"
@@ -348,7 +358,8 @@ export default function AdminServicesPage() {
                 </div>
               </CardContent>
             </Card>
-          ))}
+          ))
+          )}
         </div>
       </div>
 
@@ -388,11 +399,15 @@ export default function AdminServicesPage() {
                     <Input
                       type="number"
                       min={1}
-                      value={editing.order ?? 1}
+                      max={Math.max(1, items.length)}
+                      value={editing.order ?? ""}
                       onChange={(e) =>
                         setEditing({
                           ...editing,
-                          order: Number(e.target.value || 1),
+                          order:
+                            e.target.value === ""
+                              ? undefined
+                              : Number(e.target.value),
                         })
                       }
                       className="rounded-none bg-white"

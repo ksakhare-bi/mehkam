@@ -44,7 +44,10 @@ export function FragranceCarousel({
   const scrollByDirection = (dir: "left" | "right") => {
     const el = trackRef.current;
     if (!el) return;
-    const amount = Math.max(280, Math.round(el.clientWidth * 0.75));
+    const isMobile = window.innerWidth < 640;
+    const amount = isMobile
+      ? el.clientWidth + 24
+      : Math.max(280, Math.round(el.clientWidth * 0.75));
     el.scrollBy({
       left: dir === "left" ? -amount : amount,
       behavior: "smooth",
@@ -60,7 +63,7 @@ export function FragranceCarousel({
           type="button"
           onClick={() => scrollByDirection("left")}
           aria-label="Scroll fragrances left"
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-cream/95 text-royal border border-gold/60 shadow-lg hover:bg-royal hover:text-cream transition-colors absolute left-0 -translate-x-1/2 top-1/2 -translate-y-1/2 z-20 cursor-pointer"
+          className="hidden sm:flex h-10 w-10 items-center justify-center rounded-full bg-cream/95 text-royal border border-gold/60 shadow-lg hover:bg-royal hover:text-cream transition-colors absolute left-0 -translate-x-1/2 top-1/2 -translate-y-1/2 z-20 cursor-pointer"
         >
           <ChevronLeft className="h-5 w-5" strokeWidth={1.6} />
         </button>
@@ -71,7 +74,7 @@ export function FragranceCarousel({
           type="button"
           onClick={() => scrollByDirection("right")}
           aria-label="Scroll fragrances right"
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-cream/95 text-royal border border-gold/60 shadow-lg hover:bg-royal hover:text-cream transition-colors absolute right-0 translate-x-1/2 top-1/2 -translate-y-1/2 z-20 cursor-pointer"
+          className="hidden sm:flex h-10 w-10 items-center justify-center rounded-full bg-cream/95 text-royal border border-gold/60 shadow-lg hover:bg-royal hover:text-cream transition-colors absolute right-0 translate-x-1/2 top-1/2 -translate-y-1/2 z-20 cursor-pointer"
         >
           <ChevronRight className="h-5 w-5" strokeWidth={1.6} />
         </button>
@@ -99,7 +102,7 @@ export function FragranceCarousel({
                       ? "object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                       : "object-cover"
                   }
-                  sizes="(max-width: 640px) 82vw, (max-width: 1024px) 50vw, 20vw"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
                 />
                 <div
                   className={`absolute inset-0 bg-gradient-to-t ${
@@ -150,17 +153,17 @@ export function FragranceCarousel({
           );
 
           const cardClass = isHome
-            ? "group flex flex-col shrink-0 snap-start w-[82%] sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] xl:w-[calc((100%-6rem)/5)] bg-ivory/40 border border-royal/15 hover:border-gold/80 transition-all duration-500"
-            : "flex flex-col shrink-0 snap-start w-[82%] sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] xl:w-[calc((100%-6rem)/5)] bg-cream border border-royal/15";
+            ? "group flex flex-col shrink-0 snap-start w-full sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] xl:w-[calc((100%-6rem)/5)] bg-ivory/40 border border-royal/15 hover:border-gold/80 transition-all duration-500"
+            : "flex flex-col shrink-0 snap-start w-full sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] xl:w-[calc((100%-6rem)/5)] bg-cream border border-royal/15";
 
           return isHome ? (
-            <Link
+            <div
               key={fam.id}
-              href="/fragrance-experiences"
+              // href="#"
               className={cardClass}
             >
               {cardBody}
-            </Link>
+            </div>
           ) : (
             <div key={fam.id} className={cardClass}>
               {cardBody}
@@ -168,6 +171,29 @@ export function FragranceCarousel({
           );
         })}
       </div>
+
+      {canScrollLeft || canScrollRight ? (
+        <div className="mt-5 flex sm:hidden items-center justify-center gap-4">
+          <button
+            type="button"
+            disabled={!canScrollLeft}
+            onClick={() => scrollByDirection("left")}
+            aria-label="Scroll fragrances left"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-cream/95 text-royal border border-gold/60 shadow-sm hover:bg-royal hover:text-cream transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-cream/95 disabled:hover:text-royal"
+          >
+            <ChevronLeft className="h-5 w-5" strokeWidth={1.6} />
+          </button>
+          <button
+            type="button"
+            disabled={!canScrollRight}
+            onClick={() => scrollByDirection("right")}
+            aria-label="Scroll fragrances right"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-cream/95 text-royal border border-gold/60 shadow-sm hover:bg-royal hover:text-cream transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-cream/95 disabled:hover:text-royal"
+          >
+            <ChevronRight className="h-5 w-5" strokeWidth={1.6} />
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 }
