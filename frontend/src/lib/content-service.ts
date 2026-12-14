@@ -1,5 +1,11 @@
 import { connectDB } from "./db";
-import { DEFAULT_SITE_CONTACT, type SiteContactInfo } from "./site-defaults";
+import {
+  DEFAULT_SITE_CONTACT,
+  DEFAULT_SITE_MEDIA,
+  mediaUrl,
+  type SiteContactInfo,
+  type SiteMediaInfo,
+} from "./site-defaults";
 import { ServiceModel } from "@/models/Service";
 import { ExperienceModel } from "@/models/Experience";
 import { FragranceModel } from "@/models/Fragrance";
@@ -74,7 +80,7 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
       "Sangeet & Reception Experiences",
       "Discreet Venue-Wide Diffusion",
     ],
-    imageUrl: "/images/service-wedding-mandap.jpg",
+    imageUrl: mediaUrl("/images/service-wedding-mandap.jpg"),
   },
   {
     id: "corporate",
@@ -91,7 +97,7 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
       "Exhibitions & Brand Pavilions",
       "Gala Dinners & Award Evenings",
     ],
-    imageUrl: "/images/corporate-event.jpg",
+    imageUrl: mediaUrl("/images/corporate-event.jpg"),
   },
   {
     id: "festivals",
@@ -108,7 +114,7 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
       "Courtyard & Mandap Celebrations",
       "Curated Traditional Scent Profiles",
     ],
-    imageUrl: "/images/festivals-gala.jpg",
+    imageUrl: mediaUrl("/images/festivals-gala.jpg"),
   },
   {
     id: "private",
@@ -125,7 +131,7 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
       "Bespoke Host Scent Consultation",
       "Seamless & Quiet Setup",
     ],
-    imageUrl: "/images/celebration-menu.jpg",
+    imageUrl: mediaUrl("/images/celebration-menu.jpg"),
   },
 ];
 
@@ -139,7 +145,7 @@ export const DEFAULT_EXPERIENCES: ExperienceItem[] = [
     suitableEvents: ["Palace Weddings", "Heritage Havelis", "Destination Resorts"],
     selectionApproach:
       "Matched to floral decor, time of day, and open-air or indoor airflow.",
-    imageUrl: "/images/service-wedding-mandap.jpg",
+    imageUrl: mediaUrl("/images/service-wedding-mandap.jpg"),
   },
   {
     id: "wedding-entrance",
@@ -150,7 +156,7 @@ export const DEFAULT_EXPERIENCES: ExperienceItem[] = [
     suitableEvents: ["Baraat Welcome", "Mehendi Entryways", "VIP Arrival Lounges"],
     selectionApproach:
       "Bright, uplifting top notes paired with gracious traditional warmth.",
-    imageUrl: "/images/wedding-entrance.jpg",
+    imageUrl: mediaUrl("/images/wedding-entrance.jpg"),
   },
   {
     id: "reception-celebration",
@@ -161,7 +167,7 @@ export const DEFAULT_EXPERIENCES: ExperienceItem[] = [
     suitableEvents: ["Wedding Receptions", "Sangeet Nights", "Cocktail Galas"],
     selectionApproach:
       "Deep amber, rose, and sandalwood accords suited for evening glamour.",
-    imageUrl: "/images/pexels-antonio-lorenzana-bermejo-353570724-18090414.jpg",
+    imageUrl: mediaUrl("/images/pexels-antonio-lorenzana-bermejo-353570724-18090414.jpg"),
   },
   {
     id: "corporate-venue",
@@ -171,7 +177,7 @@ export const DEFAULT_EXPERIENCES: ExperienceItem[] = [
       "Understated, contemporary scent atmospheres designed to enhance brand identity, guest focus, and hospitality in professional environments.",
     suitableEvents: ["Product Launches", "Conferences", "Luxury Exhibitions"],
     selectionApproach: "Clean citrus, green tea, and refined cedarwood profiles.",
-    imageUrl: "/images/corporate-event.jpg",
+    imageUrl: mediaUrl("/images/corporate-event.jpg"),
   },
   {
     id: "festival-special",
@@ -181,7 +187,7 @@ export const DEFAULT_EXPERIENCES: ExperienceItem[] = [
       "Celebratory atmospheres infused with timeless Indian heritage to create warmth, reverence, and joy for cultural and festive gatherings.",
     suitableEvents: ["Diwali Galas", "Cultural Evenings", "Housewarmings"],
     selectionApproach: "Rich saffron, mogra, oud, and warm spice harmonies.",
-    imageUrl: "/images/experience-festival-special.jpg",
+    imageUrl: mediaUrl("/images/experience-festival-special.jpg"),
   },
   {
     id: "personalised",
@@ -192,7 +198,7 @@ export const DEFAULT_EXPERIENCES: ExperienceItem[] = [
     suitableEvents: ["Anniversaries", "Milestone Birthdays", "Private Dinners"],
     selectionApproach:
       "Bespoke consultation to pair your preferred scent family with the space.",
-    imageUrl: "/images/about-fragrance-stilllife.jpg",
+    imageUrl: mediaUrl("/images/about-fragrance-stilllife.jpg"),
   },
 ];
 
@@ -207,7 +213,7 @@ export const DEFAULT_FRAGRANCES: FragranceItem[] = [
     middleNotes: "Damask Rose, Indian Jasmine (Mogra)",
     baseNotes: "Soft White Musk, Sandalwood",
     eventApplications: ["Wedding Mandap", "Mehendi", "Welcome Foyers"],
-    imageUrl: "/images/fragrance-floral.jpg",
+    imageUrl: mediaUrl("/images/fragrance-floral.jpg"),
     isFeatured: true,
   },
   {
@@ -225,7 +231,7 @@ export const DEFAULT_FRAGRANCES: FragranceItem[] = [
       "Executive Lounges",
       "Festive Soirées",
     ],
-    imageUrl: "/images/fragrance-woody.jpg",
+    imageUrl: mediaUrl("/images/fragrance-woody.jpg"),
     isFeatured: true,
   },
   {
@@ -243,7 +249,7 @@ export const DEFAULT_FRAGRANCES: FragranceItem[] = [
       "Sangeet Galas",
       "Diwali Celebrations",
     ],
-    imageUrl: "/images/fragrance-oriental.jpg",
+    imageUrl: mediaUrl("/images/fragrance-oriental.jpg"),
     isFeatured: true,
   },
   {
@@ -261,7 +267,7 @@ export const DEFAULT_FRAGRANCES: FragranceItem[] = [
       "Daytime Brunches",
       "Product Launches",
     ],
-    imageUrl: "/images/fragrance-fresh.jpg",
+    imageUrl: mediaUrl("/images/fragrance-fresh.jpg"),
     isFeatured: true,
   },
   {
@@ -275,7 +281,7 @@ export const DEFAULT_FRAGRANCES: FragranceItem[] = [
     middleNotes: "Caramel Accord, Saffron",
     baseNotes: "Vanilla Bean, Benzoin",
     eventApplications: ["Private Parties", "Winter Receptions", "Dessert Lounges"],
-    imageUrl: "/images/fragrance-sweet.jpg",
+    imageUrl: mediaUrl("/images/fragrance-sweet.jpg"),
     isFeatured: true,
   },
 ];
@@ -372,6 +378,31 @@ export async function getSiteContact(): Promise<SiteContactInfo> {
     };
   } catch {
     return DEFAULT_SITE_CONTACT;
+  }
+}
+
+export async function getSiteMedia(): Promise<SiteMediaInfo> {
+  const conn = await connectDB();
+  if (!conn) return DEFAULT_SITE_MEDIA;
+
+  try {
+    const doc = await SiteSettingsModel.findOne({ key: "primary" }).lean();
+    if (!doc) return DEFAULT_SITE_MEDIA;
+    return {
+      heroVideoUrl: doc.heroVideoUrl || DEFAULT_SITE_MEDIA.heroVideoUrl,
+      heroImageUrl: doc.heroImageUrl || DEFAULT_SITE_MEDIA.heroImageUrl,
+      essenceImageUrl:
+        doc.essenceImageUrl || DEFAULT_SITE_MEDIA.essenceImageUrl,
+      aboutHeroUrl: doc.aboutHeroUrl || DEFAULT_SITE_MEDIA.aboutHeroUrl,
+      servicesHeroUrl:
+        doc.servicesHeroUrl || DEFAULT_SITE_MEDIA.servicesHeroUrl,
+      experiencesHeroUrl:
+        doc.experiencesHeroUrl || DEFAULT_SITE_MEDIA.experiencesHeroUrl,
+      whyHeroUrl: doc.whyHeroUrl || DEFAULT_SITE_MEDIA.whyHeroUrl,
+      contactHeroUrl: doc.contactHeroUrl || DEFAULT_SITE_MEDIA.contactHeroUrl,
+    };
+  } catch {
+    return DEFAULT_SITE_MEDIA;
   }
 }
 

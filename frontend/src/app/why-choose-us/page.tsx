@@ -14,8 +14,11 @@ import { PublicShell } from "@/components/layout/PublicShell";
 import { PageHero } from "@/components/layout/PageHero";
 import { PreFooterCTA } from "@/components/layout/PreFooterCTA";
 import { Reveal } from "@/components/layout/Reveal";
-import { HERO_FALLBACK_IMAGES, HERO_MOBILE_IMAGES } from "@/lib/site-defaults";
+import { HERO_MOBILE_IMAGES, mediaUrl } from "@/lib/site-defaults";
+import { getSiteMedia } from "@/lib/content-service";
 import { buildPageMetadata } from "@/lib/seo";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Why Choose Us",
@@ -92,14 +95,16 @@ const PROCESS_STEPS = [
   },
 ];
 
-export default function WhyChooseUsPage() {
+export default async function WhyChooseUsPage() {
+  const siteMedia = await getSiteMedia();
+
   return (
     <PublicShell>
       <PageHero
         eyebrow="Why Choose Us"
         title="The MEHKAM LUXE Difference."
         subtitle="Every occasion has its own identity. We believe its fragrance should be just as special."
-        imageUrl={HERO_FALLBACK_IMAGES.whyHero}
+        imageUrl={siteMedia.whyHeroUrl}
         mobileImageUrl={HERO_MOBILE_IMAGES.whyHero}
       />
 
@@ -169,7 +174,7 @@ export default function WhyChooseUsPage() {
       <section className="grid grid-cols-1 lg:grid-cols-2 min-h-[480px] border-t border-royal/15">
         <div className="relative min-h-[340px] lg:min-h-[480px] bg-ivory">
           <Image
-            src="/images/space-hotels.jpg"
+            src={mediaUrl("/images/space-hotels.jpg")}
             alt="Luxury hotel lobby scented with discreet diffusion"
             fill
             className="object-cover"

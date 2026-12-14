@@ -10,8 +10,8 @@ import { InstagramIcon } from "@/components/layout/InstagramIcon";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { PageHero } from "@/components/layout/PageHero";
 import { ContactFormClient } from "@/components/public/ContactFormClient";
-import { HERO_FALLBACK_IMAGES, HERO_MOBILE_IMAGES } from "@/lib/site-defaults";
-import { getSiteContact } from "@/lib/content-service";
+import { HERO_MOBILE_IMAGES } from "@/lib/site-defaults";
+import { getSiteContact, getSiteMedia } from "@/lib/content-service";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -30,8 +30,9 @@ export default async function ContactUsPage({
 }: {
   searchParams: Promise<{ service?: string }>;
 }) {
-  const [contact, resolvedParams] = await Promise.all([
+  const [contact, siteMedia, resolvedParams] = await Promise.all([
     getSiteContact(),
+    getSiteMedia(),
     searchParams,
   ]);
 
@@ -46,7 +47,7 @@ export default async function ContactUsPage({
         eyebrow="Contact Us"
         title="Let's Create Something Memorable."
         subtitle="Tell us about your space or celebration and we will be in touch."
-        imageUrl={HERO_FALLBACK_IMAGES.contactHero}
+        imageUrl={siteMedia.contactHeroUrl}
         mobileImageUrl={HERO_MOBILE_IMAGES.contactHero}
       />
 

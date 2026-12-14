@@ -40,6 +40,14 @@ export async function PUT(request: Request) {
       instagramUrl: body.instagramUrl,
       businessAddress: body.businessAddress,
       serviceLocations: body.serviceLocations,
+      heroVideoUrl: body.heroVideoUrl || "",
+      heroImageUrl: body.heroImageUrl || "",
+      essenceImageUrl: body.essenceImageUrl || "",
+      aboutHeroUrl: body.aboutHeroUrl || "",
+      servicesHeroUrl: body.servicesHeroUrl || "",
+      experiencesHeroUrl: body.experiencesHeroUrl || "",
+      whyHeroUrl: body.whyHeroUrl || "",
+      contactHeroUrl: body.contactHeroUrl || "",
     },
     { upsert: true, new: true }
   ).lean();

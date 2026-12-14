@@ -1,9 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Lock } from "lucide-react";
 import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
@@ -25,6 +27,7 @@ export default function AdminLoginPage() {
       const data = await res.json();
       if (!res.ok) {
         toast.error(data.error || "Invalid credentials");
+        setLoading(false);
         return;
       }
       toast.success("Welcome to MEHKAM LUXE Admin");
@@ -32,20 +35,34 @@ export default function AdminLoginPage() {
       router.refresh();
     } catch {
       toast.error("Sign in failed");
-    } finally {
       setLoading(false);
     }
   }
 
   return (
     <div className="min-h-screen jali-bg-charcoal flex items-center justify-center px-6 py-12">
-      <div className="w-full max-w-md bg-cream border border-gold/50 p-8 sm:p-10 shadow-2xl">
+      <Card className="w-full max-w-md bg-cream border-gold/50 rounded-none shadow-2xl">
+        <CardContent className="p-8 sm:p-10">
         <div className="text-center">
-          <div className="mx-auto h-12 w-12 rounded-full border border-gold flex items-center justify-center text-royal">
-            <Lock className="h-5 w-5" strokeWidth={1.5} />
+          <div className="mx-auto flex items-center justify-center gap-3">
+            <Image
+              src="/images/main-logo.png"
+              alt="MEHKAM LUXE"
+              width={64}
+              height={64}
+              priority
+              className="h-14 w-14 object-contain"
+            />
+            <span className="flex flex-col items-start text-left leading-none">
+              <span className="font-display text-2xl font-semibold tracking-[0.22em] uppercase text-royal">
+                MEHKAM
+              </span>
+              <span className="mt-1 text-[10px] font-medium tracking-[0.42em] uppercase text-gold-text">
+                LUXE
+              </span>
+            </span>
           </div>
-          <p className="mt-4 eyebrow">MEHKAM LUXE</p>
-          <h1 className="mt-2 font-display text-3xl text-royal">
+          <h1 className="mt-5 font-display text-3xl font-semibold text-royal">
             Admin Portal
           </h1>
           <p className="mt-2 text-xs text-charcoal/75">
@@ -66,10 +83,11 @@ export default function AdminLoginPage() {
               id="email"
               type="email"
               required
-              placeholder="admin@mehkamluxe.com"
+              placeholder="Enter Your Email Address"
               value={email}
+              disabled={loading}
               onChange={(e) => setEmail(e.target.value)}
-              className="rounded-none bg-white border-gold/45"
+              className="rounded-none bg-white border-gold/45 disabled:opacity-60 disabled:cursor-not-allowed placeholder:text-gray-400"
             />
           </div>
 
@@ -85,20 +103,22 @@ export default function AdminLoginPage() {
               type="password"
               required
               value={password}
+              disabled={loading}
               onChange={(e) => setPassword(e.target.value)}
-              className="rounded-none bg-white border-gold/45"
+              className="rounded-none bg-white border-gold/45 disabled:opacity-60 disabled:cursor-not-allowed "
             />
           </div>
 
-          <button
+          <Button
             type="submit"
             disabled={loading}
-            className="btn-royal w-full disabled:opacity-60"
+            className="btn-royal w-full h-auto disabled:opacity-60"
           >
             {loading ? "Signing In..." : "Sign In"}
-          </button>
+          </Button>
         </form>
-      </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }

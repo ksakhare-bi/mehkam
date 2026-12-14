@@ -36,6 +36,42 @@ const WELCOME_MESSAGE: ChatMessage = {
 };
 
 function renderMessageContent(text: string) {
+  if (text.includes("\n• ")) {
+    const lines = text.split("\n").map((l) => l.trim()).filter(Boolean);
+    const bulletStart = lines.findIndex((l) => l.startsWith("• "));
+    if (bulletStart !== -1) {
+      const introLines = lines.slice(0, bulletStart);
+      const bulletLines: string[] = [];
+      const outroLines: string[] = [];
+
+      for (let i = bulletStart; i < lines.length; i++) {
+        if (lines[i].startsWith("• ")) {
+          bulletLines.push(lines[i].slice(2).trim());
+        } else {
+          outroLines.push(lines[i]);
+        }
+      }
+
+      return (
+        <div className="space-y-1.5">
+          {introLines.map((line, i) => (
+            <p key={`in-${i}`}>{line}</p>
+          ))}
+          <ul className="space-y-1 list-disc pl-4">
+            {bulletLines.map((item, idx) => (
+              <li key={idx} className="leading-relaxed">
+                {item}
+              </li>
+            ))}
+          </ul>
+          {outroLines.map((line, i) => (
+            <p key={`out-${i}`}>{line}</p>
+          ))}
+        </div>
+      );
+    }
+  }
+
   const firstIdx = text.search(/\b1\)\s+/);
   if (firstIdx === -1 || !/\b2\)\s+/.test(text)) {
     return text;
@@ -354,7 +390,7 @@ export function ConciergeChat({
               aria-label="Clear conversation"
               className="p-1.5 rounded-full text-cream/70 hover:text-cream hover:bg-cream/10 transition-colors cursor-pointer"
             >
-              <Trash2 className="h-3.5 w-3.5" strokeWidth={1.6} />
+              <Trash2 className="h-4 w-4" strokeWidth={1.6} />
             </button>
           ) : null}
           <button
@@ -363,7 +399,7 @@ export function ConciergeChat({
             aria-label="Close concierge"
             className="p-1.5 rounded-full text-cream/75 hover:text-cream hover:bg-cream/10 transition-colors cursor-pointer"
           >
-            <X className="h-3.5 w-3.5" strokeWidth={1.6} />
+            <X className="h-4 w-4" strokeWidth={1.6} />
           </button>
         </div>
       </div>

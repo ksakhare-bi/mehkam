@@ -1,10 +1,25 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Trash2 } from "lucide-react";
+import { Eye, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import {
   Table,
   TableBody,
@@ -25,11 +40,22 @@ interface EnquiryRow {
   serviceRequired: string;
   message?: string;
   status: string;
+  createdAt?: string;
 }
+
+const STATUS_OPTIONS = [
+  { value: "new", label: "New" },
+  { value: "contacted", label: "Contacted" },
+  { value: "booked", label: "Booked" },
+  { value: "archived", label: "Archived" },
+];
 
 export default function AdminEnquiriesPage() {
   const [items, setItems] = useState<EnquiryRow[]>([]);
   const [loading, setLoading] = useState(true);
+  const [selectedEnquiry, setSelectedEnquiry] = useState<EnquiryRow | null>(
+    null
+  );
 
   useEffect(() => {
     fetch("/api/enquiries")
@@ -53,6 +79,9 @@ export default function AdminEnquiriesPage() {
       setItems((prev) =>
         prev.map((item) => (item.id === id ? { ...item, status } : item))
       );
+      setSelectedEnquiry((prev) =>
+        prev && prev.id === id ? { ...prev, status } : prev
+      );
       toast.success("Enquiry status updated");
     } catch {
       toast.error("Error updating enquiry");
@@ -67,6 +96,7 @@ export default function AdminEnquiriesPage() {
         return;
       }
       setItems((prev) => prev.filter((item) => item.id !== id));
+      setSelectedEnquiry((prev) => (prev && prev.id === id ? null : prev));
       toast.success("Enquiry deleted");
     } catch {
       toast.error("Error deleting enquiry");
@@ -91,72 +121,218 @@ export default function AdminEnquiriesPage() {
             <TableHeader>
               <TableRow>
                 <TableHead>Client</TableHead>
-                <TableHead>Event & Service</TableHead>
-                <TableHead>Date & Location</TableHead>
+                <TableHead>Event &amp; Service</TableHead>
+                <TableHead>Date &amp; Location</TableHead>
                 <TableHead>Message</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead className="text-right">Action</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {items.map((item) => (
-                <TableRow key={item.id}>
-                  <TableCell>
-                    <p className="font-medium text-royal">{item.fullName}</p>
-                    <p className="text-xs text-charcoal/75">{item.mobile}</p>
-                    <p className="text-xs text-charcoal/75">{item.email}</p>
-                  </TableCell>
-                  <TableCell>
-                    <p className="text-xs font-medium">{item.eventType}</p>
-                    <p className="text-xs text-gold">{item.serviceRequired}</p>
-                  </TableCell>
-                  <TableCell>
-                    <p className="text-xs">{item.eventDate || "Flexible"}</p>
-                    <p className="text-xs text-charcoal/75">
-                      {item.eventLocation}
-                    </p>
-                  </TableCell>
-                  <TableCell className="max-w-xs">
-                    <p className="text-xs text-charcoal/80 line-clamp-3">
-                      {item.message || "—"}
-                    </p>
-                  </TableCell>
-                  <TableCell>
-                    <div className="flex flex-col gap-1.5">
-                      <Badge
-                        variant="outline"
-                        className="w-fit uppercase text-[10px] border-gold/60"
-                      >
-                        {item.status}
-                      </Badge>
-                      <select
-                        value={item.status}
-                        onChange={(e) => updateStatus(item.id, e.target.value)}
-                        className="text-xs border border-gold/40 bg-cream px-2 py-1"
-                      >
-                        <option value="new">New</option>
-                        <option value="contacted">Contacted</option>
-                        <option value="booked">Booked</option>
-                        <option value="archived">Archived</option>
-                      </select>
-                    </div>
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <button
-                      type="button"
-                      onClick={() => deleteEnquiry(item.id)}
-                      aria-label="Delete enquiry"
-                      className="p-2 text-red-700 hover:bg-red-50"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
-                  </TableCell>
-                </TableRow>
-              ))}
+              {items.map((item) => {
+                const msg = item.message?.trim() || "";
+                const hasLongMessage = msg.length > 75;
+
+                return (
+                  <TableRow key={item.id}>
+                    <TableCell className="align-top">
+                      <p className="font-medium text-royal">{item.fullName}</p>
+                      <p className="text-xs text-charcoal/75">{item.mobile}</p>
+                      <p className="text-xs text-charcoal/75">{item.email}</p>
+                    </TableCell>
+                    <TableCell className="align-top">
+                      <p className="text-xs font-medium">{item.eventType}</p>
+                      <p className="text-xs text-gold">
+                        {item.serviceRequired}
+                      </p>
+                    </TableCell>
+                    <TableCell className="align-top">
+                      <p className="text-xs">{item.eventDate || "Flexible"}</p>
+                      <p className="text-xs text-charcoal/75">
+                        {item.eventLocation}
+                      </p>
+                    </TableCell>
+                    <TableCell className="align-top max-w-[260px] whitespace-normal">
+                      <p className="text-xs text-charcoal/80 line-clamp-2 break-words">
+                        {msg || "—"}
+                      </p>
+                      {hasLongMessage ? (
+                        <Button
+                          type="button"
+                          variant="link"
+                          size="sm"
+                          onClick={() => setSelectedEnquiry(item)}
+                          className="h-auto p-0 mt-1 text-[11px] uppercase tracking-[0.14em] text-royal hover:text-gold"
+                        >
+                          Read Full Message
+                        </Button>
+                      ) : null}
+                    </TableCell>
+                    <TableCell className="align-top">
+                      <div className="flex flex-col gap-1.5">
+                        <Badge
+                          variant="outline"
+                          className="w-fit uppercase text-[10px] border-gold/60"
+                        >
+                          {item.status}
+                        </Badge>
+                        <Select
+                          value={item.status}
+                          onValueChange={(val) => {
+                            if (val) updateStatus(item.id, val);
+                          }}
+                        >
+                          <SelectTrigger className="h-8 w-[128px] rounded-none border-gold/40 bg-white text-xs">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent className="bg-cream border-gold/40 rounded-none">
+                            {STATUS_OPTIONS.map((opt) => (
+                              <SelectItem key={opt.value} value={opt.value}>
+                                {opt.label}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </TableCell>
+                    <TableCell className="align-top text-right">
+                      <div className="inline-flex items-center justify-end gap-1">
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon"
+                          onClick={() => setSelectedEnquiry(item)}
+                          aria-label="View enquiry details"
+                          title="View enquiry details"
+                          className="h-8 w-8 text-royal hover:bg-ivory/60"
+                        >
+                          <Eye className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon"
+                          onClick={() => deleteEnquiry(item.id)}
+                          aria-label="Delete enquiry"
+                          title="Delete enquiry"
+                          className="h-8 w-8 text-red-700 hover:bg-red-50 hover:text-red-800"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
             </TableBody>
           </Table>
         </div>
       )}
+
+      {/* Enquiry Details Modal */}
+      <Dialog
+        open={Boolean(selectedEnquiry)}
+        onOpenChange={(open) => {
+          if (!open) setSelectedEnquiry(null);
+        }}
+      >
+        <DialogContent className="bg-cream border border-gold/50 rounded-none sm:max-w-2xl max-h-[85vh] overflow-y-auto">
+          {selectedEnquiry ? (
+            <>
+              <DialogHeader>
+                <DialogTitle className="font-display text-2xl text-royal">
+                  {selectedEnquiry.fullName}
+                </DialogTitle>
+                <DialogDescription className="text-xs text-charcoal/75">
+                  {selectedEnquiry.eventType} · {selectedEnquiry.serviceRequired}
+                </DialogDescription>
+              </DialogHeader>
+
+              <div className="mt-2 space-y-4 text-xs">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 border-y border-gold/25 py-3">
+                  <div>
+                    <p className="text-[10px] uppercase tracking-[0.16em] text-gold-text">
+                      Mobile
+                    </p>
+                    <p className="mt-0.5 font-medium text-charcoal">
+                      {selectedEnquiry.mobile}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-[10px] uppercase tracking-[0.16em] text-gold-text">
+                      Email
+                    </p>
+                    <p className="mt-0.5 font-medium text-charcoal break-all">
+                      {selectedEnquiry.email}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-[10px] uppercase tracking-[0.16em] text-gold-text">
+                      Event Date
+                    </p>
+                    <p className="mt-0.5 font-medium text-charcoal">
+                      {selectedEnquiry.eventDate || "Flexible"}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-[10px] uppercase tracking-[0.16em] text-gold-text">
+                      Event Location
+                    </p>
+                    <p className="mt-0.5 font-medium text-charcoal">
+                      {selectedEnquiry.eventLocation}
+                    </p>
+                  </div>
+                </div>
+
+                <div>
+                  <p className="text-[10px] uppercase tracking-[0.16em] text-gold-text mb-1.5">
+                    Message
+                  </p>
+                  <div className="p-3.5 bg-white border border-gold/30 text-sm text-charcoal leading-relaxed whitespace-pre-wrap break-words max-h-60 overflow-y-auto">
+                    {selectedEnquiry.message?.trim() || "No message provided."}
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between gap-3 pt-2">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] uppercase tracking-[0.16em] text-gold-text">
+                      Status:
+                    </span>
+                    <Select
+                      value={selectedEnquiry.status}
+                      onValueChange={(val) => {
+                        if (val) updateStatus(selectedEnquiry.id, val);
+                      }}
+                    >
+                      <SelectTrigger className="h-8 w-[135px] rounded-none border-gold/40 bg-white text-xs">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent className="bg-cream border-gold/40 rounded-none">
+                        {STATUS_OPTIONS.map((opt) => (
+                          <SelectItem key={opt.value} value={opt.value}>
+                            {opt.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <Button
+                    type="button"
+                    variant="destructive"
+                    size="sm"
+                    onClick={() => deleteEnquiry(selectedEnquiry.id)}
+                    className="rounded-none text-xs"
+                  >
+                    <Trash2 className="h-3.5 w-3.5 mr-1.5" />
+                    Delete
+                  </Button>
+                </div>
+              </div>
+            </>
+          ) : null}
+        </DialogContent>
+      </Dialog>
     </AdminShell>
   );
 }

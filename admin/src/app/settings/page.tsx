@@ -3,9 +3,13 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { AdminShell } from "@/components/admin/AdminShell";
+import { CloudinaryUploadButton } from "@/components/admin/CloudinaryUploadButton";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { mediaUrl } from "@/lib/defaults";
 
 const DEFAULT_SETTINGS = {
   brandName: "MEHKAM LUXE",
@@ -18,6 +22,14 @@ const DEFAULT_SETTINGS = {
   businessAddress: "Jaipur & Mumbai, India",
   serviceLocations:
     "Udaipur, Jaipur, Jodhpur, Delhi NCR, Mumbai, Goa & Destination Venues Across India",
+  heroVideoUrl: mediaUrl("/images/hero-video.mp4"),
+  heroImageUrl: mediaUrl("/images/home-hero.png"),
+  essenceImageUrl: mediaUrl("/images/essence-mehkam.jpg"),
+  aboutHeroUrl: mediaUrl("/images/hero-about-us.jpg"),
+  servicesHeroUrl: mediaUrl("/images/hero-our-services.jpg"),
+  experiencesHeroUrl: mediaUrl("/images/hero-fragrance-experiences.jpg"),
+  whyHeroUrl: mediaUrl("/images/hero-why-choose-us.jpg"),
+  contactHeroUrl: mediaUrl("/images/hero-contact-us.jpg"),
 };
 
 export default function AdminSettingsPage() {
@@ -28,7 +40,7 @@ export default function AdminSettingsPage() {
     fetch("/api/settings")
       .then((r) => r.json())
       .then((d) => {
-        if (d.settings) setForm(d.settings);
+        if (d.settings) setForm((prev) => ({ ...prev, ...d.settings }));
       })
       .catch(() => {});
   }, []);
@@ -55,10 +67,9 @@ export default function AdminSettingsPage() {
 
   return (
     <AdminShell title="Site Contact & Brand Settings">
-      <form
-        onSubmit={handleSave}
-        className="jharokha-card p-7 sm:p-10 max-w-3xl space-y-5"
-      >
+      <Card className="jharokha-card rounded-none max-w-3xl shadow-none">
+        <CardContent className="p-7 sm:p-10">
+          <form onSubmit={handleSave} className="space-y-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div className="space-y-2">
             <Label className="text-[11px] uppercase tracking-[0.16em]">
@@ -174,14 +185,97 @@ export default function AdminSettingsPage() {
           />
         </div>
 
-        <button
+        <div className="pt-4 border-t border-gold/25 space-y-4">
+          <h2 className="font-display text-2xl text-royal">
+            Hero &amp; Section Media (Cloudinary)
+          </h2>
+          <p className="text-xs text-charcoal/70">
+            Upload or paste Cloudinary URLs for the homepage video, hero banners,
+            and brand story image.
+          </p>
+
+          {(
+            [
+              {
+                key: "heroVideoUrl",
+                label: "Home Hero Video (MP4)",
+                resourceType: "video",
+              },
+              {
+                key: "heroImageUrl",
+                label: "Home Hero Fallback Image",
+                resourceType: "image",
+              },
+              {
+                key: "essenceImageUrl",
+                label: "Essence of MEHKAM LUXE Image",
+                resourceType: "image",
+              },
+              {
+                key: "aboutHeroUrl",
+                label: "About Us Hero Image",
+                resourceType: "image",
+              },
+              {
+                key: "servicesHeroUrl",
+                label: "Our Services Hero Image",
+                resourceType: "image",
+              },
+              {
+                key: "experiencesHeroUrl",
+                label: "Fragrance Experiences Hero Image",
+                resourceType: "image",
+              },
+              {
+                key: "whyHeroUrl",
+                label: "Why Choose Us Hero Image",
+                resourceType: "image",
+              },
+              {
+                key: "contactHeroUrl",
+                label: "Contact Us Hero Image",
+                resourceType: "image",
+              },
+            ] as const
+          ).map((field) => (
+            <div key={field.key} className="space-y-1.5">
+              <Label className="text-[11px] uppercase tracking-[0.16em]">
+                {field.label}
+              </Label>
+              <div className="flex flex-col sm:flex-row gap-2">
+                <Input
+                  value={form[field.key]}
+                  onChange={(e) =>
+                    setForm({ ...form, [field.key]: e.target.value })
+                  }
+                  placeholder="https://res.cloudinary.com/..."
+                  className="rounded-none bg-white text-xs flex-1"
+                />
+                <CloudinaryUploadButton
+                  folder="mehkam-luxe/heroes"
+                  accept={field.resourceType === "video" ? "video/*" : "image/*"}
+                  label={
+                    field.resourceType === "video" ? "Upload Video" : "Upload"
+                  }
+                  onUploaded={({ url }) =>
+                    setForm((prev) => ({ ...prev, [field.key]: url }))
+                  }
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <Button
           type="submit"
           disabled={saving}
-          className="btn-royal disabled:opacity-60"
+          className="btn-royal h-auto disabled:opacity-60"
         >
           {saving ? "Saving..." : "Save Settings"}
-        </button>
+        </Button>
       </form>
+        </CardContent>
+      </Card>
     </AdminShell>
   );
 }

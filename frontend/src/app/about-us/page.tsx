@@ -6,8 +6,11 @@ import { PublicShell } from "@/components/layout/PublicShell";
 import { PageHero } from "@/components/layout/PageHero";
 import { PreFooterCTA } from "@/components/layout/PreFooterCTA";
 import { Reveal } from "@/components/layout/Reveal";
-import { HERO_FALLBACK_IMAGES, HERO_MOBILE_IMAGES } from "@/lib/site-defaults";
+import { HERO_MOBILE_IMAGES, mediaUrl } from "@/lib/site-defaults";
+import { getSiteMedia } from "@/lib/content-service";
 import { buildPageMetadata } from "@/lib/seo";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "About Us",
@@ -36,14 +39,16 @@ const PILLARS = [
   },
 ];
 
-export default function AboutUsPage() {
+export default async function AboutUsPage() {
+  const siteMedia = await getSiteMedia();
+
   return (
     <PublicShell>
       <PageHero
         eyebrow="About Us"
         title="The Story Behind MEHKAM LUXE."
         subtitle="Transforming celebrations, heritage venues, and corporate gatherings through bespoke olfactory storytelling."
-        imageUrl={HERO_FALLBACK_IMAGES.aboutHero}
+        imageUrl={siteMedia.aboutHeroUrl}
         mobileImageUrl={HERO_MOBILE_IMAGES.aboutHero}
       />
 
@@ -51,7 +56,7 @@ export default function AboutUsPage() {
       <section className="grid grid-cols-1 lg:grid-cols-2 min-h-[640px]">
         <div className="relative min-h-[380px] lg:min-h-[540px] bg-ivory">
           <Image
-            src="/images/essence-mehkam.jpg"
+            src={siteMedia.essenceImageUrl}
             alt="The Essence of MEHKAM LUXE"
             fill
             className="object-cover"
@@ -101,7 +106,7 @@ export default function AboutUsPage() {
               className="py-8 md:py-4 md:px-10 first:md:pl-0 last:md:pr-0"
             >
               <span className="text-xs tabular-nums tracking-[0.22em] text-gold-text font-medium">
-                0{idx + 1}
+                {String(idx + 1).padStart(2, "0")}
               </span>
               <h3 className="mt-3 font-display text-3xl font-semibold text-royal">
                 {pillar.title}
@@ -118,7 +123,7 @@ export default function AboutUsPage() {
       <section className="grid grid-cols-1 lg:grid-cols-2 min-h-[520px]">
         <div className="relative min-h-[380px] lg:min-h-[520px] bg-charcoal">
           <Image
-            src="/images/wedding-entrance.jpg"
+            src={mediaUrl("/images/wedding-entrance.jpg")}
             alt="MEHKAM LUXE celebration atmosphere"
             fill
             className="object-cover"

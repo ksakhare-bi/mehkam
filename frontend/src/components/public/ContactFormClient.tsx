@@ -6,6 +6,14 @@ import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Button } from "@/components/ui/button";
 
 const EVENT_TYPES = [
   "Wedding / Royal Celebration",
@@ -25,6 +33,7 @@ const SERVICE_OPTIONS = [
 
 const INDIA_MOBILE_REGEX = /^(?:\+91[\s-]?)?[6-9]\d{9}$/;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MAX_MESSAGE_LENGTH = 500;
 
 const underlineFieldClass =
   "rounded-none border-0 border-b border-royal/25 bg-transparent px-0 shadow-none focus-visible:ring-0 focus-visible:border-gold text-charcoal placeholder:text-charcoal/45";
@@ -72,6 +81,9 @@ export function ContactFormClient({
     if (name === "eventLocation" && value.trim().length < 2) {
       return "Please enter your event city or venue location.";
     }
+    if (name === "message" && value.length > MAX_MESSAGE_LENGTH) {
+      return `Message must be ${MAX_MESSAGE_LENGTH} characters or less.`;
+    }
     return "";
   }
 
@@ -107,6 +119,7 @@ export function ContactFormClient({
       mobile: validateField("mobile", mobile),
       email: validateField("email", email),
       eventLocation: validateField("eventLocation", eventLocation),
+      message: validateField("message", message),
       consent: consent
         ? ""
         : "Please agree to be contacted regarding your enquiry.",
@@ -325,19 +338,26 @@ export function ContactFormClient({
           >
             Event Type *
           </Label>
-          <select
-            id="eventType"
-            required
+          <Select
             value={eventType}
-            onChange={(e) => setEventType(e.target.value)}
-            className="w-full h-10 px-0 text-sm bg-transparent border-0 border-b border-royal/25 text-charcoal focus:outline-none focus:border-gold"
+            onValueChange={(val) => {
+              if (val) setEventType(val);
+            }}
           >
-            {EVENT_TYPES.map((t) => (
-              <option key={t} value={t}>
-                {t}
-              </option>
-            ))}
-          </select>
+            <SelectTrigger
+              id="eventType"
+              className="w-full h-10 rounded-none border-0 border-b border-royal/25 bg-transparent px-0 text-sm text-charcoal shadow-none focus:ring-0 focus:border-gold"
+            >
+              <SelectValue placeholder="Select event type" />
+            </SelectTrigger>
+            <SelectContent className="bg-cream border-royal/20 text-charcoal rounded-none">
+              {EVENT_TYPES.map((t) => (
+                <SelectItem key={t} value={t}>
+                  {t}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
 
         <div className="space-y-1.5">
@@ -347,19 +367,26 @@ export function ContactFormClient({
           >
             Service Required *
           </Label>
-          <select
-            id="serviceRequired"
-            required
+          <Select
             value={serviceRequired}
-            onChange={(e) => setServiceRequired(e.target.value)}
-            className="w-full h-10 px-0 text-sm bg-transparent border-0 border-b border-royal/25 text-charcoal focus:outline-none focus:border-gold"
+            onValueChange={(val) => {
+              if (val) setServiceRequired(val);
+            }}
           >
-            {serviceList.map((s) => (
-              <option key={s} value={s}>
-                {s}
-              </option>
-            ))}
-          </select>
+            <SelectTrigger
+              id="serviceRequired"
+              className="w-full h-10 rounded-none border-0 border-b border-royal/25 bg-transparent px-0 text-sm text-charcoal shadow-none focus:ring-0 focus:border-gold"
+            >
+              <SelectValue placeholder="Select service" />
+            </SelectTrigger>
+            <SelectContent className="bg-cream border-royal/20 text-charcoal rounded-none">
+              {serviceList.map((s) => (
+                <SelectItem key={s} value={s}>
+                  {s}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
       </div>
 
@@ -391,20 +418,48 @@ export function ContactFormClient({
       </div>
 
       <div className="space-y-1.5">
-        <Label
-          htmlFor="message"
-          className="text-[11px] uppercase tracking-[0.18em] text-royal/80"
-        >
-          Message
-        </Label>
+        <div className="flex items-center justify-between gap-2">
+          <Label
+            htmlFor="message"
+            className="text-[11px] uppercase tracking-[0.18em] text-royal/80"
+          >
+            Message
+          </Label>
+          <span
+            className={`text-[11px] tabular-nums ${
+              message.length >= MAX_MESSAGE_LENGTH
+                ? "text-red-700 font-medium"
+                : "text-charcoal/60"
+            }`}
+          >
+            {message.length} / {MAX_MESSAGE_LENGTH}
+          </span>
+        </div>
         <Textarea
           id="message"
           rows={3}
+          maxLength={MAX_MESSAGE_LENGTH}
+          aria-invalid={Boolean(errors.message)}
+          aria-describedby={errors.message ? "err-message" : undefined}
           placeholder="Tell us about your venue, celebrations, or preferred fragrance mood..."
           value={message}
-          onChange={(e) => setMessage(e.target.value)}
+          onChange={(e) => {
+            const next = e.target.value.slice(0, MAX_MESSAGE_LENGTH);
+            setMessage(next);
+            if (errors.message) {
+              setErrors((prev) => ({
+                ...prev,
+                message: validateField("message", next),
+              }));
+            }
+          }}
           className={underlineFieldClass}
         />
+        {errors.message ? (
+          <p id="err-message" className="text-xs text-red-700">
+            {errors.message}
+          </p>
+        ) : null}
       </div>
 
       <div className="space-y-1">
@@ -431,14 +486,14 @@ export function ContactFormClient({
       </div>
 
       <div className="pt-2 flex flex-col sm:flex-row gap-3">
-        <button
+        <Button
           type="submit"
           disabled={submitting}
-          className="btn-royal flex-1 disabled:opacity-60"
+          className="btn-royal flex-1 h-auto disabled:opacity-60"
         >
           <Send className="h-4 w-4" />
           <span>{submitting ? "Submitting..." : "Submit Your Enquiry"}</span>
-        </button>
+        </Button>
 
         <a
           href={buildWhatsappUrl()}

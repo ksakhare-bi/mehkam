@@ -4,14 +4,12 @@ import { connectDB } from "../lib/db";
 import {
   DEFAULT_EXPERIENCES,
   DEFAULT_FRAGRANCES,
-  DEFAULT_GALLERY,
   DEFAULT_SERVICES,
   DEFAULT_SITE_CONTACT,
 } from "../lib/defaults";
 import { ServiceModel } from "../models/Service";
 import { ExperienceModel } from "../models/Experience";
 import { FragranceModel } from "../models/Fragrance";
-import { GalleryItemModel } from "../models/GalleryItem";
 import { SiteSettingsModel } from "../models/SiteSettings";
 import { AdminUserModel } from "../models/AdminUser";
 
@@ -53,25 +51,6 @@ async function seed() {
     await FragranceModel.findOneAndUpdate(
       { slug: f.slug },
       { ...f, order: i + 1 },
-      { upsert: true }
-    );
-  }
-
-  for (let i = 0; i < DEFAULT_GALLERY.length; i++) {
-    const g = DEFAULT_GALLERY[i];
-    await GalleryItemModel.findOneAndUpdate(
-      { title: g.title },
-      {
-        title: g.title,
-        category: g.category,
-        mediaType: g.mediaType,
-        mediaUrl: g.mediaUrl,
-        thumbnailUrl: g.thumbnailUrl,
-        caption: g.caption,
-        location: g.location,
-        isInstagramFeatured: g.isInstagramFeatured,
-        order: i + 1,
-      },
       { upsert: true }
     );
   }

@@ -1,0 +1,142 @@
+{
+  "/images/service-wedding-mandap.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990193/mehkam-luxe/services/service-wedding-mandap.jpg",
+    "publicId": "mehkam-luxe/services/service-wedding-mandap"
+  },
+  "/images/corporate-event.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990202/mehkam-luxe/services/corporate-event.jpg",
+    "publicId": "mehkam-luxe/services/corporate-event"
+  },
+  "/images/festivals-gala.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990204/mehkam-luxe/services/festivals-gala.jpg",
+    "publicId": "mehkam-luxe/services/festivals-gala"
+  },
+  "/images/celebration-menu.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990206/mehkam-luxe/services/celebration-menu.jpg",
+    "publicId": "mehkam-luxe/services/celebration-menu"
+  },
+  "/images/wedding-entrance.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990207/mehkam-luxe/experiences/wedding-entrance.jpg",
+    "publicId": "mehkam-luxe/experiences/wedding-entrance"
+  },
+  "/images/pexels-antonio-lorenzana-bermejo-353570724-18090414.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990218/mehkam-luxe/experiences/pexels-antonio-lorenzana-bermejo-353570724-18090414.jpg",
+    "publicId": "mehkam-luxe/experiences/pexels-antonio-lorenzana-bermejo-353570724-18090414"
+  },
+  "/images/experience-festival-special.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990220/mehkam-luxe/experiences/experience-festival-special.jpg",
+    "publicId": "mehkam-luxe/experiences/experience-festival-special"
+  },
+  "/images/about-fragrance-stilllife.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990222/mehkam-luxe/experiences/about-fragrance-stilllife.jpg",
+    "publicId": "mehkam-luxe/experiences/about-fragrance-stilllife"
+  },
+  "/images/fragrance-floral.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990224/mehkam-luxe/fragrances/fragrance-floral.jpg",
+    "publicId": "mehkam-luxe/fragrances/fragrance-floral"
+  },
+  "/images/fragrance-woody.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990226/mehkam-luxe/fragrances/fragrance-woody.jpg",
+    "publicId": "mehkam-luxe/fragrances/fragrance-woody"
+  },
+  "/images/fragrance-oriental.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990228/mehkam-luxe/fragrances/fragrance-oriental.jpg",
+    "publicId": "mehkam-luxe/fragrances/fragrance-oriental"
+  },
+  "/images/fragrance-fresh.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990230/mehkam-luxe/fragrances/fragrance-fresh.jpg",
+    "publicId": "mehkam-luxe/fragrances/fragrance-fresh"
+  },
+  "/images/fragrance-sweet.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990232/mehkam-luxe/fragrances/fragrance-sweet.jpg",
+    "publicId": "mehkam-luxe/fragrances/fragrance-sweet"
+  },
+  "/images/pexels-jonathanborba-12031176.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990249/mehkam-luxe/gallery/pexels-jonathanborba-12031176.jpg",
+    "publicId": "mehkam-luxe/gallery/pexels-jonathanborba-12031176"
+  },
+  "/images/pexels-reiez-35042459.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990265/mehkam-luxe/gallery/pexels-reiez-35042459.jpg",
+    "publicId": "mehkam-luxe/gallery/pexels-reiez-35042459"
+  },
+  "/images/pexels-quang-nguyen-vinh-222549-13760395.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990301/mehkam-luxe/gallery/pexels-quang-nguyen-vinh-222549-13760395.jpg",
+    "publicId": "mehkam-luxe/gallery/pexels-quang-nguyen-vinh-222549-13760395"
+  },
+  "/images/essence-mehkam.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990303/mehkam-luxe/brand/essence-mehkam.jpg",
+    "publicId": "mehkam-luxe/brand/essence-mehkam"
+  },
+  "/images/wedding-entrances-2.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990313/mehkam-luxe/home/wedding-entrances-2.jpg",
+    "publicId": "mehkam-luxe/home/wedding-entrances-2"
+  },
+  "/images/corporate-event-1.png": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990317/mehkam-luxe/home/corporate-event-1.png",
+    "publicId": "mehkam-luxe/home/corporate-event-1"
+  },
+  "/images/festivals-celebrations.png": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990323/mehkam-luxe/home/festivals-celebrations.png",
+    "publicId": "mehkam-luxe/home/festivals-celebrations"
+  },
+  "/images/private-parties.png": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990328/mehkam-luxe/home/private-parties.png",
+    "publicId": "mehkam-luxe/home/private-parties"
+  },
+  "/images/wedding-moment-4.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990329/mehkam-luxe/home/wedding-moment-4.jpg",
+    "publicId": "mehkam-luxe/home/wedding-moment-4"
+  },
+  "/images/hero-video.mp4": {
+    "url": "https://res.cloudinary.com/se4p4kwk/video/upload/v1796990345/mehkam-luxe/heroes/hero-video.mp4",
+    "publicId": "mehkam-luxe/heroes/hero-video"
+  },
+  "/images/home-hero.png": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990352/mehkam-luxe/heroes/home-hero.png",
+    "publicId": "mehkam-luxe/heroes/home-hero"
+  },
+  "/images/service-private.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990353/mehkam-luxe/heroes/service-private.jpg",
+    "publicId": "mehkam-luxe/heroes/service-private"
+  },
+  "/images/hero-about-us.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990355/mehkam-luxe/heroes/hero-about-us.jpg",
+    "publicId": "mehkam-luxe/heroes/hero-about-us"
+  },
+  "/images/hero-about-us-mobile.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990357/mehkam-luxe/heroes/hero-about-us-mobile.jpg",
+    "publicId": "mehkam-luxe/heroes/hero-about-us-mobile"
+  },
+  "/images/hero-our-services.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990359/mehkam-luxe/heroes/hero-our-services.jpg",
+    "publicId": "mehkam-luxe/heroes/hero-our-services"
+  },
+  "/images/hero-our-services-mobile.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990360/mehkam-luxe/heroes/hero-our-services-mobile.jpg",
+    "publicId": "mehkam-luxe/heroes/hero-our-services-mobile"
+  },
+  "/images/hero-fragrance-experiences.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990362/mehkam-luxe/heroes/hero-fragrance-experiences.jpg",
+    "publicId": "mehkam-luxe/heroes/hero-fragrance-experiences"
+  },
+  "/images/hero-fragrance-experiences-mobile.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990364/mehkam-luxe/heroes/hero-fragrance-experiences-mobile.jpg",
+    "publicId": "mehkam-luxe/heroes/hero-fragrance-experiences-mobile"
+  },
+  "/images/hero-why-choose-us.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990365/mehkam-luxe/heroes/hero-why-choose-us.jpg",
+    "publicId": "mehkam-luxe/heroes/hero-why-choose-us"
+  },
+  "/images/hero-why-choose-us-mobile.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990366/mehkam-luxe/heroes/hero-why-choose-us-mobile.jpg",
+    "publicId": "mehkam-luxe/heroes/hero-why-choose-us-mobile"
+  },
+  "/images/hero-contact-us.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990368/mehkam-luxe/heroes/hero-contact-us.jpg",
+    "publicId": "mehkam-luxe/heroes/hero-contact-us"
+  },
+  "/images/hero-contact-us-mobile.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990369/mehkam-luxe/heroes/hero-contact-us-mobile.jpg",
+    "publicId": "mehkam-luxe/heroes/hero-contact-us-mobile"
+  }
+}

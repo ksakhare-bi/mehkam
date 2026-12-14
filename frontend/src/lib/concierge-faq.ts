@@ -164,7 +164,7 @@ export const CONCIERGE_FAQS: FaqEntry[] = [
     category: "Fragrances",
     question: "What fragrance families and notes are available?",
     answer:
-      "Our collection spans five signature families: Floral (Rose, Jasmine, Lavender), Woody (Sandalwood, Cedarwood), Oriental (Oud, Amber, Musk), Fresh (Citrus, Green Tea, Aquatic), and Sweet (Vanilla, Caramel, Warm Spices). Each profile is tailored to your venue and time of day.",
+      "Our collection spans five signature families:\n• Floral: Rose, Jasmine, Lavender\n• Woody: Sandalwood, Cedarwood\n• Oriental: Oud, Amber, Musk\n• Fresh: Citrus, Green Tea, Aquatic\n• Sweet: Vanilla, Caramel, Warm Spices\nEach profile is tailored to your venue and time of day.",
     keywords: [
       "fragrance",
       "fragrances",
@@ -251,7 +251,7 @@ export const CONCIERGE_FAQS: FaqEntry[] = [
     category: "Pricing",
     question: "What are your prices and packages?",
     answer:
-      "Because every celebration and venue is unique, MEHKAM LUXE provides custom quotations rather than fixed off-the-shelf pricing. Quotes depend on your event type, venue size and number of scent zones, event duration, and chosen fragrance profile. Share your event date and location via our Contact Us form or WhatsApp for a tailored quote.",
+      "MEHKAM LUXE provides custom quotations tailored to your celebration rather than fixed pricing. Quotes depend on:\n• Event type and schedule\n• Venue size and number of scent zones\n• Event duration\n• Chosen fragrance profile\nShare your event date and city via Contact Us or WhatsApp for a tailored quote.",
     keywords: [
       "price",
       "prices",
@@ -338,7 +338,7 @@ export const CONCIERGE_FAQS: FaqEntry[] = [
     category: "Contact",
     question: "How can I contact MEHKAM LUXE directly?",
     answer:
-      "You can reach our concierge team via WhatsApp, Instagram (@mehkamluxe), email at hello@mehkamluxe.com, phone at +91 98200 00000, or by submitting your event details on our Contact Us page.",
+      "You can reach our team directly through:\n• WhatsApp: Instant event enquiry\n• Instagram: @mehkamluxe\n• Email: hello@mehkamluxe.com\n• Phone: +91 98200 00000\nYou can also submit your event details on our Contact Us page.",
     keywords: [
       "contact",
       "phone",

@@ -1,3 +1,14 @@
+import mediaManifest from "./cloudinary-media.json";
+
+const MEDIA_MAP = mediaManifest as Record<
+  string,
+  { url: string; publicId: string }
+>;
+
+export function mediaUrl(localPath: string): string {
+  return MEDIA_MAP[localPath]?.url || localPath;
+}
+
 export const DEFAULT_SITE_CONTACT = {
   brandName: "MEHKAM LUXE",
   tagline: "Where Royal Traditions Meet the Art of Fragrance.",
@@ -27,7 +38,7 @@ export const DEFAULT_SERVICES = [
       "Sangeet & Reception Experiences",
       "Discreet Venue-Wide Diffusion",
     ],
-    imageUrl: "/images/pexels-jonathanborba-12031176.jpg",
+    imageUrl: mediaUrl("/images/service-wedding-mandap.jpg"),
   },
   {
     id: "corporate",
@@ -44,7 +55,7 @@ export const DEFAULT_SERVICES = [
       "Exhibitions & Brand Pavilions",
       "Gala Dinners & Award Evenings",
     ],
-    imageUrl: "/images/pexels-reiez-35042459.jpg",
+    imageUrl: mediaUrl("/images/corporate-event.jpg"),
   },
   {
     id: "festivals",
@@ -61,7 +72,7 @@ export const DEFAULT_SERVICES = [
       "Courtyard & Mandap Celebrations",
       "Curated Traditional Scent Profiles",
     ],
-    imageUrl: "/images/pexels-quang-nguyen-vinh-222549-13760395.jpg",
+    imageUrl: mediaUrl("/images/festivals-gala.jpg"),
   },
   {
     id: "private",
@@ -78,7 +89,7 @@ export const DEFAULT_SERVICES = [
       "Bespoke Host Scent Consultation",
       "Seamless & Quiet Setup",
     ],
-    imageUrl: "/images/pexels-antonio-lorenzana-bermejo-353570724-18090414.jpg",
+    imageUrl: mediaUrl("/images/celebration-menu.jpg"),
   },
 ];
 
@@ -92,7 +103,7 @@ export const DEFAULT_EXPERIENCES = [
     suitableEvents: ["Palace Weddings", "Heritage Havelis", "Destination Resorts"],
     selectionApproach:
       "Matched to floral decor, time of day, and open-air or indoor airflow.",
-    imageUrl: "/images/pexels-jonathanborba-12031176.jpg",
+    imageUrl: mediaUrl("/images/service-wedding-mandap.jpg"),
   },
   {
     id: "wedding-entrance",
@@ -103,7 +114,7 @@ export const DEFAULT_EXPERIENCES = [
     suitableEvents: ["Baraat Welcome", "Mehendi Entryways", "VIP Arrival Lounges"],
     selectionApproach:
       "Bright, uplifting top notes paired with gracious traditional warmth.",
-    imageUrl: "/images/pexels-jonathanborba-12031176.jpg",
+    imageUrl: mediaUrl("/images/wedding-entrance.jpg"),
   },
   {
     id: "reception-celebration",
@@ -114,7 +125,7 @@ export const DEFAULT_EXPERIENCES = [
     suitableEvents: ["Wedding Receptions", "Sangeet Nights", "Cocktail Galas"],
     selectionApproach:
       "Deep amber, rose, and sandalwood accords suited for evening glamour.",
-    imageUrl: "/images/pexels-antonio-lorenzana-bermejo-353570724-18090414.jpg",
+    imageUrl: mediaUrl("/images/pexels-antonio-lorenzana-bermejo-353570724-18090414.jpg"),
   },
   {
     id: "corporate-venue",
@@ -124,17 +135,17 @@ export const DEFAULT_EXPERIENCES = [
       "Understated, contemporary scent atmospheres designed to enhance brand identity, guest focus, and hospitality in professional environments.",
     suitableEvents: ["Product Launches", "Conferences", "Luxury Exhibitions"],
     selectionApproach: "Clean citrus, green tea, and refined cedarwood profiles.",
-    imageUrl: "/images/pexels-reiez-35042459.jpg",
+    imageUrl: mediaUrl("/images/corporate-event.jpg"),
   },
   {
     id: "festival-special",
     slug: "festival-special",
     title: "Festival & Special Occasion Experiences",
     description:
-      "Celebratory atmospheres infused with timeless Indian heritage—creating warmth, reverence, and joy for cultural and festive gatherings.",
+      "Celebratory atmospheres infused with timeless Indian heritage to create warmth, reverence, and joy for cultural and festive gatherings.",
     suitableEvents: ["Diwali Galas", "Cultural Evenings", "Housewarmings"],
     selectionApproach: "Rich saffron, mogra, oud, and warm spice harmonies.",
-    imageUrl: "/images/pexels-quang-nguyen-vinh-222549-13760395.jpg",
+    imageUrl: mediaUrl("/images/experience-festival-special.jpg"),
   },
   {
     id: "personalised",
@@ -145,159 +156,79 @@ export const DEFAULT_EXPERIENCES = [
     suitableEvents: ["Anniversaries", "Milestone Birthdays", "Private Dinners"],
     selectionApproach:
       "Bespoke consultation to pair your preferred scent family with the space.",
-    imageUrl: "/images/about-fragrance-stilllife.jpg",
+    imageUrl: mediaUrl("/images/about-fragrance-stilllife.jpg"),
   },
 ];
 
 export const DEFAULT_FRAGRANCES = [
   {
-    id: "shahi-gulab",
-    name: "Shahi Gulab & Mogra",
-    slug: "shahi-gulab-mogra",
+    id: "floral",
+    name: "Floral",
+    slug: "floral",
     family: "Floral",
-    scentProfile: "Velvety royal rose petals layered with fresh evening jasmine.",
-    topNotes: "Dewy Petals, Bergamot",
-    middleNotes: "Damask Rose, Indian Jasmine (Mogra)",
-    baseNotes: "Soft White Musk, Sandalwood",
-    eventApplications: ["Wedding Mandap", "Mehendi", "Welcome Foyers"],
-    imageUrl: "/images/fragrance-floral.jpg",
+    scentProfile:
+      "Romantic, welcoming, and luminous, making it ideal for wedding entrances, mandaps, and daytime celebrations.",
+    topNotes: "Rose",
+    middleNotes: "Mogra",
+    baseNotes: "Lavender",
+    eventApplications: ["Mandaps & Welcome Foyers"],
+    imageUrl: mediaUrl("/images/fragrance-floral.jpg"),
     isFeatured: true,
   },
   {
-    id: "mysore-sandalwood",
-    name: "Royal Mysore Sandalwood",
-    slug: "royal-mysore-sandalwood",
+    id: "woody",
+    name: "Woody",
+    slug: "woody",
     family: "Woody",
     scentProfile:
-      "Creamy, grounding sandalwood balanced with dry Himalayan cedar.",
-    topNotes: "Cardamom Mist",
-    middleNotes: "Mysore Sandalwood, Cedarwood",
-    baseNotes: "Vetiver, Warm Amber",
-    eventApplications: [
-      "Heritage Ceremonies",
-      "Executive Lounges",
-      "Festive Soirées",
-    ],
-    imageUrl: "/images/fragrance-woody.jpg",
+      "Grounding, regal warmth suited for heritage halls, executive lounges, and intimate dinners.",
+    topNotes: "Sandalwood",
+    middleNotes: "Cedarwood",
+    baseNotes: "Warm Woods",
+    eventApplications: ["Heritage Halls & Lounges"],
+    imageUrl: mediaUrl("/images/fragrance-woody.jpg"),
     isFeatured: true,
   },
   {
-    id: "darbar-oud",
-    name: "Darbar Oud & Amber",
-    slug: "darbar-oud-amber",
+    id: "oriental",
+    name: "Oriental",
+    slug: "oriental",
     family: "Oriental",
     scentProfile:
-      "Opulent, smoky agarwood wrapped in golden amber and velvet musk.",
-    topNotes: "Saffron Thread, Pink Pepper",
-    middleNotes: "Aged Oud, Labdanum",
-    baseNotes: "Golden Amber, Musk",
-    eventApplications: [
-      "Evening Receptions",
-      "Sangeet Galas",
-      "Diwali Celebrations",
-    ],
-    imageUrl: "/images/fragrance-oriental.jpg",
+      "Opulent evening depth crafted for grand receptions, sangeet nights, and festive galas.",
+    topNotes: "Oud",
+    middleNotes: "Amber",
+    baseNotes: "Musk",
+    eventApplications: ["Receptions & Festive Galas"],
+    imageUrl: mediaUrl("/images/fragrance-oriental.jpg"),
     isFeatured: true,
   },
   {
-    id: "verandah-citrus",
-    name: "Verandah Citrus & Green Tea",
-    slug: "verandah-citrus-green-tea",
+    id: "fresh",
+    name: "Fresh",
+    slug: "fresh",
     family: "Fresh",
     scentProfile:
-      "Crisp morning bergamot, tranquil green tea, and airy aquatic notes.",
-    topNotes: "Italian Citrus, Mandarin",
-    middleNotes: "Green Tea Leaves, Aquatic Mist",
-    baseNotes: "White Cedar",
-    eventApplications: [
-      "Corporate Conferences",
-      "Daytime Brunches",
-      "Product Launches",
-    ],
-    imageUrl: "/images/fragrance-fresh.jpg",
+      "Crisp, uplifting clarity designed for corporate summits, brand launches, and modern spaces.",
+    topNotes: "Citrus",
+    middleNotes: "Green Tea",
+    baseNotes: "Aquatic",
+    eventApplications: ["Corporate Summits & Launches"],
+    imageUrl: mediaUrl("/images/fragrance-fresh.jpg"),
     isFeatured: true,
   },
   {
-    id: "kesar-vanilla",
-    name: "Kesar Vanilla & Warm Spices",
-    slug: "kesar-vanilla-warm-spices",
+    id: "sweet",
+    name: "Sweet",
+    slug: "sweet",
     family: "Sweet",
     scentProfile:
-      "Inviting Madagascar vanilla softened by caramel and festive spices.",
-    topNotes: "Nutmeg, Warm Cinnamon",
-    middleNotes: "Caramel Accord, Saffron",
-    baseNotes: "Vanilla Bean, Benzoin",
-    eventApplications: ["Private Parties", "Winter Receptions", "Dessert Lounges"],
-    imageUrl: "/images/fragrance-sweet.jpg",
+      "Inviting celebratory warmth for milestone soirées and winter courtyard gatherings.",
+    topNotes: "Vanilla",
+    middleNotes: "Caramel",
+    baseNotes: "Hot Spices",
+    eventApplications: ["Private Soirées & Dinners"],
+    imageUrl: mediaUrl("/images/fragrance-sweet.jpg"),
     isFeatured: true,
-  },
-];
-
-export const DEFAULT_GALLERY = [
-  {
-    id: "gal-1",
-    title: "Palace Courtyard Mandap",
-    category: "Weddings",
-    mediaType: "image",
-    mediaUrl: "/images/pexels-jonathanborba-12031176.jpg",
-    thumbnailUrl: "",
-    caption: "Layered floral & sandalwood atmosphere for a dusk palace ceremony.",
-    location: "Udaipur (Illustrative Showcase)",
-    isInstagramFeatured: true,
-  },
-  {
-    id: "gal-2",
-    title: "Royal Reception Ballroom",
-    category: "Weddings",
-    mediaType: "image",
-    mediaUrl: "/images/pexels-jonathanborba-12031176.jpg",
-    thumbnailUrl: "",
-    caption: "Warm amber & rose diffusion curated for an evening reception.",
-    location: "Jaipur (Illustrative Showcase)",
-    isInstagramFeatured: true,
-  },
-  {
-    id: "gal-3",
-    title: "Executive Brand Launch",
-    category: "Corporate Events",
-    mediaType: "image",
-    mediaUrl: "/images/pexels-reiez-35042459.jpg",
-    thumbnailUrl: "",
-    caption: "Crisp citrus & green tea welcome atmosphere for a luxury showcase.",
-    location: "Mumbai (Illustrative Showcase)",
-    isInstagramFeatured: true,
-  },
-  {
-    id: "gal-4",
-    title: "Diwali Heritage Soirée",
-    category: "Festivals",
-    mediaType: "image",
-    mediaUrl: "/images/pexels-quang-nguyen-vinh-222549-13760395.jpg",
-    thumbnailUrl: "",
-    caption: "Sacred mogra, saffron, and oud harmonies for festive evenings.",
-    location: "Delhi NCR (Illustrative Showcase)",
-    isInstagramFeatured: true,
-  },
-  {
-    id: "gal-5",
-    title: "Intimate Garden Anniversary",
-    category: "Private Celebrations",
-    mediaType: "image",
-    mediaUrl: "/images/pexels-antonio-lorenzana-bermejo-353570724-18090414.jpg",
-    thumbnailUrl: "",
-    caption: "Personalised vanilla & white floral notes for a private dinner.",
-    location: "Goa (Illustrative Showcase)",
-    isInstagramFeatured: false,
-  },
-  {
-    id: "gal-6",
-    title: "Discreet Architectural Diffusion",
-    category: "Fragrance Installations",
-    mediaType: "image",
-    mediaUrl: "/images/about-fragrance-stilllife.jpg",
-    thumbnailUrl: "",
-    caption: "Seamless, concealed placement preserving every visual detail.",
-    location: "Jodhpur (Illustrative Showcase)",
-    isInstagramFeatured: false,
   },
 ];

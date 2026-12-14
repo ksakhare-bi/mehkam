@@ -26,12 +26,23 @@ export async function POST(request: Request) {
     );
   }
   const body = await request.json();
+  if (String(body.scentProfile || "").length > 120) {
+    return NextResponse.json(
+      { error: "Scent profile must be 120 characters or less." },
+      { status: 400 }
+    );
+  }
   const slug =
     body.slug ||
     String(body.name || "")
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/(^-|-$)/g, "");
+
+  const nextOrder =
+    body.order !== undefined && body.order !== ""
+      ? Number(body.order)
+      : (await FragranceModel.countDocuments()) + 1;
 
   const created = await FragranceModel.create({
     name: body.name,
@@ -50,12 +61,71 @@ export async function POST(request: Request) {
     imageUrl: body.imageUrl || "",
     cloudinaryPublicId: body.cloudinaryPublicId || "",
     isFeatured: body.isFeatured !== false,
-    order: Number(body.order || 0),
+    order: nextOrder,
   });
   return NextResponse.json(
     { item: { ...created.toObject(), id: String(created._id) } },
     { status: 201 }
   );
+}
+
+export async function PATCH(request: Request) {
+  const conn = await connectDB();
+  if (!conn) {
+    return NextResponse.json(
+      { error: "MongoDB is not connected." },
+      { status: 503 }
+    );
+  }
+  const body = await request.json();
+  if (!body.id) {
+    return NextResponse.json(
+      { error: "Fragrance ID required" },
+      { status: 400 }
+    );
+  }
+  if (
+    body.scentProfile !== undefined &&
+    String(body.scentProfile).length > 120
+  ) {
+    return NextResponse.json(
+      { error: "Scent profile must be 120 characters or less." },
+      { status: 400 }
+    );
+  }
+  const updated = await FragranceModel.findByIdAndUpdate(
+    body.id,
+    {
+      ...(body.name !== undefined ? { name: body.name } : {}),
+      ...(body.family !== undefined ? { family: body.family } : {}),
+      ...(body.scentProfile !== undefined
+        ? { scentProfile: body.scentProfile }
+        : {}),
+      ...(body.topNotes !== undefined ? { topNotes: body.topNotes } : {}),
+      ...(body.middleNotes !== undefined
+        ? { middleNotes: body.middleNotes }
+        : {}),
+      ...(body.baseNotes !== undefined ? { baseNotes: body.baseNotes } : {}),
+      ...(body.eventApplications !== undefined
+        ? {
+            eventApplications: Array.isArray(body.eventApplications)
+              ? body.eventApplications
+              : String(body.eventApplications)
+                  .split(",")
+                  .map((s) => s.trim())
+                  .filter(Boolean),
+          }
+        : {}),
+      ...(body.imageUrl !== undefined ? { imageUrl: body.imageUrl } : {}),
+      ...(body.order !== undefined ? { order: Number(body.order) } : {}),
+    },
+    { new: true }
+  ).lean();
+
+  if (!updated) {
+    return NextResponse.json({ error: "Fragrance not found" }, { status: 404 });
+  }
+  return NextResponse.json({ item: { ...updated, id: String(updated._id) } });
 }
 
 export async function DELETE(request: Request) {

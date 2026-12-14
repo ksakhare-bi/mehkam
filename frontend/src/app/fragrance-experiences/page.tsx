@@ -3,9 +3,10 @@ import Image from "next/image";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { PageHero } from "@/components/layout/PageHero";
 import { PreFooterCTA } from "@/components/layout/PreFooterCTA";
+import { FragranceCarousel } from "@/components/public/FragranceCarousel";
 import { Reveal } from "@/components/layout/Reveal";
-import { HERO_FALLBACK_IMAGES, HERO_MOBILE_IMAGES } from "@/lib/site-defaults";
-import { getExperiences } from "@/lib/content-service";
+import { HERO_MOBILE_IMAGES } from "@/lib/site-defaults";
+import { getExperiences, getFragrances, getSiteMedia } from "@/lib/content-service";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -19,41 +20,12 @@ export const metadata: Metadata = buildPageMetadata({
   imageAlt: "MEHKAM LUXE Fragrance Experiences",
 });
 
-const OLFACTORY_FAMILIES = [
-  {
-    name: "Floral",
-    notes: "Rose · Mogra · Lavender",
-    mood: "Romantic, welcoming, and luminous, making it ideal for wedding entrances, mandaps, and daytime celebrations.",
-    imageUrl: "/images/fragrance-floral.jpg",
-  },
-  {
-    name: "Woody",
-    notes: "Sandalwood · Cedarwood",
-    mood: "Grounding, regal warmth suited for heritage halls, executive lounges, and intimate dinners.",
-    imageUrl: "/images/fragrance-woody.jpg",
-  },
-  {
-    name: "Oriental",
-    notes: "Oud · Amber · Musk",
-    mood: "Opulent evening depth crafted for grand receptions, sangeet nights, and festive galas.",
-    imageUrl: "/images/fragrance-oriental.jpg",
-  },
-  {
-    name: "Fresh",
-    notes: "Citrus · Green Tea · Aquatic",
-    mood: "Crisp, uplifting clarity designed for corporate summits, brand launches, and modern spaces.",
-    imageUrl: "/images/fragrance-fresh.jpg",
-  },
-  {
-    name: "Sweet",
-    notes: "Vanilla · Caramel · Hot Spices",
-    mood: "Inviting celebratory warmth for milestone soirées and winter courtyard gatherings.",
-    imageUrl: "/images/fragrance-sweet.jpg",
-  },
-];
-
 export default async function FragranceExperiencesPage() {
-  const experiences = await getExperiences();
+  const [experiences, fragrances, siteMedia] = await Promise.all([
+    getExperiences(),
+    getFragrances(),
+    getSiteMedia(),
+  ]);
 
   return (
     <PublicShell>
@@ -61,7 +33,7 @@ export default async function FragranceExperiencesPage() {
         eyebrow="Fragrance Experiences"
         title="The Art of Creating Memorable Atmospheres."
         subtitle="Discover how thoughtfully selected fragrances can transform the atmosphere of your special occasion."
-        imageUrl={HERO_FALLBACK_IMAGES.experiencesHero}
+        imageUrl={siteMedia.experiencesHeroUrl}
         mobileImageUrl={HERO_MOBILE_IMAGES.experiencesHero}
       />
 
@@ -99,7 +71,7 @@ export default async function FragranceExperiencesPage() {
                   }`}
                 >
                   <span className="text-xs tabular-nums tracking-[0.22em] text-gold-text font-medium">
-                    0{idx + 1}
+                    {String(idx + 1).padStart(2, "0")}
                   </span>
                   <h2 className="mt-2 font-display text-3xl md:text-4xl font-semibold text-royal leading-[1.08] tracking-[-0.015em]">
                     {exp.title}
@@ -149,38 +121,7 @@ export default async function FragranceExperiencesPage() {
             </p>
           </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
-            {OLFACTORY_FAMILIES.map((fam, idx) => (
-              <Reveal key={fam.name} delay={idx * 70}>
-                <div className="bg-cream border border-royal/15 h-full flex flex-col">
-                  <div className="relative h-[240px] sm:h-[260px] w-full overflow-hidden bg-charcoal/10">
-                    <Image
-                      src={fam.imageUrl}
-                      alt={`${fam.name} fragrance family`}
-                      fill
-                      className="object-cover"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
-                    />
-                    <div
-                      className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"
-                      aria-hidden="true"
-                    />
-                    <p className="absolute bottom-3 left-3 right-3 text-[10px] uppercase tracking-[0.16em] text-ivory/95 font-medium">
-                      {fam.notes}
-                    </p>
-                  </div>
-                  <div className="p-5 flex-1">
-                    <h3 className="font-display text-2xl font-semibold text-royal">
-                      {fam.name}
-                    </h3>
-                    <p className="mt-2 text-xs text-charcoal/80 font-normal leading-relaxed">
-                      {fam.mood}
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <FragranceCarousel fragrances={fragrances} variant="experiences" />
         </div>
       </section>
 

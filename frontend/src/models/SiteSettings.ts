@@ -19,8 +19,14 @@ const SiteSettingsSchema = new Schema(
       default:
         "Udaipur, Jaipur, Jodhpur, Delhi NCR, Mumbai, Goa & Destination Venues Across India",
     },
+    heroVideoUrl: { type: String, default: "" },
     heroImageUrl: { type: String, default: "" },
     essenceImageUrl: { type: String, default: "" },
+    aboutHeroUrl: { type: String, default: "" },
+    servicesHeroUrl: { type: String, default: "" },
+    experiencesHeroUrl: { type: String, default: "" },
+    whyHeroUrl: { type: String, default: "" },
+    contactHeroUrl: { type: String, default: "" },
   },
   { timestamps: true }
 );

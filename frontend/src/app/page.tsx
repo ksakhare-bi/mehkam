@@ -4,10 +4,11 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { PreFooterCTA } from "@/components/layout/PreFooterCTA";
+import { FragranceCarousel } from "@/components/public/FragranceCarousel";
 import { Reveal } from "@/components/layout/Reveal";
 import { HeroBackgroundVideo } from "@/components/hero-background-video";
-import { HERO_FALLBACK_IMAGES } from "@/lib/site-defaults";
-import { getServices } from "@/lib/content-service";
+import { mediaUrl } from "@/lib/site-defaults";
+import { getFragrances, getServices, getSiteMedia } from "@/lib/content-service";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -34,22 +35,22 @@ const SHOWCASE_CARDS = [
   {
     title: "Weddings",
     subtitle: "Ceremonies, receptions and engagements.",
-    imageUrl: "/images/wedding-moment-4.jpg",
+    imageUrl: mediaUrl("/images/wedding-moment-4.jpg"),
   },
   {
     title: "Corporate Events",
     subtitle: "Conferences, launches and exhibitions.",
-    imageUrl: "/images/corporate-event-1.png",
+    imageUrl: mediaUrl("/images/corporate-event-1.png"),
   },
   {
     title: "Festivals & Celebrations",
     subtitle: "Festive occasions and gatherings.",
-    imageUrl: "/images/festivals-celebrations.png",
+    imageUrl: mediaUrl("/images/festivals-celebrations.png"),
   },
   {
     title: "Private Parties",
     subtitle: "Birthdays, anniversaries and private dinners.",
-    imageUrl: "/images/private-parties.png",
+    imageUrl: mediaUrl("/images/private-parties.png"),
   },
 ];
 
@@ -86,89 +87,45 @@ const ENVIRONMENTS = [
     title: "Wedding Entrances",
     description:
       "Greet guests with an inviting veil of Indian florals and warm woods from the first step.",
-    imageUrl: "/images/wedding-entrances-2.jpg",
+    imageUrl: mediaUrl("/images/wedding-entrances-2.jpg"),
   },
   {
     num: "02",
     title: "Reception Areas",
     description:
       "Refined evening compositions calibrated to linger gracefully across grand halls and lounges.",
-    imageUrl: "/images/space-hotels.jpg",
+    imageUrl: mediaUrl("/images/space-hotels.jpg"),
   },
   {
     num: "03",
     title: "Celebration Venues",
     description:
       "Harmonious scent layering tailored for open-air courtyards, mandaps, and heritage spaces.",
-    imageUrl: "/images/celebration-menu.jpg",
+    imageUrl: mediaUrl("/images/celebration-menu.jpg"),
   },
   {
     num: "04",
     title: "Corporate Spaces",
     description:
       "Crisp, contemporary atmospheres crafted for conferences, launches, and executive gatherings.",
-    imageUrl: "/images/space-offices.jpg",
-  },
-];
-
-const FRAGRANCE_FAMILIES = [
-  {
-    num: "01",
-    name: "Floral",
-    notes: "Rose, Jasmine, Lavender",
-    idealFor: "Mandaps & Welcome Foyers",
-    description:
-      "Soft, romantic petals curated for mandaps, welcome foyers, and daytime celebrations.",
-    imageUrl: "/images/fragrance-floral.jpg",
-  },
-  {
-    num: "02",
-    name: "Woody",
-    notes: "Sandalwood, Cedarwood",
-    idealFor: "Heritage Halls & Lounges",
-    description:
-      "Grounding, regal warmth suited for heritage halls, lounges, and executive spaces.",
-    imageUrl: "/images/fragrance-woody.jpg",
-  },
-  {
-    num: "03",
-    name: "Oriental",
-    notes: "Oud, Amber, Musk",
-    idealFor: "Receptions & Festive Galas",
-    description:
-      "Opulent evening depth designed for receptions, sangeets, and festive galas.",
-    imageUrl: "/images/fragrance-oriental.jpg",
-  },
-  {
-    num: "04",
-    name: "Fresh",
-    notes: "Citrus, Green Tea, Aquatic",
-    idealFor: "Corporate Summits & Launches",
-    description:
-      "Crisp, uplifting clarity ideal for corporate summits, showrooms, and day events.",
-    imageUrl: "/images/fragrance-fresh.jpg",
-  },
-  {
-    num: "05",
-    name: "Sweet",
-    notes: "Vanilla, Caramel, Warm Spices",
-    idealFor: "Private Soirées & Dinners",
-    description:
-      "Inviting celebratory warmth for private soirées and intimate winter gatherings.",
-    imageUrl: "/images/fragrance-sweet.jpg",
+    imageUrl: mediaUrl("/images/space-offices.jpg"),
   },
 ];
 
 export default async function HomePage() {
-  const services = await getServices();
+  const [services, fragrances, siteMedia] = await Promise.all([
+    getServices(),
+    getFragrances(),
+    getSiteMedia(),
+  ]);
 
   return (
     <PublicShell>
       {/* Section 1: Full-Height Left-Aligned Editorial Hero + Bottom Strip */}
       <section className="relative min-h-[100svh] pt-20 md:pt-24 flex flex-col justify-between overflow-hidden bg-charcoal text-cream">
         <HeroBackgroundVideo
-          videoSrc="/images/hero-video.mp4"
-          fallbackSrc={HERO_FALLBACK_IMAGES.homeHero}
+          videoSrc={siteMedia.heroVideoUrl}
+          fallbackSrc={siteMedia.heroImageUrl}
           fallbackAlt="Luxury architectural corporate and hospitality venue"
         />
         <div
@@ -243,7 +200,7 @@ export default async function HomePage() {
                   className="group grid grid-cols-1 sm:grid-cols-[3.5rem_1fr_1.3fr_auto] gap-2 sm:gap-0 py-4 sm:py-8 border-b border-royal/15 items-start transition-colors duration-300 hover:bg-ivory/40 px-2 sm:px-3 sm:-mx-3"
                 >
                   <span className="font-sans text-base tabular-nums tracking-[0.2em] text-gold-text pt-1.5">
-                    0{idx + 1}
+                    {String(idx + 1).padStart(2, "0")}
                   </span>
                   <h3 className="font-display text-2xl font-semibold text-royal group-hover:text-gold-text transition-colors duration-300">
                     {service.title}
@@ -266,7 +223,7 @@ export default async function HomePage() {
       <section className="grid grid-cols-1 lg:grid-cols-2 min-h-[640px]">
         <div className="relative min-h-[380px] lg:min-h-[540px] bg-ivory">
           <Image
-            src="/images/essence-mehkam.jpg"
+            src={siteMedia.essenceImageUrl}
             alt="The Essence of MEHKAM LUXE"
             fill
             className="object-cover"
@@ -477,51 +434,7 @@ export default async function HomePage() {
               </Link>
             </Reveal>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
-              {FRAGRANCE_FAMILIES.map((fam, idx) => (
-                <Reveal key={fam.num} delay={idx * 70}>
-                  <Link
-                    href="/fragrance-experiences"
-                    className="group flex flex-col h-full bg-ivory/40 border border-royal/15 hover:border-gold/80 transition-all duration-500"
-                  >
-                    <div className="relative h-[240px] sm:h-[260px] w-full overflow-hidden bg-charcoal/10">
-                      <Image
-                        src={fam.imageUrl}
-                        alt={`${fam.name} fragrance family`}
-                        fill
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
-                      />
-                      <div
-                        className="absolute inset-0 bg-gradient-to-t from-charcoal/60 via-transparent to-transparent"
-                        aria-hidden="true"
-                      />
-                      <p className="absolute bottom-3 left-3 right-3 text-[10.5px] uppercase tracking-[0.16em] text-ivory/95 font-medium">
-                        {fam.notes}
-                      </p>
-                    </div>
-
-                    <div className="flex flex-col flex-1 justify-between p-5">
-                      <div>
-                        <h3 className="font-display text-2xl font-semibold text-royal group-hover:text-gold-text transition-colors duration-300">
-                          {fam.name}
-                        </h3>
-                        <p className="mt-1 text-[10.5px] uppercase tracking-[0.14em] text-gold-text font-medium">
-                          {fam.idealFor}
-                        </p>
-                        <p className="mt-2 text-xs text-charcoal/75 font-normal leading-relaxed">
-                          {fam.description}
-                        </p>
-                      </div>
-                      <div className="mt-5 pt-3 border-t border-royal/10 flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-royal/80 group-hover:text-gold-text transition-colors">
-                        <span>Explore Family</span>
-                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </div>
-                    </div>
-                  </Link>
-                </Reveal>
-              ))}
-            </div>
+            <FragranceCarousel fragrances={fragrances} variant="home" />
           </div>
         </div>
       </section>

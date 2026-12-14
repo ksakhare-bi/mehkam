@@ -12,7 +12,12 @@ const enquirySchema = z.object({
   eventDate: z.string().trim().optional().default(""),
   eventLocation: z.string().trim().min(2, "Event location is required"),
   serviceRequired: z.string().trim().min(2, "Service selection is required"),
-  message: z.string().trim().max(2000).optional().default(""),
+  message: z
+    .string()
+    .trim()
+    .max(500, "Message must be 500 characters or less.")
+    .optional()
+    .default(""),
   website: z.string().optional().default(""),
 });
 

@@ -8,7 +8,7 @@ export async function GET() {
   if (!conn) {
     return NextResponse.json({ items: DEFAULT_SERVICES, dbConnected: false });
   }
-  const docs = await ServiceModel.find({}).sort({ order: 1 }).lean();
+  const docs = await ServiceModel.find({}).sort({ order: 1, createdAt: 1 }).lean();
   return NextResponse.json({
     items: docs.map((d) => ({ ...d, id: String(d._id) })),
     dbConnected: true,
@@ -24,6 +24,18 @@ export async function POST(request: Request) {
     );
   }
   const body = await request.json();
+  if (String(body.shortDescription || "").length > 140) {
+    return NextResponse.json(
+      { error: "Short description must be 140 characters or less." },
+      { status: 400 }
+    );
+  }
+  if (String(body.fullDescription || "").length > 380) {
+    return NextResponse.json(
+      { error: "Full description must be 380 characters or less." },
+      { status: 400 }
+    );
+  }
   const slug =
     body.slug ||
     String(body.title || "")
@@ -31,9 +43,14 @@ export async function POST(request: Request) {
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/(^-|-$)/g, "");
 
+  const nextOrder =
+    body.order !== undefined && body.order !== ""
+      ? Number(body.order)
+      : (await ServiceModel.countDocuments()) + 1;
+
   const created = await ServiceModel.create({
     slug,
-    numberLabel: body.numberLabel || "SERVICE",
+    numberLabel: body.numberLabel || `SERVICE ${String(nextOrder).padStart(2, "0")}`,
     title: body.title,
     shortDescription: body.shortDescription,
     fullDescription: body.fullDescription || body.shortDescription,
@@ -45,13 +62,76 @@ export async function POST(request: Request) {
           .filter(Boolean),
     imageUrl: body.imageUrl,
     cloudinaryPublicId: body.cloudinaryPublicId || "",
-    order: Number(body.order || 0),
+    order: nextOrder,
     isActive: body.isActive !== false,
   });
   return NextResponse.json(
     { item: { ...created.toObject(), id: String(created._id) } },
     { status: 201 }
   );
+}
+
+export async function PATCH(request: Request) {
+  const conn = await connectDB();
+  if (!conn) {
+    return NextResponse.json(
+      { error: "MongoDB is not connected." },
+      { status: 503 }
+    );
+  }
+  const body = await request.json();
+  if (!body.id) {
+    return NextResponse.json({ error: "Service ID required" }, { status: 400 });
+  }
+  if (
+    body.shortDescription !== undefined &&
+    String(body.shortDescription).length > 140
+  ) {
+    return NextResponse.json(
+      { error: "Short description must be 140 characters or less." },
+      { status: 400 }
+    );
+  }
+  if (
+    body.fullDescription !== undefined &&
+    String(body.fullDescription).length > 380
+  ) {
+    return NextResponse.json(
+      { error: "Full description must be 380 characters or less." },
+      { status: 400 }
+    );
+  }
+  const updated = await ServiceModel.findByIdAndUpdate(
+    body.id,
+    {
+      ...(body.numberLabel !== undefined ? { numberLabel: body.numberLabel } : {}),
+      ...(body.title !== undefined ? { title: body.title } : {}),
+      ...(body.shortDescription !== undefined
+        ? { shortDescription: body.shortDescription }
+        : {}),
+      ...(body.fullDescription !== undefined
+        ? { fullDescription: body.fullDescription }
+        : {}),
+      ...(body.highlights !== undefined
+        ? {
+            highlights: Array.isArray(body.highlights)
+              ? body.highlights
+              : String(body.highlights)
+                  .split(",")
+                  .map((s) => s.trim())
+                  .filter(Boolean),
+          }
+        : {}),
+      ...(body.imageUrl !== undefined ? { imageUrl: body.imageUrl } : {}),
+      ...(body.order !== undefined ? { order: Number(body.order) } : {}),
+    },
+    { new: true }
+  ).lean();
+
+  if (!updated) {
+    return NextResponse.json({ error: "Service not found" }, { status: 404 });
+  }
+  return NextResponse.json({ item: { ...updated, id: String(updated._id) } });
 }
 
 export async function DELETE(request: Request) {

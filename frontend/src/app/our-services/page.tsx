@@ -4,8 +4,8 @@ import { PublicShell } from "@/components/layout/PublicShell";
 import { PageHero } from "@/components/layout/PageHero";
 import { PreFooterCTA } from "@/components/layout/PreFooterCTA";
 import { Reveal } from "@/components/layout/Reveal";
-import { HERO_FALLBACK_IMAGES, HERO_MOBILE_IMAGES } from "@/lib/site-defaults";
-import { getServices } from "@/lib/content-service";
+import { HERO_MOBILE_IMAGES } from "@/lib/site-defaults";
+import { getServices, getSiteMedia } from "@/lib/content-service";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -91,7 +91,10 @@ const BOOKING_STEPS = [
 ];
 
 export default async function OurServicesPage() {
-  const services = await getServices();
+  const [services, siteMedia] = await Promise.all([
+    getServices(),
+    getSiteMedia(),
+  ]);
 
   return (
     <PublicShell>
@@ -99,7 +102,7 @@ export default async function OurServicesPage() {
         eyebrow="Our Services"
         title="Fragrance Experiences for Every Occasion."
         subtitle="Thoughtfully curated scent atmospheres tailored for weddings, corporate summits, festive galas, and private soirées."
-        imageUrl={HERO_FALLBACK_IMAGES.servicesHero}
+        imageUrl={siteMedia.servicesHeroUrl}
         mobileImageUrl={HERO_MOBILE_IMAGES.servicesHero}
       />
 
@@ -130,7 +133,7 @@ export default async function OurServicesPage() {
 
                 <div className="lg:col-span-7 max-w-2xl">
                   <span className="font-display text-3xl italic tabular-nums text-gold-text/80">
-                    0{idx + 1}
+                    {String(idx + 1).padStart(2, "0")}
                   </span>
                   <h2 className="mt-2 font-display text-4xl md:text-5xl font-semibold text-royal leading-[1.06] tracking-[-0.015em]">
                     {service.title}
