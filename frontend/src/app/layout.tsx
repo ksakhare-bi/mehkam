@@ -126,6 +126,14 @@ export default function RootLayout({
       lang="en"
       className={`${cormorant.variable} ${sans.variable} ${playfair.variable} h-full antialiased`}
     >
+      <head>
+        <link
+          rel="preconnect"
+          href="https://res.cloudinary.com"
+          crossOrigin="anonymous"
+        />
+        <link rel="dns-prefetch" href="https://res.cloudinary.com" />
+      </head>
       <body className="min-h-full flex flex-col bg-cream text-charcoal selection:bg-gold/30 selection:text-charcoal">
         <a
           href="#main-content"

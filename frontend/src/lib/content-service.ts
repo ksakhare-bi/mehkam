@@ -9,7 +9,6 @@ import {
 import { ServiceModel } from "@/models/Service";
 import { ExperienceModel } from "@/models/Experience";
 import { FragranceModel } from "@/models/Fragrance";
-import { GalleryItemModel } from "@/models/GalleryItem";
 import { SiteSettingsModel } from "@/models/SiteSettings";
 
 export interface ServiceItem {
@@ -45,23 +44,6 @@ export interface FragranceItem {
   eventApplications: string[];
   imageUrl: string;
   isFeatured: boolean;
-}
-
-export interface GalleryItem {
-  id: string;
-  title: string;
-  category:
-    | "Weddings"
-    | "Corporate Events"
-    | "Festivals"
-    | "Private Celebrations"
-    | "Fragrance Installations";
-  mediaType: "image" | "video";
-  mediaUrl: string;
-  thumbnailUrl: string;
-  caption: string;
-  location: string;
-  isInstagramFeatured: boolean;
 }
 
 export const DEFAULT_SERVICES: ServiceItem[] = [
@@ -286,75 +268,6 @@ export const DEFAULT_FRAGRANCES: FragranceItem[] = [
   },
 ];
 
-export const DEFAULT_GALLERY: GalleryItem[] = [
-  {
-    id: "gal-1",
-    title: "Palace Courtyard Mandap",
-    category: "Weddings",
-    mediaType: "image",
-    mediaUrl: "/images/pexels-jonathanborba-12031176.jpg",
-    thumbnailUrl: "",
-    caption: "Layered floral & sandalwood atmosphere for a dusk palace ceremony.",
-    location: "Udaipur (Illustrative Showcase)",
-    isInstagramFeatured: true,
-  },
-  {
-    id: "gal-2",
-    title: "Royal Reception Ballroom",
-    category: "Weddings",
-    mediaType: "image",
-    mediaUrl: "/images/pexels-jonathanborba-12031176.jpg",
-    thumbnailUrl: "",
-    caption: "Warm amber & rose diffusion curated for an evening reception.",
-    location: "Jaipur (Illustrative Showcase)",
-    isInstagramFeatured: true,
-  },
-  {
-    id: "gal-3",
-    title: "Executive Brand Launch",
-    category: "Corporate Events",
-    mediaType: "image",
-    mediaUrl: "/images/pexels-reiez-35042459.jpg",
-    thumbnailUrl: "",
-    caption: "Crisp citrus & green tea welcome atmosphere for a luxury showcase.",
-    location: "Mumbai (Illustrative Showcase)",
-    isInstagramFeatured: true,
-  },
-  {
-    id: "gal-4",
-    title: "Diwali Heritage Soirée",
-    category: "Festivals",
-    mediaType: "image",
-    mediaUrl: "/images/pexels-quang-nguyen-vinh-222549-13760395.jpg",
-    thumbnailUrl: "",
-    caption: "Sacred mogra, saffron, and oud harmonies for festive evenings.",
-    location: "Delhi NCR (Illustrative Showcase)",
-    isInstagramFeatured: true,
-  },
-  {
-    id: "gal-5",
-    title: "Intimate Garden Anniversary",
-    category: "Private Celebrations",
-    mediaType: "image",
-    mediaUrl: "/images/pexels-antonio-lorenzana-bermejo-353570724-18090414.jpg",
-    thumbnailUrl: "",
-    caption: "Personalised vanilla & white floral notes for a private dinner.",
-    location: "Goa (Illustrative Showcase)",
-    isInstagramFeatured: false,
-  },
-  {
-    id: "gal-6",
-    title: "Discreet Architectural Diffusion",
-    category: "Fragrance Installations",
-    mediaType: "image",
-    mediaUrl: "/images/about-fragrance-stilllife.jpg",
-    thumbnailUrl: "",
-    caption: "Seamless, concealed placement preserving every visual detail.",
-    location: "Jodhpur (Illustrative Showcase)",
-    isInstagramFeatured: false,
-  },
-];
-
 export async function getSiteContact(): Promise<SiteContactInfo> {
   const conn = await connectDB();
   if (!conn) return DEFAULT_SITE_CONTACT;
@@ -491,30 +404,5 @@ export async function getFragrances(): Promise<FragranceItem[]> {
     }));
   } catch {
     return DEFAULT_FRAGRANCES;
-  }
-}
-
-export async function getGalleryItems(): Promise<GalleryItem[]> {
-  const conn = await connectDB();
-  if (!conn) return DEFAULT_GALLERY;
-
-  try {
-    const docs = await GalleryItemModel.find({})
-      .sort({ order: 1, createdAt: -1 })
-      .lean();
-    if (!docs.length) return DEFAULT_GALLERY;
-    return docs.map((d) => ({
-      id: String(d._id),
-      title: d.title,
-      category: d.category as GalleryItem["category"],
-      mediaType: (d.mediaType || "image") as "image" | "video",
-      mediaUrl: d.mediaUrl,
-      thumbnailUrl: d.thumbnailUrl || "",
-      caption: d.caption || "",
-      location: d.location || "",
-      isInstagramFeatured: Boolean(d.isInstagramFeatured),
-    }));
-  } catch {
-    return DEFAULT_GALLERY;
   }
 }

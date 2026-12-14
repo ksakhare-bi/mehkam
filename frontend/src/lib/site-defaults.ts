@@ -51,7 +51,6 @@ export const HERO_FALLBACK_IMAGES = {
   servicesHero: mediaUrl("/images/hero-our-services.jpg"),
   experiencesHero: mediaUrl("/images/hero-fragrance-experiences.jpg"),
   collectionHero: mediaUrl("/images/fragrance-oriental.jpg"),
-  galleryHero: mediaUrl("/images/service-private.jpg"),
   whyHero: mediaUrl("/images/hero-why-choose-us.jpg"),
   contactHero: mediaUrl("/images/hero-contact-us.jpg"),
 };

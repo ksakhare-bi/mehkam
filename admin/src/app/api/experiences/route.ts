@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
+import { enqueueCloudinaryCleanup } from "@/lib/media-cleanup-queue";
 import { ExperienceModel } from "@/models/Experience";
 import { DEFAULT_EXPERIENCES } from "@/lib/defaults";
 
@@ -144,6 +145,15 @@ export async function DELETE(request: Request) {
       { status: 400 }
     );
   }
-  await ExperienceModel.findByIdAndDelete(id);
+  const deleted = (await ExperienceModel.findByIdAndDelete(id).lean()) as {
+    cloudinaryPublicId?: string;
+    imageUrl?: string;
+  } | null;
+  if (deleted) {
+    await enqueueCloudinaryCleanup({
+      publicId: deleted.cloudinaryPublicId,
+      imageUrl: deleted.imageUrl,
+    });
+  }
   return NextResponse.json({ ok: true });
 }

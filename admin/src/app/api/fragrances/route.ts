@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
+import { enqueueCloudinaryCleanup } from "@/lib/media-cleanup-queue";
 import { FragranceModel } from "@/models/Fragrance";
 import { DEFAULT_FRAGRANCES } from "@/lib/defaults";
 
@@ -143,6 +144,15 @@ export async function DELETE(request: Request) {
       { status: 400 }
     );
   }
-  await FragranceModel.findByIdAndDelete(id);
+  const deleted = (await FragranceModel.findByIdAndDelete(id).lean()) as {
+    cloudinaryPublicId?: string;
+    imageUrl?: string;
+  } | null;
+  if (deleted) {
+    await enqueueCloudinaryCleanup({
+      publicId: deleted.cloudinaryPublicId,
+      imageUrl: deleted.imageUrl,
+    });
+  }
   return NextResponse.json({ ok: true });
 }

@@ -38,9 +38,5 @@ export async function deleteCloudinaryAsset(
   resourceType: "image" | "video" = "image"
 ) {
   if (!isCloudinaryConfigured() || !publicId) return;
-  try {
-    await cloudinary.uploader.destroy(publicId, { resource_type: resourceType });
-  } catch (err) {
-    console.error("Failed to delete Cloudinary asset:", err);
-  }
+  await cloudinary.uploader.destroy(publicId, { resource_type: resourceType });
 }

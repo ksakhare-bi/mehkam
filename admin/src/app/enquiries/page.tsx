@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Eye, Trash2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, Eye, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { Badge } from "@/components/ui/badge";
@@ -50,20 +50,45 @@ const STATUS_OPTIONS = [
   { value: "archived", label: "Archived" },
 ];
 
+const PAGE_SIZE = 15;
+
 export default function AdminEnquiriesPage() {
   const [items, setItems] = useState<EnquiryRow[]>([]);
   const [loading, setLoading] = useState(true);
+  const [page, setPage] = useState(1);
+  const [total, setTotal] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [refreshTick, setRefreshTick] = useState(0);
   const [selectedEnquiry, setSelectedEnquiry] = useState<EnquiryRow | null>(
     null
   );
 
   useEffect(() => {
-    fetch("/api/enquiries")
+    let active = true;
+    const params = new URLSearchParams({
+      page: String(page),
+      limit: String(PAGE_SIZE),
+      status: statusFilter,
+    });
+    fetch(`/api/enquiries?${params.toString()}`)
       .then((res) => res.json())
-      .then((data) => setItems(data.items || []))
-      .catch(() => toast.error("Failed to load enquiries"))
-      .finally(() => setLoading(false));
-  }, []);
+      .then((data) => {
+        if (!active) return;
+        setItems(data.items || []);
+        setTotal(data.total ?? 0);
+        setTotalPages(data.totalPages ?? 1);
+      })
+      .catch(() => {
+        if (active) toast.error("Failed to load enquiries");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [page, statusFilter, refreshTick]);
 
   async function updateStatus(id: string, status: string) {
     try {
@@ -95,16 +120,61 @@ export default function AdminEnquiriesPage() {
         toast.error("Failed to delete enquiry");
         return;
       }
-      setItems((prev) => prev.filter((item) => item.id !== id));
       setSelectedEnquiry((prev) => (prev && prev.id === id ? null : prev));
       toast.success("Enquiry deleted");
+      if (items.length === 1 && page > 1) {
+        setLoading(true);
+        setPage((p) => p - 1);
+      } else {
+        setLoading(true);
+        setRefreshTick((t) => t + 1);
+      }
     } catch {
       toast.error("Error deleting enquiry");
     }
   }
 
+  const startIdx = total === 0 ? 0 : (page - 1) * PAGE_SIZE + 1;
+  const endIdx = Math.min(total, page * PAGE_SIZE);
+
   return (
     <AdminShell title="Enquiries & Consultation Requests">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-xs text-charcoal/75 tabular-nums">
+          {total > 0
+            ? `Showing ${startIdx}–${endIdx} of ${total} enquiries`
+            : "0 enquiries"}
+        </p>
+
+        <div className="flex items-center gap-2">
+          <span className="text-[10.5px] uppercase tracking-[0.16em] text-gold-text font-medium">
+            Filter:
+          </span>
+          <Select
+            value={statusFilter}
+            onValueChange={(val) => {
+              if (val) {
+                setLoading(true);
+                setStatusFilter(val);
+                setPage(1);
+              }
+            }}
+          >
+            <SelectTrigger className="h-8 w-[140px] rounded-none border-gold/40 bg-white text-xs">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent className="bg-cream border-gold/40 rounded-none">
+              <SelectItem value="all">All Statuses</SelectItem>
+              {STATUS_OPTIONS.map((opt) => (
+                <SelectItem key={opt.value} value={opt.value}>
+                  {opt.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+
       {loading ? (
         <p className="text-sm text-charcoal/70">Loading enquiries...</p>
       ) : items.length === 0 ? (
@@ -226,6 +296,44 @@ export default function AdminEnquiriesPage() {
               })}
             </TableBody>
           </Table>
+
+          {totalPages > 1 ? (
+            <div className="flex items-center justify-between gap-3 border-t border-gold/25 px-4 py-3 bg-cream/40">
+              <p className="text-xs text-charcoal/75 tabular-nums">
+                Page {page} of {totalPages}
+              </p>
+              <div className="flex items-center gap-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  disabled={page <= 1}
+                  onClick={() => {
+                    setLoading(true);
+                    setPage((p) => Math.max(1, p - 1));
+                  }}
+                  className="rounded-none border-gold/45 text-xs h-8"
+                >
+                  <ChevronLeft className="h-3.5 w-3.5 mr-1" />
+                  Previous
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  disabled={page >= totalPages}
+                  onClick={() => {
+                    setLoading(true);
+                    setPage((p) => Math.min(totalPages, p + 1));
+                  }}
+                  className="rounded-none border-gold/45 text-xs h-8"
+                >
+                  Next
+                  <ChevronRight className="h-3.5 w-3.5 ml-1" />
+                </Button>
+              </div>
+            </div>
+          ) : null}
         </div>
       )}
 

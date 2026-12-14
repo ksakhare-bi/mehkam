@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
+import { enqueueCloudinaryCleanup } from "@/lib/media-cleanup-queue";
 import { ServiceModel } from "@/models/Service";
 import { DEFAULT_SERVICES } from "@/lib/defaults";
 
@@ -146,6 +147,15 @@ export async function DELETE(request: Request) {
   if (!id) {
     return NextResponse.json({ error: "Service ID required" }, { status: 400 });
   }
-  await ServiceModel.findByIdAndDelete(id);
+  const deleted = (await ServiceModel.findByIdAndDelete(id).lean()) as {
+    cloudinaryPublicId?: string;
+    imageUrl?: string;
+  } | null;
+  if (deleted) {
+    await enqueueCloudinaryCleanup({
+      publicId: deleted.cloudinaryPublicId,
+      imageUrl: deleted.imageUrl,
+    });
+  }
   return NextResponse.json({ ok: true });
 }
