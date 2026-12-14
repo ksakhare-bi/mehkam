@@ -42,17 +42,22 @@ export async function POST(request: Request) {
           role: user.role,
         };
       } else if (!user) {
-        const defaultEmail = (
-          process.env.ADMIN_DEFAULT_EMAIL || "admin@mehkamluxe.com"
-        ).toLowerCase();
-        const defaultPass =
-          process.env.ADMIN_DEFAULT_PASSWORD || "ChangeMeNow123!";
-        if (email === defaultEmail && password === defaultPass) {
+        const defaultEmail = process.env.ADMIN_DEFAULT_EMAIL?.toLowerCase();
+        const defaultPass = process.env.ADMIN_DEFAULT_PASSWORD;
+        const devEmail =
+          process.env.NODE_ENV !== "production"
+            ? defaultEmail || "admin@mehkamluxe.com"
+            : defaultEmail;
+        const devPass =
+          process.env.NODE_ENV !== "production"
+            ? defaultPass || "ChangeMeNow123!"
+            : defaultPass;
+        if (devEmail && devPass && email === devEmail && password === devPass) {
           const count = await AdminUserModel.countDocuments();
           if (count === 0) {
-            const passwordHash = await bcrypt.hash(defaultPass, 12);
+            const passwordHash = await bcrypt.hash(devPass, 12);
             const created = await AdminUserModel.create({
-              email: defaultEmail,
+              email: devEmail,
               passwordHash,
               name: "MEHKAM LUXE Admin",
               role: "admin",
@@ -66,7 +71,7 @@ export async function POST(request: Request) {
           }
         }
       }
-    } else {
+    } else if (process.env.NODE_ENV !== "production") {
       const defaultEmail = (
         process.env.ADMIN_DEFAULT_EMAIL || "admin@mehkamluxe.com"
       ).toLowerCase();
@@ -80,6 +85,11 @@ export async function POST(request: Request) {
           role: "admin",
         };
       }
+    } else {
+      return NextResponse.json(
+        { error: "Database connection unavailable." },
+        { status: 503 }
+      );
     }
 
     if (!userPayload) {

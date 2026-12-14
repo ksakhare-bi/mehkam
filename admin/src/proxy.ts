@@ -5,8 +5,15 @@ import { jwtVerify } from "jose";
 const ADMIN_COOKIE_NAME = "mehkam_admin_session";
 
 function getJwtSecret(): Uint8Array {
-  const secret =
-    process.env.AUTH_SECRET || "dev-fallback-secret-change-in-production-32chars";
+  const secret = process.env.AUTH_SECRET;
+  if (!secret) {
+    if (process.env.NODE_ENV === "production") {
+      throw new Error("AUTH_SECRET environment variable must be set in production.");
+    }
+    return new TextEncoder().encode(
+      "dev-fallback-secret-change-in-production-32chars"
+    );
+  }
   return new TextEncoder().encode(secret);
 }
 

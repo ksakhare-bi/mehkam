@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { AdminShell } from "@/components/admin/AdminShell";
-import { Badge } from "@/components/ui/badge";
 import {
   Card,
   CardContent,
@@ -9,7 +8,6 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { connectDB } from "@/lib/db";
-import { isCloudinaryConfigured } from "@/lib/cloudinary";
 import { EnquiryModel } from "@/models/Enquiry";
 import { FragranceModel } from "@/models/Fragrance";
 import { ServiceModel } from "@/models/Service";
@@ -19,7 +17,6 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminOverviewPage() {
   const conn = await connectDB();
-  const cloudinaryReady = isCloudinaryConfigured();
 
   let counts = {
     enquiries: 0,

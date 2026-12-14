@@ -11,7 +11,10 @@ interface HeroBackgroundVideoProps {
 
 function optimizeCloudinaryVideo(url: string): string {
   if (url.includes("res.cloudinary.com") && url.includes("/video/upload/")) {
-    return url.replace("/video/upload/", "/video/upload/f_auto:video,q_auto/");
+    return url.replace(
+      "/video/upload/",
+      "/video/upload/f_auto:video,q_auto,w_1280,c_limit/"
+    );
   }
   return url;
 }

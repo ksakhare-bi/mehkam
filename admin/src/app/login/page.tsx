@@ -66,8 +66,8 @@ export default function AdminLoginPage() {
             Admin Portal
           </h1>
           <p className="mt-2 text-xs text-charcoal/75">
-            Sign in to manage enquiries, gallery media, fragrances, and site
-            settings.
+            Sign in to manage enquiries, fragrances, services, experiences, and
+            site settings.
           </p>
         </div>
 
