@@ -15,19 +15,11 @@ import {
 } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 
-const EVENT_TYPES = [
-  "Wedding / Royal Celebration",
-  "Corporate Event / Product Launch",
-  "Festival / Cultural Gathering",
-  "Private Party / Milestone",
-  "Other Special Occasion",
-];
-
 const SERVICE_OPTIONS = [
-  "Wedding Fragrance Experiences",
+  "Weddings",
   "Corporate Events",
-  "Festivals & Celebrations",
   "Private Parties",
+  "Festivals & Celebrations",
   "Bespoke Fragrance Consultation",
 ];
 
@@ -50,7 +42,6 @@ export function ContactFormClient({
   const [fullName, setFullName] = useState("");
   const [mobile, setMobile] = useState("");
   const [email, setEmail] = useState("");
-  const [eventType, setEventType] = useState(EVENT_TYPES[0]);
   const [eventDate, setEventDate] = useState("");
   const [eventLocation, setEventLocation] = useState("");
   const [serviceRequired, setServiceRequired] = useState(
@@ -93,13 +84,12 @@ export function ContactFormClient({
   }
 
   function buildWhatsappUrl() {
-    const cleanPhone = whatsappNumber.replace(/\D/g, "") || "919820000000";
+    const cleanPhone = whatsappNumber.replace(/\D/g, "") || "917803059021";
     const lines = [
       `Hello MEHKAM LUXE, I would like to enquire about an event fragrance experience.`,
       `• Name: ${fullName}`,
       `• Mobile: ${mobile}`,
       `• Email: ${email}`,
-      `• Event Type: ${eventType}`,
       `• Service Required: ${serviceRequired}`,
       `• Event Date: ${eventDate || "Flexible / TBD"}`,
       `• Event Location: ${eventLocation}`,
@@ -141,7 +131,7 @@ export function ContactFormClient({
           fullName,
           mobile,
           email,
-          eventType,
+          eventType: serviceRequired,
           eventDate,
           eventLocation,
           serviceRequired,
@@ -333,35 +323,6 @@ export function ContactFormClient({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
         <div className="space-y-1.5">
           <Label
-            htmlFor="eventType"
-            className="text-[11px] uppercase tracking-[0.18em] text-royal/80"
-          >
-            Event Type *
-          </Label>
-          <Select
-            value={eventType}
-            onValueChange={(val) => {
-              if (val) setEventType(val);
-            }}
-          >
-            <SelectTrigger
-              id="eventType"
-              className="w-full h-10 rounded-none border-0 border-b border-royal/25 bg-transparent px-0 text-sm text-charcoal shadow-none focus:ring-0 focus:border-gold"
-            >
-              <SelectValue placeholder="Select event type" />
-            </SelectTrigger>
-            <SelectContent className="bg-cream border-royal/20 text-charcoal rounded-none">
-              {EVENT_TYPES.map((t) => (
-                <SelectItem key={t} value={t}>
-                  {t}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-
-        <div className="space-y-1.5">
-          <Label
             htmlFor="serviceRequired"
             className="text-[11px] uppercase tracking-[0.18em] text-royal/80"
           >
@@ -388,33 +349,33 @@ export function ContactFormClient({
             </SelectContent>
           </Select>
         </div>
-      </div>
 
-      <div className="space-y-1.5">
-        <Label
-          htmlFor="eventLocation"
-          className="text-[11px] uppercase tracking-[0.18em] text-royal/80"
-        >
-          Event Location / Venue City *
-        </Label>
-        <Input
-          id="eventLocation"
-          required
-          aria-invalid={Boolean(errors.eventLocation)}
-          aria-describedby={
-            errors.eventLocation ? "err-eventLocation" : undefined
-          }
-          placeholder="e.g., Udaipur, Jaipur, Mumbai, Delhi NCR"
-          value={eventLocation}
-          onChange={(e) => setEventLocation(e.target.value)}
-          onBlur={(e) => handleBlur("eventLocation", e.target.value)}
-          className={underlineFieldClass}
-        />
-        {errors.eventLocation ? (
-          <p id="err-eventLocation" className="text-xs text-red-700">
-            {errors.eventLocation}
-          </p>
-        ) : null}
+        <div className="space-y-1.5">
+          <Label
+            htmlFor="eventLocation"
+            className="text-[11px] uppercase tracking-[0.18em] text-royal/80"
+          >
+            Event Location / Venue *
+          </Label>
+          <Input
+            id="eventLocation"
+            required
+            aria-invalid={Boolean(errors.eventLocation)}
+            aria-describedby={
+              errors.eventLocation ? "err-eventLocation" : undefined
+            }
+            placeholder="e.g., Heritage Palace, Hotel Ballroom, Residence"
+            value={eventLocation}
+            onChange={(e) => setEventLocation(e.target.value)}
+            onBlur={(e) => handleBlur("eventLocation", e.target.value)}
+            className={underlineFieldClass}
+          />
+          {errors.eventLocation ? (
+            <p id="err-eventLocation" className="text-xs text-red-700">
+              {errors.eventLocation}
+            </p>
+          ) : null}
+        </div>
       </div>
 
       <div className="space-y-1.5">

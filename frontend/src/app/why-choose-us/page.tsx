@@ -14,7 +14,7 @@ import { PublicShell } from "@/components/layout/PublicShell";
 import { PageHero } from "@/components/layout/PageHero";
 import { PreFooterCTA } from "@/components/layout/PreFooterCTA";
 import { Reveal } from "@/components/layout/Reveal";
-import { HERO_MOBILE_IMAGES, mediaUrl } from "@/lib/site-defaults";
+import { HERO_MOBILE_IMAGES } from "@/lib/site-defaults";
 import { getSiteMedia } from "@/lib/content-service";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -174,8 +174,8 @@ export default async function WhyChooseUsPage() {
       <section className="grid grid-cols-1 lg:grid-cols-2 min-h-[480px] border-t border-royal/15">
         <div className="relative min-h-[340px] lg:min-h-[480px] bg-ivory">
           <Image
-            src={mediaUrl("/images/space-hotels.jpg")}
-            alt="Luxury hotel lobby scented with discreet diffusion"
+            src="https://images.unsplash.com/photo-1535683577427-740aaac4ec25?auto=format&fit=crop&w=1200&q=80"
+            alt="Luxury crystal fragrance flacons in warm light"
             fill
             className="object-cover"
             sizes="(max-width: 1024px) 100vw, 50vw"

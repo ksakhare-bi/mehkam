@@ -4,6 +4,7 @@ import { Cormorant_Garamond, Plus_Jakarta_Sans, Playfair_Display } from "next/fo
 import Script from "next/script";
 import { Toaster } from "@/components/ui/sonner";
 import { NavigationLoader } from "@/components/layout/NavigationLoader";
+import { ClickBurstOverlay } from "@/components/layout/ClickBurstOverlay";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import { DEFAULT_SITE_CONTACT } from "@/lib/site-defaults";
 import "./globals.css";
@@ -161,6 +162,7 @@ export default function RootLayout({
         <Suspense fallback={null}>
           <NavigationLoader />
         </Suspense>
+        <ClickBurstOverlay />
         {children}
         <Toaster position="top-right" richColors />
       </body>

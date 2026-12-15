@@ -36,7 +36,7 @@ export default async function ContactUsPage({
     searchParams,
   ]);
 
-  const cleanWa = contact.whatsappNumber.replace(/\D/g, "") || "919820000000";
+  const cleanWa = contact.whatsappNumber.replace(/\D/g, "") || "917803059021";
   const waHref = `https://wa.me/${cleanWa}?text=${encodeURIComponent(
     "Hello MEHKAM LUXE, I would like to request a fragrance consultation."
   )}`;

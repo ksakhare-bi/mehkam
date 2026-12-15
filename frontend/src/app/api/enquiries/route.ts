@@ -8,7 +8,7 @@ const enquirySchema = z.object({
   fullName: z.string().trim().min(2, "Full name is required"),
   mobile: z.string().trim().min(7, "Valid mobile number is required"),
   email: z.string().trim().email("Valid email address is required"),
-  eventType: z.string().trim().min(2, "Event type is required"),
+  eventType: z.string().trim().optional().default(""),
   eventDate: z.string().trim().optional().default(""),
   eventLocation: z.string().trim().min(2, "Event location is required"),
   serviceRequired: z.string().trim().min(2, "Service selection is required"),
@@ -36,8 +36,12 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: true, id: "accepted" }, { status: 201 });
     }
 
-    const { website: _honeypot, ...enquiryData } = parsed.data;
+    const { website: _honeypot, ...rawEnquiryData } = parsed.data;
     void _honeypot;
+    const enquiryData = {
+      ...rawEnquiryData,
+      eventType: rawEnquiryData.eventType || rawEnquiryData.serviceRequired,
+    };
 
     const conn = await connectDB();
     let savedId = "local-preview";

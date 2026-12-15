@@ -1,6 +1,6 @@
 {
   "/images/service-wedding-mandap.jpg": {
-    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990193/mehkam-luxe/services/service-wedding-mandap.jpg",
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1797371110/mehkam-luxe/services/service-wedding-mandap.jpg",
     "publicId": "mehkam-luxe/services/service-wedding-mandap"
   },
   "/images/corporate-event.jpg": {
@@ -138,5 +138,53 @@
   "/images/hero-contact-us-mobile.jpg": {
     "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1796990369/mehkam-luxe/heroes/hero-contact-us-mobile.jpg",
     "publicId": "mehkam-luxe/heroes/hero-contact-us-mobile"
+  },
+  "/images/exp-wedding-venue.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1797340896/mehkam-luxe/experiences/exp-wedding-venue.jpg",
+    "publicId": "mehkam-luxe/experiences/exp-wedding-venue"
+  },
+  "/images/exp-corporate-venue.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1797340897/mehkam-luxe/experiences/exp-corporate-venue.jpg",
+    "publicId": "mehkam-luxe/experiences/exp-corporate-venue"
+  },
+  "/images/exp-personalised.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1797340898/mehkam-luxe/experiences/exp-personalised.jpg",
+    "publicId": "mehkam-luxe/experiences/exp-personalised"
+  },
+  "/images/about-fragrance-craft.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1797340898/mehkam-luxe/site/about-fragrance-craft.jpg",
+    "publicId": "mehkam-luxe/site/about-fragrance-craft"
+  },
+  "/images/essence-spray.mp4": {
+    "url": "https://res.cloudinary.com/se4p4kwk/video/upload/v1797341451/mehkam-luxe/site/essence-spray.mp4",
+    "publicId": "mehkam-luxe/site/essence-spray"
+  },
+  "/images/fragrance-mogra.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1797370271/mehkam-luxe/fragrances/fragrance-mogra.jpg",
+    "publicId": "mehkam-luxe/fragrances/fragrance-mogra"
+  },
+  "/images/fragrance-lavender.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1797370274/mehkam-luxe/fragrances/fragrance-lavender.jpg",
+    "publicId": "mehkam-luxe/fragrances/fragrance-lavender"
+  },
+  "/images/fragrance-jasmine.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1797370276/mehkam-luxe/fragrances/fragrance-jasmine.jpg",
+    "publicId": "mehkam-luxe/fragrances/fragrance-jasmine"
+  },
+  "/images/fragrance-oscar.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1797370278/mehkam-luxe/fragrances/fragrance-oscar.jpg",
+    "publicId": "mehkam-luxe/fragrances/fragrance-oscar"
+  },
+  "/images/fragrance-khas.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1797370280/mehkam-luxe/fragrances/fragrance-khas.jpg",
+    "publicId": "mehkam-luxe/fragrances/fragrance-khas"
+  },
+  "/images/fragrance-m21b.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1797370282/mehkam-luxe/fragrances/fragrance-m21b.jpg",
+    "publicId": "mehkam-luxe/fragrances/fragrance-m21b"
+  },
+  "/images/fragrance-brut.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1797370285/mehkam-luxe/fragrances/fragrance-brut.jpg",
+    "publicId": "mehkam-luxe/fragrances/fragrance-brut"
   }
 }

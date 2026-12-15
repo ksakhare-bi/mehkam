@@ -95,7 +95,7 @@ export default async function AdminOverviewPage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="pt-0 text-xs text-charcoal/70">
-              Weddings, corporate, festivals &amp; private
+              Weddings, corporate, private &amp; festivals
             </CardContent>
           </Card>
         </Link>

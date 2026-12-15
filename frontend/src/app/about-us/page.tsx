@@ -6,7 +6,11 @@ import { PublicShell } from "@/components/layout/PublicShell";
 import { PageHero } from "@/components/layout/PageHero";
 import { PreFooterCTA } from "@/components/layout/PreFooterCTA";
 import { Reveal } from "@/components/layout/Reveal";
-import { HERO_MOBILE_IMAGES, mediaUrl } from "@/lib/site-defaults";
+import {
+  GallerySection,
+  type GalleryCardItem,
+} from "@/components/public/GallerySection";
+import { HERO_MOBILE_IMAGES } from "@/lib/site-defaults";
 import { getSiteMedia } from "@/lib/content-service";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -20,6 +24,63 @@ export const metadata: Metadata = buildPageMetadata({
   image: "/images/hero-about-us.jpg",
   imageAlt: "About MEHKAM LUXE perfumery atelier",
 });
+
+const ABOUT_VIDEOS: GalleryCardItem[] = [
+  {
+    id: "about-video-1",
+    title: "MEHKAM LUXE Celebration Setup",
+    type: "video",
+    url: "/videos/about-video-1.mp4",
+  },
+  {
+    id: "about-video-2",
+    title: "Signature Venue Diffusion Engineering",
+    type: "video",
+    url: "/videos/about-video-2.mp4",
+  },
+  {
+    id: "about-video-3",
+    title: "MEHKAM LUXE On-Site Fragrance Team",
+    type: "video",
+    url: "/videos/about-video-3.mp4",
+  },
+  {
+    id: "about-video-4",
+    title: "Mandap & Courtyard Scenting",
+    type: "video",
+    url: "/videos/about-video-4.mp4",
+  },
+  {
+    id: "about-video-5",
+    title: "Grand Stage Fragrance Preparation",
+    type: "video",
+    url: "/videos/about-video-5.mp4",
+  },
+  {
+    id: "about-video-6",
+    title: "Live Event Fragrance Execution",
+    type: "video",
+    url: "/videos/about-video-6.mp4",
+  },
+  {
+    id: "about-video-7",
+    title: "Outdoor Walkway Fragrance Diffusion",
+    type: "video",
+    url: "/videos/about-video-7.mp4",
+  },
+  {
+    id: "about-video-8",
+    title: "Sacred Stage & Mandap Scenting",
+    type: "video",
+    url: "/videos/about-video-8.mp4",
+  },
+  {
+    id: "about-video-9",
+    title: "Mobile Diffusion Team in Action",
+    type: "video",
+    url: "/videos/about-video-9.mp4",
+  },
+];
 
 const PILLARS = [
   {
@@ -56,8 +117,8 @@ export default async function AboutUsPage() {
       <section className="grid grid-cols-1 lg:grid-cols-2 min-h-[640px]">
         <div className="relative min-h-[380px] lg:min-h-[540px] bg-ivory">
           <Image
-            src={siteMedia.essenceImageUrl}
-            alt="The Essence of MEHKAM LUXE"
+            src="https://images.unsplash.com/photo-1627907592593-d4c2884e35f8?auto=format&fit=crop&w=1200&q=80"
+            alt="Fresh floral botanicals for MEHKAM LUXE fragrance curation"
             fill
             className="object-cover"
             sizes="(max-width: 1024px) 100vw, 50vw"
@@ -123,7 +184,7 @@ export default async function AboutUsPage() {
       <section className="grid grid-cols-1 lg:grid-cols-2 min-h-[520px]">
         <div className="relative min-h-[380px] lg:min-h-[520px] bg-charcoal">
           <Image
-            src={mediaUrl("/images/wedding-entrance.jpg")}
+            src="https://images.unsplash.com/photo-1663274424477-57f1e62ecc12?auto=format&fit=crop&w=1200&q=80"
             alt="MEHKAM LUXE celebration atmosphere"
             fill
             className="object-cover"
@@ -156,6 +217,14 @@ export default async function AboutUsPage() {
           </Reveal>
         </div>
       </section>
+
+      {/* 4. On-Site Fragrance Films — 6-card video grid */}
+      <GallerySection
+        items={ABOUT_VIDEOS}
+        showFilters={false}
+        eyebrow="In Motion"
+        heading="Moments Scented by MEHKAM LUXE."
+      />
 
       <PreFooterCTA />
     </PublicShell>

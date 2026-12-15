@@ -223,7 +223,10 @@ export default function AdminEnquiriesPage() {
                       <p className="text-xs text-charcoal/75">{item.email}</p>
                     </TableCell>
                     <TableCell className="align-top">
-                      <p className="text-xs font-medium">{item.eventType}</p>
+                      {item.eventType &&
+                      item.eventType !== item.serviceRequired ? (
+                        <p className="text-xs font-medium">{item.eventType}</p>
+                      ) : null}
                       <p className="text-xs text-gold">
                         {item.serviceRequired}
                       </p>

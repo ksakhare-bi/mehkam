@@ -310,7 +310,7 @@ export const CONCIERGE_FAQS: FaqEntry[] = [
     category: "Locations",
     question: "Which cities and locations do you serve?",
     answer:
-      "MEHKAM LUXE operates out of Jaipur and Mumbai and serves destination venues across India—including Udaipur, Jaipur, Jodhpur, Delhi NCR, Mumbai, Goa, and luxury heritage properties nationwide.",
+      "MEHKAM LUXE is based in Indore (111, Devraj Complex, Opp. Sapna Sangeeta, Indore, India 452001) and serves destination venues and luxury heritage properties Pan India.",
     keywords: [
       "location",
       "locations",
@@ -338,7 +338,7 @@ export const CONCIERGE_FAQS: FaqEntry[] = [
     category: "Contact",
     question: "How can I contact MEHKAM LUXE directly?",
     answer:
-      "You can reach our team directly through:\n• WhatsApp: Instant event enquiry\n• Instagram: @mehkamluxe\n• Email: hello@mehkamluxe.com\n• Phone: +91 98200 00000\nYou can also submit your event details on our Contact Us page.",
+      "You can reach our team directly through:\n• WhatsApp: Instant event enquiry\n• Instagram: @mehkam.luxe\n• Email: Mehkam.luxe@gmail.com\n• Phone: +91 78030 59021\nYou can also submit your event details on our Contact Us page.",
     keywords: [
       "contact",
       "phone",

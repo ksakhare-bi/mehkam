@@ -14,14 +14,14 @@ import { mediaUrl } from "@/lib/defaults";
 const DEFAULT_SETTINGS = {
   brandName: "MEHKAM LUXE",
   tagline: "Where Royal Traditions Meet the Art of Fragrance.",
-  phone: "+91 98200 00000",
-  whatsappNumber: "919820000000",
-  email: "hello@mehkamluxe.com",
-  instagramHandle: "@mehkamluxe",
-  instagramUrl: "https://instagram.com/mehkamluxe",
-  businessAddress: "Jaipur & Mumbai, India",
-  serviceLocations:
-    "Udaipur, Jaipur, Jodhpur, Delhi NCR, Mumbai, Goa & Destination Venues Across India",
+  phone: "+91 78030 59021",
+  whatsappNumber: "917803059021",
+  email: "Mehkam.luxe@gmail.com",
+  instagramHandle: "@mehkam.luxe",
+  instagramUrl: "https://www.instagram.com/mehkam.luxe?cnvx=b24xbWk3NHBldWN3",
+  businessAddress:
+    "111, Devraj Complex, Opp. Sapna Sangeeta, Indore, India 452001",
+  serviceLocations: "Indore | Pan India",
   heroVideoUrl: mediaUrl("/images/hero-video.mp4"),
   heroImageUrl: mediaUrl("/images/home-hero.png"),
   essenceImageUrl: mediaUrl("/images/essence-mehkam.jpg"),

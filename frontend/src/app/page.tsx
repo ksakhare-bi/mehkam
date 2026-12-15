@@ -5,6 +5,8 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { PreFooterCTA } from "@/components/layout/PreFooterCTA";
 import { FragranceCarousel } from "@/components/public/FragranceCarousel";
+import { CardMistOverlay } from "@/components/public/CardMistOverlay";
+import { MistStream } from "@/components/public/MistStream";
 import { Reveal } from "@/components/layout/Reveal";
 import { HeroBackgroundVideo } from "@/components/hero-background-video";
 import { mediaUrl } from "@/lib/site-defaults";
@@ -221,16 +223,17 @@ export default async function HomePage() {
 
       {/* Section 3: 50/50 Full-Bleed Split (The Essence of MEHKAM LUXE) */}
       <section className="grid grid-cols-1 lg:grid-cols-2 min-h-[640px]">
-        <div className="relative min-h-[380px] lg:min-h-[540px] bg-ivory">
+        <div className="relative min-h-[380px] lg:min-h-[540px] bg-ivory overflow-hidden">
           <Image
-            src={siteMedia.essenceImageUrl}
-            alt="The Essence of MEHKAM LUXE"
+            src={mediaUrl("/images/about-fragrance-craft.jpg")}
+            alt="Fragrance being misted over a floral décor with roses and golden lanterns"
             fill
-            className="object-cover"
+            className="object-cover object-right"
             sizes="(max-width: 1024px) 100vw, 50vw"
           />
+          <MistStream origin={[0.744, 0.36]} angle={-2.77} spread={0.28} power={0.9} />
           <div
-            className="absolute inset-0 bg-gradient-to-t from-black/35 via-black/15 to-transparent pointer-events-none"
+            className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none"
             aria-hidden="true"
           />
         </div>
@@ -328,6 +331,8 @@ export default async function HomePage() {
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     />
+                    <CardMistOverlay />
+                    <CardMistOverlay />
                     <div
                       className="absolute inset-0 bg-gradient-to-t from-charcoal/40 via-transparent to-transparent pointer-events-none"
                       aria-hidden="true"

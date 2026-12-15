@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { WhatsAppFloat } from "./WhatsAppFloat";
+import { PageBottomSmoke } from "./PageBottomSmoke";
 import { getSiteContact } from "@/lib/content-service";
 
 export async function PublicShell({ children }: { children: ReactNode }) {
@@ -14,6 +15,7 @@ export async function PublicShell({ children }: { children: ReactNode }) {
         {children}
       </main>
       <Footer contact={contact} />
+      <PageBottomSmoke />
       <WhatsAppFloat
         whatsappNumber={contact.whatsappNumber}
         instagramUrl={contact.instagramUrl}

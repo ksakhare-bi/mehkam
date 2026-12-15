@@ -31,8 +31,8 @@ export default async function FragranceExperiencesPage() {
     <PublicShell>
       <PageHero
         eyebrow="Fragrance Experiences"
-        title="The Art of Creating Memorable Atmospheres."
-        subtitle="Discover how thoughtfully selected fragrances can transform the atmosphere of your special occasion."
+        title="Signature Scenting for Every Space & Moment."
+        subtitle="From grand wedding entrances to intimate dinners, each space receives a fragrance tailored to its mood."
         imageUrl={siteMedia.experiencesHeroUrl}
         mobileImageUrl={HERO_MOBILE_IMAGES.experiencesHero}
       />
@@ -46,9 +46,8 @@ export default async function FragranceExperiencesPage() {
                 className="py-12 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-16 items-center"
               >
                 <div
-                  className={`lg:col-span-5 ${
-                    idx % 2 === 1 ? "lg:order-2" : ""
-                  }`}
+                  className={`lg:col-span-5 ${idx % 2 === 1 ? "lg:order-2" : ""
+                    }`}
                 >
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-ivory ring-1 ring-inset ring-royal/10">
                     <Image
@@ -66,9 +65,8 @@ export default async function FragranceExperiencesPage() {
                 </div>
 
                 <div
-                  className={`lg:col-span-7 ${
-                    idx % 2 === 1 ? "lg:order-1" : ""
-                  }`}
+                  className={`lg:col-span-7 ${idx % 2 === 1 ? "lg:order-1" : ""
+                    }`}
                 >
                   <span className="text-xs tabular-nums tracking-[0.22em] text-gold-text font-medium">
                     {String(idx + 1).padStart(2, "0")}

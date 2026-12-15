@@ -40,7 +40,7 @@ export function Navbar({ whatsappNumber }: { whatsappNumber: string }) {
     };
   }, [mobileOpen]);
 
-  const cleanWa = whatsappNumber.replace(/\D/g, "") || "919820000000";
+  const cleanWa = whatsappNumber.replace(/\D/g, "") || "917803059021";
   const waHref = `https://wa.me/${cleanWa}?text=${encodeURIComponent(
     "Hello MEHKAM LUXE, I'd like to enquire about a bespoke fragrance experience."
   )}`;
@@ -48,11 +48,10 @@ export function Navbar({ whatsappNumber }: { whatsappNumber: string }) {
   return (
     <header className="fixed top-0 inset-x-0 z-50 transition-all duration-300">
       <div
-        className={`transition-all duration-300 ${
-          scrolled
-            ? "bg-cream/95 backdrop-blur-md border-b border-royal/15 shadow-[0_12px_30px_-24px_rgba(41,35,31,0.45)]"
-            : "bg-gradient-to-b from-black/75 via-black/40 to-transparent pt-0.5"
-        }`}
+        className={`transition-all duration-300 ${scrolled
+          ? "bg-cream/95 backdrop-blur-md border-b border-royal/15 shadow-[0_12px_30px_-24px_rgba(41,35,31,0.45)]"
+          : "bg-gradient-to-b from-black/75 via-black/40 to-transparent pt-0.5"
+          }`}
       >
         <div className="max-w-full xl:max-w-[95%] mx-auto px-0.5 sm:px-6 h-20 sm:h-24 md:h-26 flex items-center justify-between gap-1 sm:gap-4">
           {/* Logo Left */}
@@ -71,16 +70,14 @@ export function Navbar({ whatsappNumber }: { whatsappNumber: string }) {
             />
             <span className="flex flex-col leading-none">
               <span
-                className={`font-display text-lg sm:text-xl md:text-2xl font-semibold tracking-[0.22em] -ml-2 sm:-ml-0 uppercase transition-colors ${
-                  scrolled ? "text-royal" : "text-cream drop-shadow-xs"
-                }`}
+                className={`font-display text-lg sm:text-xl md:text-2xl font-semibold tracking-[0.22em] -ml-2 sm:-ml-0 uppercase transition-colors ${scrolled ? "text-royal" : "text-cream drop-shadow-xs"
+                  }`}
               >
                 MEHKAM
               </span>
               <span
-                className={`mt-1 text-[9px] -ml-2 sm:-ml-0 sm:text-[10px] font-medium tracking-[0.42em] uppercase transition-colors ${
-                  scrolled ? "text-gold-text" : "text-gold-light drop-shadow-xs"
-                }`}
+                className={`mt-1 text-[9px] -ml-2 sm:-ml-0 sm:text-[10px] font-medium tracking-[0.42em] uppercase transition-colors ${scrolled ? "text-gold-text" : "text-gold-light drop-shadow-xs"
+                  }`}
               >
                 LUXE
               </span>
@@ -101,15 +98,14 @@ export function Navbar({ whatsappNumber }: { whatsappNumber: string }) {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`relative py-1 text-xs font-semibold uppercase tracking-[0.18em] transition-colors whitespace-nowrap ${
-                    scrolled
-                      ? isActive
-                        ? "text-royal"
-                        : "text-royal/85 hover:text-royal"
-                      : isActive
+                  className={`relative py-1 text-xs font-semibold uppercase tracking-[0.18em] transition-colors whitespace-nowrap ${scrolled
+                    ? isActive
+                      ? "text-royal"
+                      : "text-royal/85 hover:text-royal"
+                    : isActive
                       ? "text-gold-light drop-shadow-xs"
                       : "text-cream hover:text-gold-light drop-shadow-xs"
-                  }`}
+                    }`}
                 >
                   {link.label}
                   {isActive ? (
@@ -120,11 +116,10 @@ export function Navbar({ whatsappNumber }: { whatsappNumber: string }) {
             })}
             <Link
               href="/contact-us"
-              className={`ml-0 !px-5 !py-2.5 !text-xs !font-semibold shrink-0 ${
-                scrolled
-                  ? "btn-royal"
-                  : "btn-royal !bg-cream !border-cream !text-royal hover:!bg-gold hover:!border-gold hover:!text-cream"
-              }`}
+              className={`ml-0 !px-5 !py-2.5 !text-xs !font-semibold shrink-0 ${scrolled
+                ? "btn-royal"
+                : "btn-royal !bg-cream !border-cream !text-royal hover:!bg-gold hover:!border-gold hover:!text-cream"
+                }`}
             >
               Contact Us
             </Link>
@@ -141,11 +136,10 @@ export function Navbar({ whatsappNumber }: { whatsappNumber: string }) {
             <Link
               href="/contact-us"
               aria-label="Contact Us"
-              className={`min-h-[44px] min-w-[44px] flex md:hidden items-center justify-center border transition-colors ${
-                scrolled
-                  ? "text-royal border-royal/20 hover:border-gold"
-                  : "text-cream border-gold/60 hover:text-gold"
-              }`}
+              className={`min-h-[44px] min-w-[44px] flex md:hidden items-center justify-center border transition-colors ${scrolled
+                ? "text-royal border-royal/20 hover:border-gold"
+                : "text-cream border-gold/60 hover:text-gold"
+                }`}
             >
               <Phone className="h-4 w-4" strokeWidth={1.4} />
             </Link>
@@ -154,11 +148,10 @@ export function Navbar({ whatsappNumber }: { whatsappNumber: string }) {
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
               aria-expanded={mobileOpen}
-              className={`min-h-[44px] min-w-[44px] flex items-center justify-center border transition-colors px-1 ${
-                scrolled
-                  ? "text-royal border-royal/20 hover:border-gold"
-                  : "text-cream border-gold/60 hover:text-gold"
-              }`}
+              className={`min-h-[44px] min-w-[44px] flex items-center justify-center border transition-colors px-1 ${scrolled
+                ? "text-royal border-royal/20 hover:border-gold"
+                : "text-cream border-gold/60 hover:text-gold"
+                }`}
             >
               <Menu className="h-4 w-4" strokeWidth={1} />
             </button>
@@ -221,9 +214,8 @@ export function Navbar({ whatsappNumber }: { whatsappNumber: string }) {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`min-h-[44px] flex items-center font-display text-2xl tracking-wide transition-colors ${
-                    isActive ? "text-gold italic" : "text-cream hover:text-gold"
-                  }`}
+                  className={`min-h-[44px] flex items-center font-display text-2xl tracking-wide transition-colors ${isActive ? "text-gold italic" : "text-cream hover:text-gold"
+                    }`}
                 >
                   {link.label}
                 </Link>

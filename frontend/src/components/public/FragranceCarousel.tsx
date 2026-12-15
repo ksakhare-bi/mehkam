@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { CardSmokeOverlay } from "@/components/public/CardSmokeOverlay";
 import type { FragranceItem } from "@/lib/content-service";
 
 export function FragranceCarousel({
@@ -110,6 +110,7 @@ export function FragranceCarousel({
                   } via-transparent to-transparent`}
                   aria-hidden="true"
                 />
+                <CardSmokeOverlay />
                 <p
                   className={`absolute bottom-3 left-3 right-3 ${
                     isHome ? "text-[10.5px]" : "text-[10px]"
@@ -159,13 +160,13 @@ export function FragranceCarousel({
           return isHome ? (
             <div
               key={fam.id}
-              // href="#"
+              data-smoke-card
               className={cardClass}
             >
               {cardBody}
             </div>
           ) : (
-            <div key={fam.id} className={cardClass}>
+            <div key={fam.id} data-smoke-card className={cardClass}>
               {cardBody}
             </div>
           );

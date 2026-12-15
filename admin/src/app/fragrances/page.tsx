@@ -28,7 +28,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 
 const FAMILIES = ["Floral", "Woody", "Oriental", "Fresh", "Sweet"] as const;
-const MAX_SCENT_PROFILE = 120;
+const MAX_SCENT_PROFILE = 180;
 
 interface FragranceRow {
   id: string;

@@ -48,7 +48,7 @@ export function Footer({ contact }: { contact: SiteContactInfo }) {
                 href="/our-services#weddings"
                 className="hover:text-gold transition-colors"
               >
-                Wedding Fragrance Experiences
+                Weddings
               </Link>
             </li>
             <li>
@@ -61,18 +61,18 @@ export function Footer({ contact }: { contact: SiteContactInfo }) {
             </li>
             <li>
               <Link
-                href="/our-services#festivals"
-                className="hover:text-gold transition-colors"
-              >
-                Festivals &amp; Celebrations
-              </Link>
-            </li>
-            <li>
-              <Link
                 href="/our-services#private"
                 className="hover:text-gold transition-colors"
               >
                 Private Parties
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/our-services#festivals"
+                className="hover:text-gold transition-colors"
+              >
+                Festivals &amp; Celebrations
               </Link>
             </li>
           </ul>
@@ -164,7 +164,7 @@ export function Footer({ contact }: { contact: SiteContactInfo }) {
             <li className="flex items-start gap-3">
               <MapPin className="h-4 w-4 text-gold shrink-0 mt-1" strokeWidth={1.5} />
               <span className="text-cream/90 text-xs font-medium leading-relaxed">
-                {contact.businessAddress} · {contact.serviceLocations}
+                {contact.businessAddress}
               </span>
             </li>
           </ul>

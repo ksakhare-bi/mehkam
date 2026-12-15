@@ -17,7 +17,7 @@ export function MobileStickyBar({
     return null;
   }
 
-  const cleanWa = whatsappNumber.replace(/\D/g, "") || "919820000000";
+  const cleanWa = whatsappNumber.replace(/\D/g, "") || "917803059021";
   const waHref = `https://wa.me/${cleanWa}?text=${encodeURIComponent(
     "Hello MEHKAM LUXE, I'd like to enquire about an event fragrance experience."
   )}`;

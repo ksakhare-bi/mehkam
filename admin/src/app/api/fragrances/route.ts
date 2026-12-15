@@ -28,9 +28,9 @@ export async function POST(request: Request) {
     );
   }
   const body = await request.json();
-  if (String(body.scentProfile || "").length > 120) {
+  if (String(body.scentProfile || "").length > 180) {
     return NextResponse.json(
-      { error: "Scent profile must be 120 characters or less." },
+      { error: "Scent profile must be 180 characters or less." },
       { status: 400 }
     );
   }
@@ -95,10 +95,10 @@ export async function PATCH(request: Request) {
   }
   if (
     body.scentProfile !== undefined &&
-    String(body.scentProfile).length > 120
+    String(body.scentProfile).length > 180
   ) {
     return NextResponse.json(
-      { error: "Scent profile must be 120 characters or less." },
+      { error: "Scent profile must be 180 characters or less." },
       { status: 400 }
     );
   }

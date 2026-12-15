@@ -15,6 +15,7 @@ import {
   findFaqMatch,
   type FaqEntry,
 } from "@/lib/concierge-faq";
+import { playConciergeChime } from "@/lib/sound";
 import { InstagramIcon } from "./InstagramIcon";
 
 interface ChatMessage {
@@ -225,7 +226,7 @@ export function ConciergeChat({
 
   if (!open) return null;
 
-  const cleanNumber = whatsappNumber.replace(/\D/g, "") || "919820000000";
+  const cleanNumber = whatsappNumber.replace(/\D/g, "") || "917803059021";
   const buildWaUrl = (query?: string) => {
     const text = query
       ? `Hello MEHKAM LUXE, I have a question: ${query}`
@@ -253,6 +254,7 @@ export function ConciergeChat({
     setIsTyping(true);
     replyTimerRef.current = setTimeout(() => {
       setIsTyping(false);
+      playConciergeChime("message");
       setMessages((prev) => [
         ...prev,
         {
@@ -440,7 +442,7 @@ export function ConciergeChat({
                   WhatsApp
                 </a>
                 <a
-                  href={instagramUrl || "https://instagram.com/mehkamluxe"}
+                  href={instagramUrl || "https://www.instagram.com/mehkam.luxe?cnvx=b24xbWk3NHBldWN3"}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-royal text-cream text-[11px] font-medium hover:bg-gold hover:text-charcoal transition-colors shadow-xs"
