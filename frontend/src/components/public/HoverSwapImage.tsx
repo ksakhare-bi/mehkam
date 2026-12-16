@@ -9,20 +9,22 @@ interface HoverSwapImageProps {
   alt: string;
   sizes: string;
   delayMs?: number;
+  direction?: "tl-br" | "tr-bl";
   className?: string;
 }
 
 /**
  * Displays the primary image and, after hovering the parent card for `delayMs`
- * (default 200ms) while the smoke/mist effect plays, smoothly crossfades to
- * `hoverSrc`.
+ * (default 200ms) while the smoke/mist effect plays, smoothly sweeps in `hoverSrc`
+ * diagonally from top-left to bottom-right (or top-right to bottom-left).
  */
 export function HoverSwapImage({
   src,
   hoverSrc,
   alt,
   sizes,
-  delayMs = 300,
+  delayMs = 200,
+  direction = "tl-br",
   className = "object-cover",
 }: HoverSwapImageProps) {
   const anchorRef = useRef<HTMLSpanElement | null>(null);
@@ -66,24 +68,40 @@ export function HoverSwapImage({
     };
   }, [delayMs]);
 
+  const clipClosed =
+    direction === "tr-bl"
+      ? "polygon(100% 0, 100% 0, 100% 0)"
+      : "polygon(0 0, 0 0, 0 0)";
+  const clipOpen =
+    direction === "tr-bl"
+      ? "polygon(100% 0, -100% 0, 100% 200%)"
+      : "polygon(0 0, 200% 0, 0 200%)";
+
+  const hiddenTranslate =
+    direction === "tr-bl"
+      ? "translate(6%, -6%) scale(1.08)"
+      : "translate(-6%, -6%) scale(1.08)";
+
   return (
-    <span ref={anchorRef} className="absolute inset-0 block">
+    <span ref={anchorRef} className="absolute inset-0 block overflow-hidden">
       <Image
         src={src}
         alt={alt}
         fill
         sizes={sizes}
-        className={`${className} transition-all duration-700 ease-out ${
-          swapped ? "opacity-0 scale-105" : "opacity-100 group-hover:scale-105"
-        }`}
+        className={`${className} transition-transform duration-[2000ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105`}
       />
       <Image
         src={hoverSrc}
         alt={alt}
         fill
         sizes={sizes}
-        className={`${className} transition-all duration-700 ease-out ${
-          swapped ? "opacity-100 scale-105" : "opacity-0 scale-100"
+        style={{
+          clipPath: swapped ? clipOpen : clipClosed,
+          transform: swapped ? "translate(0, 0) scale(1.05)" : hiddenTranslate,
+        }}
+        className={`${className} transition-[clip-path,transform,opacity] duration-[2000ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          swapped ? "opacity-100" : "opacity-0"
         }`}
       />
     </span>
