@@ -132,7 +132,7 @@ class FourCornerMistEngine {
   }
 
   private frame = (now: number) => {
-    const dt = Math.min(0.05, (now - this.last) / 1000);
+    const dt = Math.max(0, Math.min(0.05, (now - this.last) / 1000));
     this.last = now;
 
     if (this.emitting && !document.hidden) {
@@ -162,7 +162,7 @@ class FourCornerMistEngine {
 
       if (p.cloud) {
         const s = p.size * (0.65 + k * 1.5);
-        const a = 0.18 * Math.sin(Math.PI * Math.min(1, k * 1.2));
+        const a = 0.11 * Math.sin(Math.PI * Math.min(1, k * 1.2));
         const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, s);
         grad.addColorStop(0, `rgba(${r},${g},${b},${a})`);
         grad.addColorStop(1, `rgba(${r},${g},${b},0)`);

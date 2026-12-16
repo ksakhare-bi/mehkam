@@ -119,7 +119,20 @@ export function GallerySection({
                 {item.type === "video" ? (
                   <>
                     <video
-                      src={item.url}
+                      src={
+                        item.url.includes("#") ? item.url : `${item.url}#t=0.5`
+                      }
+                      poster={
+                        item.url.includes("res.cloudinary.com") &&
+                        item.url.includes("/video/upload/")
+                          ? item.url
+                              .replace(
+                                "/video/upload/",
+                                "/video/upload/so_0.5,f_auto,q_auto/"
+                              )
+                              .replace(/\.(mp4|webm|mov)(\?.*)?$/i, ".jpg")
+                          : undefined
+                      }
                       muted
                       playsInline
                       preload="metadata"

@@ -175,8 +175,8 @@ export function FragranceCarousel({
           );
 
           const cardClass = isHome
-            ? "group flex flex-col shrink-0 snap-start w-full sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] xl:w-[calc((100%-6rem)/5)] bg-ivory/40 border border-royal/15 hover:border-gold/80 transition-all duration-500"
-            : "flex flex-col shrink-0 snap-start w-full sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] xl:w-[calc((100%-6rem)/5)] bg-cream border border-royal/15";
+            ? "group flex flex-col shrink-0 snap-start w-full sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] xl:w-[calc((100%-6rem)/5)] rounded-xl overflow-hidden bg-ivory/40 border border-royal/15 hover:border-gold/80 hover:-translate-y-0.5 transition-all duration-300"
+            : "group flex flex-col shrink-0 snap-start w-full sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] xl:w-[calc((100%-6rem)/5)] rounded-xl overflow-hidden bg-cream border border-royal/15 hover:border-gold/80 hover:-translate-y-0.5 transition-all duration-300";
 
           return isHome ? (
             <div
@@ -201,7 +201,7 @@ export function FragranceCarousel({
             disabled={!canScrollLeft}
             onClick={() => scrollByDirection("left")}
             aria-label="Scroll fragrances left"
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-cream/95 text-royal border border-gold/60 shadow-sm hover:bg-royal hover:text-cream transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-cream/95 disabled:hover:text-royal"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-cream/95 text-royal border border-gold/60 shadow-sm hover:bg-royal hover:text-cream transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-cream/95 disabled:hover:text-royal"
           >
             <ChevronLeft className="h-5 w-5" strokeWidth={1.6} />
           </button>
@@ -210,7 +210,7 @@ export function FragranceCarousel({
             disabled={!canScrollRight}
             onClick={() => scrollByDirection("right")}
             aria-label="Scroll fragrances right"
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-cream/95 text-royal border border-gold/60 shadow-sm hover:bg-royal hover:text-cream transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-cream/95 disabled:hover:text-royal"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-cream/95 text-royal border border-gold/60 shadow-sm hover:bg-royal hover:text-cream transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-cream/95 disabled:hover:text-royal"
           >
             <ChevronRight className="h-5 w-5" strokeWidth={1.6} />
           </button>

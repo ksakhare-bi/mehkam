@@ -53,7 +53,7 @@ export function Navbar({ whatsappNumber }: { whatsappNumber: string }) {
           : "bg-gradient-to-b from-black/75 via-black/40 to-transparent pt-0.5"
           }`}
       >
-        <div className="max-w-full xl:max-w-[95%] mx-auto px-0.5 sm:px-6 h-20 sm:h-24 md:h-26 flex items-center justify-between gap-1 sm:gap-4">
+        <div className="max-w-full xl:max-w-[95%] mx-auto px-0.5 sm:px-6 h-20 sm:h-24 flex items-center justify-between gap-1 sm:gap-4">
           {/* Logo Left */}
           <Link
             href="/"
@@ -66,17 +66,17 @@ export function Navbar({ whatsappNumber }: { whatsappNumber: string }) {
               width={112}
               height={112}
               priority
-              className="h-18 w-18 sm:h-24 sm:w-24 md:h-26 md:w-26 object-contain"
+              className="h-14 w-14 sm:h-16 sm:w-16 md:h-20 md:w-20 object-contain"
             />
             <span className="flex flex-col leading-none">
               <span
-                className={`font-display text-lg sm:text-xl md:text-2xl font-semibold tracking-[0.22em] -ml-2 sm:-ml-0 uppercase transition-colors ${scrolled ? "text-royal" : "text-cream drop-shadow-xs"
+                className={`font-display text-lg sm:text-xl md:text-2xl font-semibold tracking-[0.22em] uppercase transition-colors ${scrolled ? "text-royal" : "text-cream drop-shadow-xs"
                   }`}
               >
                 MEHKAM
               </span>
               <span
-                className={`mt-1 text-[9px] -ml-2 sm:-ml-0 sm:text-[10px] font-medium tracking-[0.42em] uppercase transition-colors ${scrolled ? "text-gold-text" : "text-gold-light drop-shadow-xs"
+                className={`mt-1 text-[9px] sm:text-[10px] font-medium tracking-[0.42em] uppercase transition-colors ${scrolled ? "text-gold-text" : "text-gold-light drop-shadow-xs"
                   }`}
               >
                 LUXE
