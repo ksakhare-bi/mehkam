@@ -4,6 +4,8 @@ import { PublicShell } from "@/components/layout/PublicShell";
 import { PageHero } from "@/components/layout/PageHero";
 import { PreFooterCTA } from "@/components/layout/PreFooterCTA";
 import { Reveal } from "@/components/layout/Reveal";
+import { BookingStepArt } from "@/components/public/BookingStepArt";
+import { CardSmokeOverlay } from "@/components/public/CardSmokeOverlay";
 import { HERO_MOBILE_IMAGES } from "@/lib/site-defaults";
 import { getServices, getSiteMedia } from "@/lib/content-service";
 import { buildPageMetadata } from "@/lib/seo";
@@ -48,22 +50,31 @@ const APPROACH_STEPS = [
 
 const VENUE_PLANNING = [
   {
+    step: "01",
     eyebrow: "Indoor Venues",
     title: "Ballrooms, Foyers & Lounges",
     description:
       "Balanced intensity calibrated to ceiling height, HVAC airflow, and guest capacity to ensure a gentle, refined presence throughout dining and networking.",
+    imageUrl: "/images/venue-indoor.jpg",
+    specs: ["HVAC Airflow Calibrated", "Banquet & VIP Halls"],
   },
   {
+    step: "02",
     eyebrow: "Open-Air Settings",
     title: "Courtyards, Lawns & Mandaps",
     description:
       "Strategic perimeter and entrance placement designed to work with evening breezes, floral installations, and traditional ceremony zones.",
+    imageUrl: "/images/venue-open-air.jpg",
+    specs: ["Breeze-Mapped Placement", "Lawns & Mandaps"],
   },
   {
+    step: "03",
     eyebrow: "Multi-Day Celebrations",
     title: "Distinct Scents Per Ritual",
     description:
       "Pair bright floral or fresh notes for daytime mehendi and haldi ceremonies with deep oud, amber, and sandalwood for evening sangeets and receptions.",
+    imageUrl: "/images/venue-multiday.jpg",
+    specs: ["Haldi to Reception", "Custom Scent Arc"],
   },
 ];
 
@@ -165,32 +176,66 @@ export default async function OurServicesPage() {
       </section>
 
 
-      {/* Venue & Celebration Planning — 3-Column Ivory Band */}
+      {/* Venue & Celebration Planning — 3-Column Editorial Image & Spec Cards */}
       <section className="bg-ivory/75 py-20 md:py-24 px-6 border-t border-royal/15">
         <div className="max-w-7xl mx-auto">
-          <Reveal className="max-w-2xl mb-14">
-            <p className="eyebrow">Tailored Execution</p>
-            <h2 className="mt-3 font-display text-4xl md:text-5xl font-semibold text-royal leading-[1.06] tracking-[-0.015em]">
-              Planned Around Your Venue.
-            </h2>
+          <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+            <div className="max-w-2xl">
+              <p className="eyebrow">Tailored Execution</p>
+              <h2 className="mt-3 font-display text-4xl md:text-5xl font-semibold text-royal leading-[1.06] tracking-[-0.015em]">
+                Planned Around Your Venue.
+              </h2>
+            </div>
+            <p className="max-w-md text-sm text-charcoal/75 leading-relaxed">
+              Every venue architecture, airflow pattern, and ceremony schedule
+              receives a bespoke diffusion map before our team arrives.
+            </p>
           </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {VENUE_PLANNING.map((item, idx) => (
               <Reveal
                 key={item.title}
                 delay={idx * 80}
-                className="bg-cream border border-royal/15 p-7"
+                className="group flex flex-col overflow-hidden bg-cream border border-royal/15 shadow-[0_18px_45px_-28px_rgba(73,49,58,0.25)] transition-all duration-300 hover:border-gold/60"
               >
-                <p className="text-[10.5px] uppercase tracking-[0.2em] text-gold-text font-medium">
-                  {item.eyebrow}
-                </p>
-                <h3 className="mt-2.5 font-display text-2xl font-semibold text-royal">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm text-charcoal/80 font-normal leading-[1.7]">
-                  {item.description}
-                </p>
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-charcoal">
+                  <Image
+                    src={item.imageUrl}
+                    alt={item.title}
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    sizes="(max-width: 1024px) 100vw, 33vw"
+                  />
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent pointer-events-none"
+                    aria-hidden="true"
+                  />
+                  <CardSmokeOverlay />
+                </div>
+
+                <div className="flex flex-1 flex-col justify-between p-7">
+                  <div>
+                    <div className="flex items-center gap-2.5">
+                      <span className="h-px w-5 bg-gold/70" aria-hidden="true" />
+                      <p className="text-[10.5px] uppercase tracking-[0.22em] text-gold-text font-medium">
+                        {item.eyebrow}
+                      </p>
+                    </div>
+                    <h3 className="mt-2.5 font-display text-2xl font-semibold text-royal leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="mt-3 text-sm text-charcoal/80 font-normal leading-[1.7]">
+                      {item.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 pt-4 border-t border-royal/15 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10.5px] font-medium uppercase tracking-[0.16em] text-gold-text">
+                    <span>{item.specs[0]}</span>
+                    <span aria-hidden="true" className="text-royal/30">·</span>
+                    <span>{item.specs[1]}</span>
+                  </div>
+                </div>
               </Reveal>
             ))}
           </div>
@@ -227,30 +272,70 @@ export default async function OurServicesPage() {
         </div>
       </section>
 
-      {/* How Booking Works — Clear 4-Step Turnkey Process */}
+      {/* How Booking Works — Vertical Center-Line Alternating Roadmap */}
       <section className="bg-cream py-20 md:py-24 px-6 border-t border-royal/15">
-        <div className="max-w-7xl mx-auto">
-          <Reveal className="text-center max-w-2xl mx-auto mb-14">
+        <div className="max-w-5xl mx-auto">
+          <Reveal className="text-center max-w-2xl mx-auto mb-14 md:mb-16">
             <p className="eyebrow">Simple Booking</p>
             <h2 className="mt-3 font-display text-4xl md:text-5xl font-semibold text-royal leading-[1.06] tracking-[-0.015em]">
               How Booking Works
             </h2>
           </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 bg-ivory/55 border border-royal/15 p-6 sm:p-10">
-            {BOOKING_STEPS.map((b) => (
-              <div key={b.step} className="border-t border-royal/15 pt-4">
-                <p className="text-[10.5px] uppercase tracking-[0.2em] text-gold-text font-medium">
-                  {b.step}
-                </p>
-                <h3 className="mt-1.5 font-display text-2xl font-semibold text-royal">
-                  {b.title}
-                </h3>
-                <p className="mt-2 text-base text-charcoal/80 font-normal leading-relaxed">
-                  {b.detail}
-                </p>
-              </div>
-            ))}
+          <div className="relative">
+            {/* Vertical timeline line: left-pinned on mobile, centered on md+ */}
+            <div
+              className="absolute top-4 bottom-4 left-5 md:left-1/2 md:-translate-x-1/2 w-px bg-gradient-to-b from-gold/35 via-gold to-gold/35"
+              aria-hidden="true"
+            />
+
+            <div className="space-y-8 md:space-y-12">
+              {BOOKING_STEPS.map((b, idx) => {
+                const isLeft = idx % 2 === 0;
+                return (
+                  <Reveal
+                    key={b.step}
+                    delay={idx * 80}
+                    className="relative pl-14 md:pl-0 md:grid md:grid-cols-2 md:gap-14 items-center"
+                  >
+                    {/* Milestone node */}
+                    <div className="absolute left-0 top-1/2 -translate-y-1/2 md:left-1/2 md:-translate-x-1/2 z-10 grid h-10 w-10 md:h-12 md:w-12 shrink-0 place-items-center rounded-full border border-gold bg-cream font-display text-sm md:text-base font-semibold text-royal shadow-[0_6px_18px_-8px_rgba(107,39,55,0.45)]">
+                      {String(idx + 1).padStart(2, "0")}
+                    </div>
+
+                    {/* Step text — transparent background, alternating left / right on md+ */}
+                    <div
+                      className={`py-2 ${
+                        isLeft
+                          ? "md:col-start-1 md:row-start-1 md:text-right md:pr-4"
+                          : "md:col-start-2 md:row-start-1 md:text-left md:pl-4"
+                      }`}
+                    >
+                      <p className="text-[10.5px] uppercase tracking-[0.22em] text-gold-text font-medium">
+                        {b.step}
+                      </p>
+                      <h3 className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-royal leading-snug">
+                        {b.title}
+                      </h3>
+                      <p className="mt-2.5 text-sm sm:text-[15px] text-charcoal/80 font-normal leading-[1.75]">
+                        {b.detail}
+                      </p>
+                    </div>
+
+                    {/* Transparent-blended illustration on the opposite side */}
+                    <div
+                      className={`mt-4 md:mt-0 ${
+                        isLeft
+                          ? "md:col-start-2 md:row-start-1 md:pl-4"
+                          : "md:col-start-1 md:row-start-1 md:pr-4"
+                      }`}
+                    >
+                      <BookingStepArt stepIndex={idx} />
+                    </div>
+                  </Reveal>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>

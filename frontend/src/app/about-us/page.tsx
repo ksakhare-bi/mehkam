@@ -6,6 +6,7 @@ import { PublicShell } from "@/components/layout/PublicShell";
 import { PageHero } from "@/components/layout/PageHero";
 import { PreFooterCTA } from "@/components/layout/PreFooterCTA";
 import { Reveal } from "@/components/layout/Reveal";
+import { CardSmokeOverlay } from "@/components/public/CardSmokeOverlay";
 import { GallerySection } from "@/components/public/GallerySection";
 import { HERO_MOBILE_IMAGES } from "@/lib/site-defaults";
 import { getGalleryVideos, getSiteMedia } from "@/lib/content-service";
@@ -37,6 +38,29 @@ const PILLARS = [
     title: "Our Philosophy",
     description:
       "Every occasion has its own identity. We believe its fragrance should be just as special.",
+  },
+];
+
+const PURITY_PILLARS = [
+  {
+    title: "0% Alcohol & Harmful Chemicals",
+    subtitle: "Pure Botanical Formulations",
+    imageUrl: "/images/purity-zero-alcohol.jpg",
+  },
+  {
+    title: "100% Pure Essential Oils",
+    subtitle: "Naturally Sourced Extracts",
+    imageUrl: "/images/purity-essential-oils.jpg",
+  },
+  {
+    title: "Safe & Hypoallergenic",
+    subtitle: "Gentle for All Guests, Children & Seniors",
+    imageUrl: "/images/purity-hypoallergenic.jpg",
+  },
+  {
+    title: "Ayurvedic Botanical Integrity",
+    subtitle: "Pure Eco-Friendly Wellness",
+    imageUrl: "/images/purity-ayurvedic.jpg",
   },
 ];
 
@@ -120,6 +144,57 @@ export default async function AboutUsPage() {
               </p>
             </Reveal>
           ))}
+        </div>
+      </section>
+
+      {/* 2b. Core Philosophy & Botanical Purity Pillars */}
+      <section className="bg-cream py-20 md:py-24 px-6 border-b border-royal/15">
+        <div className="max-w-6xl mx-auto">
+          <Reveal className="text-center max-w-3xl mx-auto">
+            <p className="eyebrow">Core Philosophy</p>
+            <h2 className="mt-3 font-display text-3xl sm:text-4xl md:text-5xl font-semibold text-royal leading-[1.1] tracking-[-0.015em]">
+              Every celebration is felt before it is seen.
+            </h2>
+            <p className="mt-5 text-[15px] text-charcoal/80 leading-[1.75] font-normal">
+              At Mehkam Luxe, we believe that fragrance is the unseen soul of
+              every grand event. We craft invisible atmospheres of pure
+              elegance—weaving natural, bespoke scents into the air of Weddings,
+              Haldi Mornings, Intimate Soirées, and Prestigious Corporate
+              Occasions. Because long after the decor is dismantled, the scent
+              remains.
+            </p>
+          </Reveal>
+
+          <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {PURITY_PILLARS.map(({ title, subtitle, imageUrl }, idx) => (
+              <Reveal
+                key={title}
+                delay={idx * 70}
+                className="group relative aspect-[4/5] overflow-hidden border border-gold/30 bg-charcoal"
+              >
+                <Image
+                  src={imageUrl}
+                  alt={title}
+                  fill
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                />
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/10 pointer-events-none"
+                  aria-hidden="true"
+                />
+                <CardSmokeOverlay />
+                <div className="absolute inset-x-0 bottom-0 z-20 p-6 text-left">
+                  <h3 className="font-display text-xl sm:text-2xl font-semibold text-cream leading-snug">
+                    {title}
+                  </h3>
+                  <p className="mt-1.5 text-xs text-ivory/85 leading-relaxed">
+                    {subtitle}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
