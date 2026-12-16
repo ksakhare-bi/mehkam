@@ -64,7 +64,7 @@ export default async function ContactUsPage() {
           </div>
 
           {/* Right ~40%: Warm Ivory Connect Card */}
-          <div className="lg:col-span-5 bg-ivory/75 border border-royal/15 p-8 sm:p-10 space-y-6">
+          <div className="lg:col-span-5 rounded-xl bg-ivory/75 border border-royal/15 p-8 sm:p-10 space-y-6">
             <div>
               <p className="eyebrow">Connect</p>
               <h2 className="mt-3 font-display text-3xl md:text-4xl font-semibold text-royal leading-[1.08] tracking-[-0.015em]">

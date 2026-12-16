@@ -179,7 +179,7 @@ export default async function AboutUsPage() {
               <Reveal
                 key={title}
                 delay={idx * 70}
-                className="group relative aspect-[4/5] overflow-hidden border border-gold/30 bg-charcoal"
+                className="group relative aspect-[4/5] overflow-hidden rounded-xl border border-gold/30 bg-charcoal transition-transform duration-300 hover:-translate-y-0.5"
               >
                 <HoverSwapImage
                   src={imageUrl}

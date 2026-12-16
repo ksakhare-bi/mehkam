@@ -94,7 +94,7 @@ class BottomSmokeEngine {
   }
 
   private frame = (now: number) => {
-    const dt = Math.min(0.05, (now - this.last) / 1000);
+    const dt = Math.max(0, Math.min(0.05, (now - this.last) / 1000));
     this.last = now;
 
     if (this.emitting && !document.hidden) {
@@ -122,7 +122,7 @@ class BottomSmokeEngine {
       const k = p.age / p.life;
       const [r, g, b] = PALETTE[p.tint]!;
       const s = p.size * (0.65 + k * 1.45);
-      const a = 0.24 * Math.sin(Math.PI * Math.min(1, k * 1.2));
+      const a = 0.13 * Math.sin(Math.PI * Math.min(1, k * 1.2));
 
       const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, s);
       grad.addColorStop(0, `rgba(${r},${g},${b},${a})`);
