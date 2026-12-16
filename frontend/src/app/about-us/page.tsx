@@ -8,6 +8,7 @@ import { PreFooterCTA } from "@/components/layout/PreFooterCTA";
 import { Reveal } from "@/components/layout/Reveal";
 import { CardSmokeOverlay } from "@/components/public/CardSmokeOverlay";
 import { GallerySection } from "@/components/public/GallerySection";
+import { HoverSwapImage } from "@/components/public/HoverSwapImage";
 import { HERO_MOBILE_IMAGES } from "@/lib/site-defaults";
 import { getGalleryVideos, getSiteMedia } from "@/lib/content-service";
 import { buildPageMetadata } from "@/lib/seo";
@@ -46,21 +47,29 @@ const PURITY_PILLARS = [
     title: "0% Alcohol & Harmful Chemicals",
     subtitle: "Pure Botanical Formulations",
     imageUrl: "/images/purity-zero-alcohol.jpg",
+    hoverImageUrl:
+      "https://images.unsplash.com/photo-1618828729232-347c3160c820?auto=format&fit=crop&w=900&q=80",
   },
   {
     title: "100% Pure Essential Oils",
     subtitle: "Naturally Sourced Extracts",
     imageUrl: "/images/purity-essential-oils.jpg",
+    hoverImageUrl:
+      "https://images.unsplash.com/photo-1605040056130-38d9faad3534?auto=format&fit=crop&w=900&q=80",
   },
   {
     title: "Safe & Hypoallergenic",
     subtitle: "Gentle for All Guests, Children & Seniors",
     imageUrl: "/images/purity-hypoallergenic.jpg",
+    hoverImageUrl:
+      "https://images.unsplash.com/photo-1649674635709-a08fae8d64fb?auto=format&fit=crop&w=900&q=80",
   },
   {
     title: "Ayurvedic Botanical Integrity",
     subtitle: "Pure Eco-Friendly Wellness",
     imageUrl: "/images/purity-ayurvedic.jpg",
+    hoverImageUrl:
+      "https://images.unsplash.com/photo-1701190884222-a2139c70ab84?auto=format&fit=crop&w=900&q=80",
   },
 ];
 
@@ -166,17 +175,16 @@ export default async function AboutUsPage() {
           </Reveal>
 
           <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {PURITY_PILLARS.map(({ title, subtitle, imageUrl }, idx) => (
+            {PURITY_PILLARS.map(({ title, subtitle, imageUrl, hoverImageUrl }, idx) => (
               <Reveal
                 key={title}
                 delay={idx * 70}
                 className="group relative aspect-[4/5] overflow-hidden border border-gold/30 bg-charcoal"
               >
-                <Image
+                <HoverSwapImage
                   src={imageUrl}
+                  hoverSrc={hoverImageUrl}
                   alt={title}
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                 />
                 <div

@@ -1,10 +1,32 @@
 "use client";
 
-import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { CardSmokeOverlay } from "@/components/public/CardSmokeOverlay";
+import { HoverSwapImage } from "@/components/public/HoverSwapImage";
 import type { FragranceItem } from "@/lib/content-service";
+
+const FRAGRANCE_HOVER_IMAGES: Record<string, string> = {
+  rose: "https://images.unsplash.com/photo-1578439231583-9eca0a363860?auto=format&fit=crop&w=900&q=80",
+  mogra: "https://images.unsplash.com/photo-1599499988871-06fe9f9509c5?auto=format&fit=crop&w=900&q=80",
+  lavender: "https://images.unsplash.com/photo-1611625105602-42ee06be977e?auto=format&fit=crop&w=900&q=80",
+  jasmine: "https://images.unsplash.com/photo-1623171404570-1d196759fe20?auto=format&fit=crop&w=900&q=80",
+  sandalwood: "https://images.unsplash.com/photo-1615195695780-bb72bdeda718?auto=format&fit=crop&w=900&q=80",
+  oscar: "https://images.unsplash.com/photo-1686043626878-9e391a70632d?auto=format&fit=crop&w=900&q=80",
+  "kesar-chandan": "https://images.unsplash.com/photo-1615885108069-7d5bef9a7e22?auto=format&fit=crop&w=900&q=80",
+  khas: "https://images.unsplash.com/photo-1515446134809-993c501ca304?auto=format&fit=crop&w=900&q=80",
+  "white-tea-b": "https://images.unsplash.com/photo-1557182307-a2fd5bcafedd?auto=format&fit=crop&w=900&q=80",
+  "m21-b": "https://images.unsplash.com/photo-1561407958-54aa9fa49a21?auto=format&fit=crop&w=900&q=80",
+  brut: "https://images.unsplash.com/photo-1702001145743-094b0b7ead51?auto=format&fit=crop&w=900&q=80",
+};
+
+const FAMILY_FALLBACK_HOVER: Record<string, string> = {
+  Floral: "https://images.unsplash.com/photo-1575543483595-568b7afb6b9e?auto=format&fit=crop&w=900&q=80",
+  Woody: "https://images.unsplash.com/photo-1736098687867-3ec9f69aff2e?auto=format&fit=crop&w=900&q=80",
+  Oriental: "https://images.unsplash.com/photo-1733660227163-01bc46e0d7d7?auto=format&fit=crop&w=900&q=80",
+  Fresh: "https://images.unsplash.com/photo-1641997829221-a7d363722a1b?auto=format&fit=crop&w=900&q=80",
+  Sweet: "https://images.unsplash.com/photo-1610487512810-b614ad747572?auto=format&fit=crop&w=900&q=80",
+};
 
 export function FragranceCarousel({
   fragrances,
@@ -93,15 +115,14 @@ export function FragranceCarousel({
           const cardBody = (
             <>
               <div className="relative h-[240px] sm:h-[260px] w-full overflow-hidden bg-charcoal/10">
-                <Image
+                <HoverSwapImage
                   src={fam.imageUrl}
-                  alt={`${fam.name} fragrance family`}
-                  fill
-                  className={
-                    isHome
-                      ? "object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                      : "object-cover"
+                  hoverSrc={
+                    FRAGRANCE_HOVER_IMAGES[fam.slug] ||
+                    FAMILY_FALLBACK_HOVER[fam.family] ||
+                    fam.imageUrl
                   }
+                  alt={`${fam.name} fragrance family`}
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
                 />
                 <div

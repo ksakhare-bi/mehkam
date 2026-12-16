@@ -6,6 +6,8 @@ import { PublicShell } from "@/components/layout/PublicShell";
 import { PreFooterCTA } from "@/components/layout/PreFooterCTA";
 import { FragranceCarousel } from "@/components/public/FragranceCarousel";
 import { CardMistOverlay } from "@/components/public/CardMistOverlay";
+import { CardSmokeOverlay } from "@/components/public/CardSmokeOverlay";
+import { HoverSwapImage } from "@/components/public/HoverSwapImage";
 import { MistStream } from "@/components/public/MistStream";
 import { Reveal } from "@/components/layout/Reveal";
 import { HeroBackgroundVideo } from "@/components/hero-background-video";
@@ -38,21 +40,25 @@ const SHOWCASE_CARDS = [
     title: "Weddings",
     subtitle: "Ceremonies, receptions and engagements.",
     imageUrl: mediaUrl("/images/wedding-moment-4.jpg"),
+    hoverImageUrl: mediaUrl("/images/service-wedding-mandap.jpg"),
   },
   {
     title: "Corporate Events",
     subtitle: "Conferences, launches and exhibitions.",
     imageUrl: mediaUrl("/images/corporate-event-1.png"),
+    hoverImageUrl: mediaUrl("/images/corporate-event.jpg"),
   },
   {
     title: "Festivals & Celebrations",
     subtitle: "Festive occasions and gatherings.",
     imageUrl: mediaUrl("/images/festivals-celebrations.png"),
+    hoverImageUrl: mediaUrl("/images/festivals-celebration.jpg"),
   },
   {
     title: "Private Parties",
     subtitle: "Birthdays, anniversaries and private dinners.",
     imageUrl: mediaUrl("/images/private-parties.png"),
+    hoverImageUrl: mediaUrl("/images/service-private.jpg"),
   },
 ];
 
@@ -90,6 +96,7 @@ const ENVIRONMENTS = [
     description:
       "Greet guests with an inviting veil of Indian florals and warm woods from the first step.",
     imageUrl: mediaUrl("/images/wedding-entrances-2.jpg"),
+    hoverImageUrl: mediaUrl("/images/wedding-entrances.jpg"),
   },
   {
     num: "02",
@@ -97,6 +104,9 @@ const ENVIRONMENTS = [
     description:
       "Refined evening compositions calibrated to linger gracefully across grand halls and lounges.",
     imageUrl: mediaUrl("/images/space-hotels.jpg"),
+    hoverImageUrl: mediaUrl(
+      "/images/pexels-antonio-lorenzana-bermejo-353570724-18090414.jpg"
+    ),
   },
   {
     num: "03",
@@ -104,6 +114,7 @@ const ENVIRONMENTS = [
     description:
       "Harmonious scent layering tailored for open-air courtyards, mandaps, and heritage spaces.",
     imageUrl: mediaUrl("/images/celebration-menu.jpg"),
+    hoverImageUrl: mediaUrl("/images/wedding-moment.png"),
   },
   {
     num: "04",
@@ -111,6 +122,7 @@ const ENVIRONMENTS = [
     description:
       "Crisp, contemporary atmospheres crafted for conferences, launches, and executive gatherings.",
     imageUrl: mediaUrl("/images/space-offices.jpg"),
+    hoverImageUrl: mediaUrl("/images/exp-corporate-venue.jpg"),
   },
 ];
 
@@ -324,14 +336,12 @@ export default async function HomePage() {
               <Reveal key={item.title} delay={idx * 70}>
                 <Link href="/our-services" className="group block">
                   <div className="relative h-[240px] sm:h-[260px] w-full overflow-hidden bg-royal/20 ring-1 ring-inset ring-cream/10">
-                    <Image
+                    <HoverSwapImage
                       src={item.imageUrl}
+                      hoverSrc={item.hoverImageUrl}
                       alt={item.title}
-                      fill
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     />
-                    <CardMistOverlay />
                     <CardMistOverlay />
                     <div
                       className="absolute inset-0 bg-gradient-to-t from-charcoal/40 via-transparent to-transparent pointer-events-none"
@@ -384,15 +394,15 @@ export default async function HomePage() {
                     className="group grid grid-cols-1 sm:grid-cols-5 h-full bg-ivory/45 border border-royal/15 hover:border-gold/80 transition-all duration-500 overflow-hidden"
                   >
                     <div className="relative sm:col-span-2 h-[240px] sm:h-full sm:min-h-[260px] overflow-hidden bg-charcoal/10">
-                      <Image
+                      <HoverSwapImage
                         src={env.imageUrl}
+                        hoverSrc={env.hoverImageUrl}
                         alt={env.title}
-                        fill
-                        className="object-cover transition-transform duration-700 ease-out"
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 40vw, 22vw"
                       />
+                      <CardSmokeOverlay />
                       <div
-                        className="absolute inset-0 bg-gradient-to-t from-charcoal/40 via-transparent to-transparent"
+                        className="absolute inset-0 bg-gradient-to-t from-charcoal/40 via-transparent to-transparent pointer-events-none"
                         aria-hidden="true"
                       />
                     </div>

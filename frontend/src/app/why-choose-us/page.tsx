@@ -19,6 +19,7 @@ import { PageHero } from "@/components/layout/PageHero";
 import { PreFooterCTA } from "@/components/layout/PreFooterCTA";
 import { Reveal } from "@/components/layout/Reveal";
 import { CardSmokeOverlay } from "@/components/public/CardSmokeOverlay";
+import { HoverSwapImage } from "@/components/public/HoverSwapImage";
 import { HERO_MOBILE_IMAGES } from "@/lib/site-defaults";
 import { getSiteMedia } from "@/lib/content-service";
 import { buildPageMetadata } from "@/lib/seo";
@@ -108,6 +109,8 @@ const DIFFUSION_TECH = [
     description:
       "Our trained crew operates dedicated high-efficiency motorized electric misting sprayers that atomize pure essential diffuser oils into an ultra-fine, dry, hovering micro-mist.",
     imageUrl: "/images/tech-sprayer.jpg",
+    hoverImageUrl:
+      "https://images.unsplash.com/photo-1658885333275-6c80457cf6d4?auto=format&fit=crop&w=900&q=80",
   },
   {
     step: "02",
@@ -116,6 +119,8 @@ const DIFFUSION_TECH = [
     description:
       "Micro-nebulized particles stay suspended in the air for 4–5 hours, delivering continuous, natural scent throughout your celebration without fading.",
     imageUrl: "/images/tech-long-lasting.jpg",
+    hoverImageUrl:
+      "https://images.unsplash.com/photo-1684039568465-24c31d0cc80f?auto=format&fit=crop&w=900&q=80",
   },
   {
     step: "03",
@@ -124,6 +129,8 @@ const DIFFUSION_TECH = [
     description:
       "Pure natural oil-based diffusion ensures botanical oils never degrade. Entirely non-toxic, non-sticky, safe for guests, and free of synthetic aerosols or propellants.",
     imageUrl: "/images/tech-zero-alcohol.jpg",
+    hoverImageUrl:
+      "https://images.unsplash.com/photo-1552017650-c117c3535f68?auto=format&fit=crop&w=900&q=80",
   },
   {
     step: "04",
@@ -132,6 +139,8 @@ const DIFFUSION_TECH = [
     description:
       "Designed for high-ceiling banquet halls, open lawns, wedding mandaps, entrance tunnels, and VIP lounges.",
     imageUrl: "/images/tech-full-venue.jpg",
+    hoverImageUrl:
+      "https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?auto=format&fit=crop&w=900&q=80",
   },
 ];
 
@@ -192,18 +201,17 @@ export default async function WhyChooseUsPage() {
           </Reveal>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {DIFFUSION_TECH.map(({ step, tag, title, description, imageUrl }, idx) => (
+            {DIFFUSION_TECH.map(({ step, tag, title, description, imageUrl, hoverImageUrl }, idx) => (
               <Reveal
                 key={title}
                 delay={idx * 70}
                 className="group grid grid-cols-1 sm:grid-cols-12 overflow-hidden border border-royal/15 bg-cream shadow-[0_18px_45px_-28px_rgba(73,49,58,0.25)] transition-all duration-300 hover:border-gold/60"
               >
                 <div className="relative sm:col-span-5 min-h-[220px] sm:min-h-[250px] overflow-hidden bg-charcoal">
-                  <Image
+                  <HoverSwapImage
                     src={imageUrl}
+                    hoverSrc={hoverImageUrl}
                     alt={title}
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 42vw, 22vw"
                   />
                   <div
@@ -336,6 +344,8 @@ export default async function WhyChooseUsPage() {
                   "Dry micro-mist technology leaves zero oil marks on florals, drapery, marble, or couture attire.",
                 imageUrl:
                   "https://images.unsplash.com/photo-1615919737249-965d68c7e439?auto=format&fit=crop&w=900&q=80",
+                hoverImageUrl:
+                  "https://images.unsplash.com/photo-1585768750637-ada36319a484?auto=format&fit=crop&w=900&q=80",
                 Icon: ShieldCheck,
               },
               {
@@ -344,6 +354,8 @@ export default async function WhyChooseUsPage() {
                 description:
                   "Compact diffusers tuck seamlessly behind floral arrangements and architectural pillars.",
                 imageUrl: "/images/wedding-entrances-2.jpg",
+                hoverImageUrl:
+                  "https://images.unsplash.com/photo-1587271636175-90d58cdad458?auto=format&fit=crop&w=900&q=80",
                 Icon: VolumeX,
               },
               {
@@ -353,6 +365,8 @@ export default async function WhyChooseUsPage() {
                   "Crafted to international fine-fragrance safety standards for comfortable all-evening hospitality.",
                 imageUrl:
                   "https://images.unsplash.com/photo-1608571423539-e951b9b3871e?auto=format&fit=crop&w=900&q=80",
+                hoverImageUrl:
+                  "https://images.unsplash.com/photo-1733660227168-444e3c751a1e?auto=format&fit=crop&w=900&q=80",
                 Icon: Award,
               },
               {
@@ -362,20 +376,21 @@ export default async function WhyChooseUsPage() {
                   "Calibrated diffusion cycles maintain a steady, balanced scent from guest arrival to final farewell.",
                 imageUrl:
                   "https://images.unsplash.com/photo-1512917860049-18d416baa831?auto=format&fit=crop&w=900&q=80",
+                hoverImageUrl:
+                  "https://images.unsplash.com/photo-1770217535698-dd125e5d36c5?auto=format&fit=crop&w=900&q=80",
                 Icon: Timer,
               },
-            ].map(({ tag, title, description, imageUrl, Icon }, idx) => (
+            ].map(({ tag, title, description, imageUrl, hoverImageUrl, Icon }, idx) => (
               <Reveal
                 key={title}
                 delay={idx * 70}
                 className="group overflow-hidden rounded-2xl border border-royal/15 bg-white/90 shadow-[0_14px_34px_-22px_rgba(73,49,58,0.22)] transition-all duration-300 hover:-translate-y-1 hover:border-gold/70 hover:shadow-[0_22px_45px_-20px_rgba(107,39,55,0.25)]"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-charcoal">
-                  <Image
+                  <HoverSwapImage
                     src={imageUrl}
+                    hoverSrc={hoverImageUrl}
                     alt={title}
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
                   <div

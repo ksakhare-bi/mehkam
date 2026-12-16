@@ -6,6 +6,7 @@ import { PreFooterCTA } from "@/components/layout/PreFooterCTA";
 import { Reveal } from "@/components/layout/Reveal";
 import { BookingStepArt } from "@/components/public/BookingStepArt";
 import { CardSmokeOverlay } from "@/components/public/CardSmokeOverlay";
+import { HoverSwapImage } from "@/components/public/HoverSwapImage";
 import { HERO_MOBILE_IMAGES } from "@/lib/site-defaults";
 import { getServices, getSiteMedia } from "@/lib/content-service";
 import { buildPageMetadata } from "@/lib/seo";
@@ -56,6 +57,8 @@ const VENUE_PLANNING = [
     description:
       "Balanced intensity calibrated to ceiling height, HVAC airflow, and guest capacity to ensure a gentle, refined presence throughout dining and networking.",
     imageUrl: "/images/venue-indoor.jpg",
+    hoverImageUrl:
+      "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=80",
     specs: ["HVAC Airflow Calibrated", "Banquet & VIP Halls"],
   },
   {
@@ -65,6 +68,7 @@ const VENUE_PLANNING = [
     description:
       "Strategic perimeter and entrance placement designed to work with evening breezes, floral installations, and traditional ceremony zones.",
     imageUrl: "/images/venue-open-air.jpg",
+    hoverImageUrl: "/images/exp-wedding-venue.jpg",
     specs: ["Breeze-Mapped Placement", "Lawns & Mandaps"],
   },
   {
@@ -74,6 +78,7 @@ const VENUE_PLANNING = [
     description:
       "Pair bright floral or fresh notes for daytime mehendi and haldi ceremonies with deep oud, amber, and sandalwood for evening sangeets and receptions.",
     imageUrl: "/images/venue-multiday.jpg",
+    hoverImageUrl: "/images/experience-festival-special.jpg",
     specs: ["Haldi to Reception", "Custom Scent Arc"],
   },
 ];
@@ -200,11 +205,10 @@ export default async function OurServicesPage() {
                 className="group flex flex-col overflow-hidden bg-cream border border-royal/15 shadow-[0_18px_45px_-28px_rgba(73,49,58,0.25)] transition-all duration-300 hover:border-gold/60"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-charcoal">
-                  <Image
+                  <HoverSwapImage
                     src={item.imageUrl}
+                    hoverSrc={item.hoverImageUrl}
                     alt={item.title}
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
                     sizes="(max-width: 1024px) 100vw, 33vw"
                   />
                   <div

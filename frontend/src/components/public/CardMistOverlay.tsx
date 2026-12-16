@@ -68,7 +68,7 @@ class FourCornerMistEngine {
     this.emitting = active;
     if (active && !wasEmitting) {
       this.resize();
-      this.emitFromBorders(4);
+      this.emitFromBorders(12);
     }
     if (active && !this.raf) {
       this.last = performance.now();
@@ -90,11 +90,11 @@ class FourCornerMistEngine {
 
     for (let i = 0; i < countPerCycle; i++) {
       for (const edge of FOUR_EDGES) {
-        if (this.particles.length >= 140) return;
-        const cloud = Math.random() < 0.25;
+        if (this.particles.length >= 360) return;
+        const cloud = Math.random() < 0.26;
         const a = edge.angle + (Math.random() * 2 - 1) * spread * (cloud ? 1.25 : 1);
         const speed =
-          (cloud ? 100 + Math.random() * 140 : 200 + Math.random() * 320) *
+          (cloud ? 105 + Math.random() * 145 : 220 + Math.random() * 340) *
           power *
           scale;
 
@@ -120,10 +120,10 @@ class FourCornerMistEngine {
           vx: Math.cos(a) * speed,
           vy: Math.sin(a) * speed,
           age: 0,
-          life: cloud ? 1.4 + Math.random() * 0.8 : 0.85 + Math.random() * 0.55,
+          life: cloud ? 1.45 + Math.random() * 0.75 : 0.95 + Math.random() * 0.6,
           size: cloud
-            ? (14 + Math.random() * 24) * Math.max(scale, 0.45)
-            : (1.0 + Math.random() * 1.4) * Math.min(Math.max(scale, 0.9), 1.35),
+            ? (18 + Math.random() * 28) * Math.max(scale, 0.5)
+            : (0.65 + Math.random() * 0.9) * Math.min(Math.max(scale, 0.85), 1.2),
           cloud,
           tint: Math.random() < 0.55 ? 0 : Math.random() < 0.6 ? 1 : 2,
         });
@@ -136,8 +136,8 @@ class FourCornerMistEngine {
     this.last = now;
 
     if (this.emitting && !document.hidden) {
-      // Gentle continuous emission from all 4 borders (~14 particles/sec per edge)
-      this.carry += 14 * dt;
+      // Rich fog, smoke & dotted mist emission from all 4 borders (~75 particles/sec per edge)
+      this.carry += 75 * dt;
       const n = Math.floor(this.carry);
       this.carry -= n;
       if (n > 0) this.emitFromBorders(n);
@@ -162,7 +162,7 @@ class FourCornerMistEngine {
 
       if (p.cloud) {
         const s = p.size * (0.65 + k * 1.5);
-        const a = 0.12 * Math.sin(Math.PI * Math.min(1, k * 1.2));
+        const a = 0.18 * Math.sin(Math.PI * Math.min(1, k * 1.2));
         const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, s);
         grad.addColorStop(0, `rgba(${r},${g},${b},${a})`);
         grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
@@ -171,7 +171,7 @@ class FourCornerMistEngine {
         ctx.arc(p.x, p.y, s, 0, Math.PI * 2);
         ctx.fill();
       } else {
-        const a = 0.55 * (1 - k) * Math.min(1, p.age * 12);
+        const a = 0.88 * (1 - k) * Math.min(1, p.age * 12);
         ctx.fillStyle = `rgba(${r},${g},${b},${a})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
