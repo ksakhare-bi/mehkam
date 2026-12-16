@@ -24,7 +24,7 @@ import { HERO_MOBILE_IMAGES } from "@/lib/site-defaults";
 import { getSiteMedia } from "@/lib/content-service";
 import { buildPageMetadata } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Why Choose Us",

@@ -472,93 +472,111 @@ export async function getSiteMedia(): Promise<SiteMediaInfo> {
   return media;
 }
 
-export async function getServices(): Promise<ServiceItem[]> {
-  const conn = await connectDB();
-  if (!conn) return DEFAULT_SERVICES;
+const fetchServicesCached = unstable_cache(
+  async (): Promise<ServiceItem[]> => {
+    const conn = await connectDB();
+    if (!conn) return DEFAULT_SERVICES;
 
-  try {
-    const docs = await ServiceModel.find({ isActive: true })
-      .sort({ order: 1, createdAt: 1 })
-      .lean();
-    if (!docs.length) return DEFAULT_SERVICES;
-    return docs.map((d) => {
-      const fallback = DEFAULT_SERVICES.find((s) => s.slug === d.slug);
-      const useLocalDefault =
-        (d.slug === "weddings" ||
-          d.slug === "festivals" ||
-          d.slug === "private") &&
-        fallback &&
-        (!d.imageUrl || d.imageUrl.startsWith("/images/"));
-      return {
+    try {
+      const docs = await ServiceModel.find({ isActive: true })
+        .sort({ order: 1, createdAt: 1 })
+        .lean();
+      if (!docs.length) return DEFAULT_SERVICES;
+      return docs.map((d) => {
+        const fallback = DEFAULT_SERVICES.find((s) => s.slug === d.slug);
+        const useLocalDefault =
+          (d.slug === "weddings" ||
+            d.slug === "festivals" ||
+            d.slug === "private") &&
+          fallback &&
+          (!d.imageUrl || d.imageUrl.startsWith("/images/"));
+        return {
+          id: String(d._id),
+          slug: d.slug,
+          numberLabel: d.numberLabel,
+          title: d.title,
+          shortDescription: d.shortDescription,
+          fullDescription: d.fullDescription,
+          highlights: d.highlights || [],
+          imageUrl: useLocalDefault ? fallback.imageUrl : d.imageUrl,
+        };
+      });
+    } catch {
+      return DEFAULT_SERVICES;
+    }
+  },
+  ["services-list"],
+  { revalidate: 60 }
+);
+
+export const getServices = cache(() => fetchServicesCached());
+
+const fetchExperiencesCached = unstable_cache(
+  async (): Promise<ExperienceItem[]> => {
+    const conn = await connectDB();
+    if (!conn) return DEFAULT_EXPERIENCES;
+
+    try {
+      const docs = await ExperienceModel.find({ isActive: true })
+        .sort({ order: 1, createdAt: 1 })
+        .lean();
+      if (!docs.length) return DEFAULT_EXPERIENCES;
+      return docs.map((d) => {
+        const fallback = DEFAULT_EXPERIENCES.find((e) => e.slug === d.slug);
+        const useLocalDefault =
+          fallback && (!d.imageUrl || d.imageUrl.startsWith("/images/"));
+        return {
+          id: String(d._id),
+          slug: d.slug,
+          title: d.title,
+          description: d.description,
+          suitableEvents: d.suitableEvents || [],
+          selectionApproach: d.selectionApproach,
+          imageUrl: useLocalDefault ? fallback.imageUrl : d.imageUrl,
+        };
+      });
+    } catch {
+      return DEFAULT_EXPERIENCES;
+    }
+  },
+  ["experiences-list"],
+  { revalidate: 60 }
+);
+
+export const getExperiences = cache(() => fetchExperiencesCached());
+
+const fetchFragrancesCached = unstable_cache(
+  async (): Promise<FragranceItem[]> => {
+    const conn = await connectDB();
+    if (!conn) return DEFAULT_FRAGRANCES;
+
+    try {
+      const docs = await FragranceModel.find({})
+        .sort({ order: 1, createdAt: 1 })
+        .lean();
+      if (!docs.length) return DEFAULT_FRAGRANCES;
+      return docs.map((d) => ({
         id: String(d._id),
+        name: d.name,
         slug: d.slug,
-        numberLabel: d.numberLabel,
-        title: d.title,
-        shortDescription: d.shortDescription,
-        fullDescription: d.fullDescription,
-        highlights: d.highlights || [],
-        imageUrl: useLocalDefault ? fallback.imageUrl : d.imageUrl,
-      };
-    });
-  } catch {
-    return DEFAULT_SERVICES;
-  }
-}
+        family: d.family as FragranceItem["family"],
+        scentProfile: d.scentProfile,
+        topNotes: d.topNotes || "",
+        middleNotes: d.middleNotes || "",
+        baseNotes: d.baseNotes || "",
+        eventApplications: d.eventApplications || [],
+        imageUrl: d.imageUrl || "",
+        isFeatured: Boolean(d.isFeatured),
+      }));
+    } catch {
+      return DEFAULT_FRAGRANCES;
+    }
+  },
+  ["fragrances-list"],
+  { revalidate: 60 }
+);
 
-export async function getExperiences(): Promise<ExperienceItem[]> {
-  const conn = await connectDB();
-  if (!conn) return DEFAULT_EXPERIENCES;
-
-  try {
-    const docs = await ExperienceModel.find({ isActive: true })
-      .sort({ order: 1, createdAt: 1 })
-      .lean();
-    if (!docs.length) return DEFAULT_EXPERIENCES;
-    return docs.map((d) => {
-      const fallback = DEFAULT_EXPERIENCES.find((e) => e.slug === d.slug);
-      const useLocalDefault =
-        fallback && (!d.imageUrl || d.imageUrl.startsWith("/images/"));
-      return {
-        id: String(d._id),
-        slug: d.slug,
-        title: d.title,
-        description: d.description,
-        suitableEvents: d.suitableEvents || [],
-        selectionApproach: d.selectionApproach,
-        imageUrl: useLocalDefault ? fallback.imageUrl : d.imageUrl,
-      };
-    });
-  } catch {
-    return DEFAULT_EXPERIENCES;
-  }
-}
-
-export async function getFragrances(): Promise<FragranceItem[]> {
-  const conn = await connectDB();
-  if (!conn) return DEFAULT_FRAGRANCES;
-
-  try {
-    const docs = await FragranceModel.find({})
-      .sort({ order: 1, createdAt: 1 })
-      .lean();
-    if (!docs.length) return DEFAULT_FRAGRANCES;
-    return docs.map((d) => ({
-      id: String(d._id),
-      name: d.name,
-      slug: d.slug,
-      family: d.family as FragranceItem["family"],
-      scentProfile: d.scentProfile,
-      topNotes: d.topNotes || "",
-      middleNotes: d.middleNotes || "",
-      baseNotes: d.baseNotes || "",
-      eventApplications: d.eventApplications || [],
-      imageUrl: d.imageUrl || "",
-      isFeatured: Boolean(d.isFeatured),
-    }));
-  } catch {
-    return DEFAULT_FRAGRANCES;
-  }
-}
+export const getFragrances = cache(() => fetchFragrancesCached());
 
 const fetchGalleryVideosCached = unstable_cache(
   async (): Promise<GalleryVideoItem[]> => {

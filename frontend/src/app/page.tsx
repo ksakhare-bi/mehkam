@@ -15,7 +15,7 @@ import { mediaUrl } from "@/lib/site-defaults";
 import { getFragrances, getServices, getSiteMedia } from "@/lib/content-service";
 import { buildPageMetadata } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata: Metadata = buildPageMetadata({
   description:
