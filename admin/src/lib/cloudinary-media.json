@@ -222,5 +222,81 @@
   "/videos/about-video-9.mp4": {
     "url": "https://res.cloudinary.com/se4p4kwk/video/upload/v1797399791/mehkam-luxe/videos/about-video-9.mp4",
     "publicId": "mehkam-luxe/videos/about-video-9"
+  },
+  "/images/main-logo.png": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1797412884/mehkam-luxe/site/main-logo.png",
+    "publicId": "mehkam-luxe/site/main-logo"
+  },
+  "/images/purity-zero-alcohol.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1797412885/mehkam-luxe/site/purity-zero-alcohol.jpg",
+    "publicId": "mehkam-luxe/site/purity-zero-alcohol"
+  },
+  "/images/purity-essential-oils.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1797412886/mehkam-luxe/site/purity-essential-oils.jpg",
+    "publicId": "mehkam-luxe/site/purity-essential-oils"
+  },
+  "/images/purity-hypoallergenic.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1797412888/mehkam-luxe/site/purity-hypoallergenic.jpg",
+    "publicId": "mehkam-luxe/site/purity-hypoallergenic"
+  },
+  "/images/purity-ayurvedic.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1797412889/mehkam-luxe/site/purity-ayurvedic.jpg",
+    "publicId": "mehkam-luxe/site/purity-ayurvedic"
+  },
+  "/images/tech-sprayer.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1797412890/mehkam-luxe/site/tech-sprayer.jpg",
+    "publicId": "mehkam-luxe/site/tech-sprayer"
+  },
+  "/images/tech-long-lasting.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1797412891/mehkam-luxe/site/tech-long-lasting.jpg",
+    "publicId": "mehkam-luxe/site/tech-long-lasting"
+  },
+  "/images/tech-zero-alcohol.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1797412892/mehkam-luxe/site/tech-zero-alcohol.jpg",
+    "publicId": "mehkam-luxe/site/tech-zero-alcohol"
+  },
+  "/images/tech-full-venue.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1797412893/mehkam-luxe/site/tech-full-venue.jpg",
+    "publicId": "mehkam-luxe/site/tech-full-venue"
+  },
+  "/images/venue-indoor.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1797412894/mehkam-luxe/site/venue-indoor.jpg",
+    "publicId": "mehkam-luxe/site/venue-indoor"
+  },
+  "/images/venue-open-air.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1797412896/mehkam-luxe/site/venue-open-air.jpg",
+    "publicId": "mehkam-luxe/site/venue-open-air"
+  },
+  "/images/venue-multiday.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1797412897/mehkam-luxe/site/venue-multiday.jpg",
+    "publicId": "mehkam-luxe/site/venue-multiday"
+  },
+  "/images/booking-step-1.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1797412898/mehkam-luxe/site/booking-step-1.jpg",
+    "publicId": "mehkam-luxe/site/booking-step-1"
+  },
+  "/images/wedding-moment-1.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1797412899/mehkam-luxe/site/wedding-moment-1.jpg",
+    "publicId": "mehkam-luxe/site/wedding-moment-1"
+  },
+  "/images/wedding-moment.png": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1797412904/mehkam-luxe/site/wedding-moment.png",
+    "publicId": "mehkam-luxe/site/wedding-moment"
+  },
+  "/images/wedding-entrances.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1797412906/mehkam-luxe/site/wedding-entrances.jpg",
+    "publicId": "mehkam-luxe/site/wedding-entrances"
+  },
+  "/images/festivals-celebration.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1797412907/mehkam-luxe/site/festivals-celebration.jpg",
+    "publicId": "mehkam-luxe/site/festivals-celebration"
+  },
+  "/images/space-hotels.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1797412908/mehkam-luxe/site/space-hotels.jpg",
+    "publicId": "mehkam-luxe/site/space-hotels"
+  },
+  "/images/space-offices.jpg": {
+    "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1797412909/mehkam-luxe/site/space-offices.jpg",
+    "publicId": "mehkam-luxe/site/space-offices"
   }
 }

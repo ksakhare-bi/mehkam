@@ -95,12 +95,13 @@ export function HoverSwapImage({
         src={hoverSrc}
         alt={alt}
         fill
+        loading="lazy"
         sizes={sizes}
         style={{
           clipPath: swapped ? clipOpen : clipClosed,
           transform: swapped ? "translate(0, 0) scale(1.03)" : hiddenTranslate,
         }}
-        className={`${className} transition-[clip-path,transform,opacity] duration-[2000ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`${className} will-change-[clip-path,transform,opacity] transition-[clip-path,transform,opacity] duration-[2000ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
           swapped ? "opacity-100" : "opacity-0"
         }`}
       />
