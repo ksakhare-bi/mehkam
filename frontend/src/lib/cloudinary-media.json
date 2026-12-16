@@ -186,5 +186,41 @@
   "/images/fragrance-brut.jpg": {
     "url": "https://res.cloudinary.com/se4p4kwk/image/upload/v1797370285/mehkam-luxe/fragrances/fragrance-brut.jpg",
     "publicId": "mehkam-luxe/fragrances/fragrance-brut"
+  },
+  "/videos/about-video-1.mp4": {
+    "url": "https://res.cloudinary.com/se4p4kwk/video/upload/v1797399779/mehkam-luxe/videos/about-video-1.mp4",
+    "publicId": "mehkam-luxe/videos/about-video-1"
+  },
+  "/videos/about-video-2.mp4": {
+    "url": "https://res.cloudinary.com/se4p4kwk/video/upload/v1797399781/mehkam-luxe/videos/about-video-2.mp4",
+    "publicId": "mehkam-luxe/videos/about-video-2"
+  },
+  "/videos/about-video-3.mp4": {
+    "url": "https://res.cloudinary.com/se4p4kwk/video/upload/v1797399782/mehkam-luxe/videos/about-video-3.mp4",
+    "publicId": "mehkam-luxe/videos/about-video-3"
+  },
+  "/videos/about-video-4.mp4": {
+    "url": "https://res.cloudinary.com/se4p4kwk/video/upload/v1797399784/mehkam-luxe/videos/about-video-4.mp4",
+    "publicId": "mehkam-luxe/videos/about-video-4"
+  },
+  "/videos/about-video-5.mp4": {
+    "url": "https://res.cloudinary.com/se4p4kwk/video/upload/v1797399786/mehkam-luxe/videos/about-video-5.mp4",
+    "publicId": "mehkam-luxe/videos/about-video-5"
+  },
+  "/videos/about-video-6.mp4": {
+    "url": "https://res.cloudinary.com/se4p4kwk/video/upload/v1797399787/mehkam-luxe/videos/about-video-6.mp4",
+    "publicId": "mehkam-luxe/videos/about-video-6"
+  },
+  "/videos/about-video-7.mp4": {
+    "url": "https://res.cloudinary.com/se4p4kwk/video/upload/v1797399788/mehkam-luxe/videos/about-video-7.mp4",
+    "publicId": "mehkam-luxe/videos/about-video-7"
+  },
+  "/videos/about-video-8.mp4": {
+    "url": "https://res.cloudinary.com/se4p4kwk/video/upload/v1797399790/mehkam-luxe/videos/about-video-8.mp4",
+    "publicId": "mehkam-luxe/videos/about-video-8"
+  },
+  "/videos/about-video-9.mp4": {
+    "url": "https://res.cloudinary.com/se4p4kwk/video/upload/v1797399791/mehkam-luxe/videos/about-video-9.mp4",
+    "publicId": "mehkam-luxe/videos/about-video-9"
   }
 }

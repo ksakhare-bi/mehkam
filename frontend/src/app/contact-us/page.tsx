@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import {
   Compass,
   Mail,
@@ -10,11 +11,12 @@ import { InstagramIcon } from "@/components/layout/InstagramIcon";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { PageHero } from "@/components/layout/PageHero";
 import { ContactFormClient } from "@/components/public/ContactFormClient";
+import { InstagramQrCard } from "@/components/public/InstagramQrCard";
 import { HERO_MOBILE_IMAGES } from "@/lib/site-defaults";
 import { getSiteContact, getSiteMedia } from "@/lib/content-service";
 import { buildPageMetadata } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Contact Us",
@@ -25,15 +27,10 @@ export const metadata: Metadata = buildPageMetadata({
   imageAlt: "Contact MEHKAM LUXE Consultation Lounge",
 });
 
-export default async function ContactUsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ service?: string }>;
-}) {
-  const [contact, siteMedia, resolvedParams] = await Promise.all([
+export default async function ContactUsPage() {
+  const [contact, siteMedia] = await Promise.all([
     getSiteContact(),
     getSiteMedia(),
-    searchParams,
   ]);
 
   const cleanWa = contact.whatsappNumber.replace(/\D/g, "") || "917803059021";
@@ -60,10 +57,9 @@ export default async function ContactUsPage({
               Request a consultation
             </h2>
             <div className="mt-10">
-              <ContactFormClient
-                whatsappNumber={contact.whatsappNumber}
-                initialService={resolvedParams.service || ""}
-              />
+              <Suspense fallback={null}>
+                <ContactFormClient whatsappNumber={contact.whatsappNumber} />
+              </Suspense>
             </div>
           </div>
 
@@ -188,6 +184,22 @@ export default async function ContactUsPage({
                   Monday – Saturday · 10:00 AM – 7:00 PM IST. Enquiries are
                   answered within 24 hours.
                 </p>
+              </div>
+
+              <div className="pt-4 border-t border-royal/15 flex items-center justify-between gap-4">
+                <div>
+                  <p className="text-[10.5px] uppercase tracking-[0.18em] text-gold-text font-medium">
+                    Scan to Follow
+                  </p>
+                  <p className="mt-1 text-xs text-charcoal/80 leading-relaxed">
+                    Point your phone camera to open our Instagram profile.
+                  </p>
+                </div>
+                <InstagramQrCard
+                  url={contact.instagramUrl}
+                  handle={contact.instagramHandle}
+                  size="sm"
+                />
               </div>
             </div>
           </div>

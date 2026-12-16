@@ -317,3 +317,60 @@ export const DEFAULT_FRAGRANCES = [
     isFeatured: true,
   },
 ];
+
+export const DEFAULT_GALLERY_VIDEOS = [
+  {
+    id: "about-video-1",
+    title: "MEHKAM LUXE Celebration Setup",
+    url: mediaUrl("/videos/about-video-1.mp4"),
+    order: 1,
+  },
+  {
+    id: "about-video-2",
+    title: "Signature Venue Diffusion Engineering",
+    url: mediaUrl("/videos/about-video-2.mp4"),
+    order: 2,
+  },
+  {
+    id: "about-video-3",
+    title: "MEHKAM LUXE On-Site Fragrance Team",
+    url: mediaUrl("/videos/about-video-3.mp4"),
+    order: 3,
+  },
+  {
+    id: "about-video-4",
+    title: "Mandap & Courtyard Scenting",
+    url: mediaUrl("/videos/about-video-4.mp4"),
+    order: 4,
+  },
+  {
+    id: "about-video-5",
+    title: "Grand Stage Fragrance Preparation",
+    url: mediaUrl("/videos/about-video-5.mp4"),
+    order: 5,
+  },
+  {
+    id: "about-video-6",
+    title: "Live Event Fragrance Execution",
+    url: mediaUrl("/videos/about-video-6.mp4"),
+    order: 6,
+  },
+  {
+    id: "about-video-7",
+    title: "Outdoor Walkway Fragrance Diffusion",
+    url: mediaUrl("/videos/about-video-7.mp4"),
+    order: 7,
+  },
+  {
+    id: "about-video-8",
+    title: "Sacred Stage & Mandap Scenting",
+    url: mediaUrl("/videos/about-video-8.mp4"),
+    order: 8,
+  },
+  {
+    id: "about-video-9",
+    title: "Mobile Diffusion Team in Action",
+    url: mediaUrl("/videos/about-video-9.mp4"),
+    order: 9,
+  },
+];

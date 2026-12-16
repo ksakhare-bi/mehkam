@@ -12,6 +12,7 @@ import { EnquiryModel } from "@/models/Enquiry";
 import { FragranceModel } from "@/models/Fragrance";
 import { ServiceModel } from "@/models/Service";
 import { ExperienceModel } from "@/models/Experience";
+import { GalleryVideoModel } from "@/models/GalleryVideo";
 
 export const dynamic = "force-dynamic";
 
@@ -24,6 +25,7 @@ export default async function AdminOverviewPage() {
     fragrances: 0,
     services: 0,
     experiences: 0,
+    videos: 0,
   };
 
   if (conn) {
@@ -33,12 +35,14 @@ export default async function AdminOverviewPage() {
       fragrances,
       services,
       experiences,
+      videos,
     ] = await Promise.all([
       EnquiryModel.countDocuments(),
       EnquiryModel.countDocuments({ status: "new" }),
       FragranceModel.countDocuments(),
       ServiceModel.countDocuments(),
       ExperienceModel.countDocuments(),
+      GalleryVideoModel.countDocuments(),
     ]);
     counts = {
       enquiries,
@@ -46,6 +50,7 @@ export default async function AdminOverviewPage() {
       fragrances,
       services,
       experiences,
+      videos,
     };
   }
 
@@ -110,6 +115,22 @@ export default async function AdminOverviewPage() {
             </CardHeader>
             <CardContent className="pt-0 text-xs text-charcoal/70">
               Venue &amp; threshold scenting zones
+            </CardContent>
+          </Card>
+        </Link>
+
+        <Link href="/videos" className="block group">
+          <Card className="jharokha-card rounded-none h-full shadow-none">
+            <CardHeader className="pb-2">
+              <CardDescription className="eyebrow">
+                About Us Videos
+              </CardDescription>
+              <CardTitle className="font-display text-4xl text-royal">
+                {counts.videos}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="pt-0 text-xs text-charcoal/70">
+              Moments Scented by MEHKAM LUXE
             </CardContent>
           </Card>
         </Link>

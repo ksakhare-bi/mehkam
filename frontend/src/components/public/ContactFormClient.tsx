@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { CheckCircle2, MessageCircle, Send } from "lucide-react";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
@@ -37,6 +38,8 @@ export function ContactFormClient({
   whatsappNumber: string;
   initialService?: string;
 }) {
+  const searchParams = useSearchParams();
+  const queryService = searchParams.get("service") || "";
   const today = new Date().toISOString().split("T")[0];
 
   const [fullName, setFullName] = useState("");
@@ -45,8 +48,14 @@ export function ContactFormClient({
   const [eventDate, setEventDate] = useState("");
   const [eventLocation, setEventLocation] = useState("");
   const [serviceRequired, setServiceRequired] = useState(
-    initialService || SERVICE_OPTIONS[0]
+    initialService || queryService || SERVICE_OPTIONS[0]
   );
+
+  useEffect(() => {
+    if (queryService) {
+      setServiceRequired(queryService);
+    }
+  }, [queryService]);
   const [message, setMessage] = useState("");
   const [consent, setConsent] = useState(true);
   const [websiteHoneypot, setWebsiteHoneypot] = useState("");

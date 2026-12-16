@@ -1,3 +1,5 @@
+import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import { connectDB } from "./db";
 import {
   DEFAULT_SITE_CONTACT,
@@ -9,6 +11,7 @@ import {
 import { ServiceModel } from "@/models/Service";
 import { ExperienceModel } from "@/models/Experience";
 import { FragranceModel } from "@/models/Fragrance";
+import { GalleryVideoModel } from "@/models/GalleryVideo";
 import { SiteSettingsModel } from "@/models/SiteSettings";
 
 export interface ServiceItem {
@@ -45,6 +48,70 @@ export interface FragranceItem {
   imageUrl: string;
   isFeatured: boolean;
 }
+
+export interface GalleryVideoItem {
+  id: string;
+  title: string;
+  type: "video";
+  url: string;
+}
+
+export const DEFAULT_GALLERY_VIDEOS: GalleryVideoItem[] = [
+  {
+    id: "about-video-1",
+    title: "MEHKAM LUXE Celebration Setup",
+    type: "video",
+    url: mediaUrl("/videos/about-video-1.mp4"),
+  },
+  {
+    id: "about-video-2",
+    title: "Signature Venue Diffusion Engineering",
+    type: "video",
+    url: mediaUrl("/videos/about-video-2.mp4"),
+  },
+  {
+    id: "about-video-3",
+    title: "MEHKAM LUXE On-Site Fragrance Team",
+    type: "video",
+    url: mediaUrl("/videos/about-video-3.mp4"),
+  },
+  {
+    id: "about-video-4",
+    title: "Mandap & Courtyard Scenting",
+    type: "video",
+    url: mediaUrl("/videos/about-video-4.mp4"),
+  },
+  {
+    id: "about-video-5",
+    title: "Grand Stage Fragrance Preparation",
+    type: "video",
+    url: mediaUrl("/videos/about-video-5.mp4"),
+  },
+  {
+    id: "about-video-6",
+    title: "Live Event Fragrance Execution",
+    type: "video",
+    url: mediaUrl("/videos/about-video-6.mp4"),
+  },
+  {
+    id: "about-video-7",
+    title: "Outdoor Walkway Fragrance Diffusion",
+    type: "video",
+    url: mediaUrl("/videos/about-video-7.mp4"),
+  },
+  {
+    id: "about-video-8",
+    title: "Sacred Stage & Mandap Scenting",
+    type: "video",
+    url: mediaUrl("/videos/about-video-8.mp4"),
+  },
+  {
+    id: "about-video-9",
+    title: "Mobile Diffusion Team in Action",
+    type: "video",
+    url: mediaUrl("/videos/about-video-9.mp4"),
+  },
+];
 
 export const DEFAULT_SERVICES: ServiceItem[] = [
   {
@@ -342,55 +409,67 @@ export const DEFAULT_FRAGRANCES: FragranceItem[] = [
   },
 ];
 
-export async function getSiteContact(): Promise<SiteContactInfo> {
-  const conn = await connectDB();
-  if (!conn) return DEFAULT_SITE_CONTACT;
+const fetchSiteSettingsCached = unstable_cache(
+  async (): Promise<{ contact: SiteContactInfo; media: SiteMediaInfo }> => {
+    const conn = await connectDB();
+    if (!conn) {
+      return { contact: DEFAULT_SITE_CONTACT, media: DEFAULT_SITE_MEDIA };
+    }
 
-  try {
-    const doc = await SiteSettingsModel.findOne({ key: "primary" }).lean();
-    if (!doc) return DEFAULT_SITE_CONTACT;
-    return {
-      brandName: doc.brandName || DEFAULT_SITE_CONTACT.brandName,
-      tagline: doc.tagline || DEFAULT_SITE_CONTACT.tagline,
-      phone: doc.phone || DEFAULT_SITE_CONTACT.phone,
-      whatsappNumber: doc.whatsappNumber || DEFAULT_SITE_CONTACT.whatsappNumber,
-      email: doc.email || DEFAULT_SITE_CONTACT.email,
-      instagramHandle:
-        doc.instagramHandle || DEFAULT_SITE_CONTACT.instagramHandle,
-      instagramUrl: doc.instagramUrl || DEFAULT_SITE_CONTACT.instagramUrl,
-      businessAddress:
-        doc.businessAddress || DEFAULT_SITE_CONTACT.businessAddress,
-      serviceLocations:
-        doc.serviceLocations || DEFAULT_SITE_CONTACT.serviceLocations,
-    };
-  } catch {
-    return DEFAULT_SITE_CONTACT;
-  }
+    try {
+      const doc = await SiteSettingsModel.findOne({ key: "primary" }).lean();
+      if (!doc) {
+        return { contact: DEFAULT_SITE_CONTACT, media: DEFAULT_SITE_MEDIA };
+      }
+      return {
+        contact: {
+          brandName: doc.brandName || DEFAULT_SITE_CONTACT.brandName,
+          tagline: doc.tagline || DEFAULT_SITE_CONTACT.tagline,
+          phone: doc.phone || DEFAULT_SITE_CONTACT.phone,
+          whatsappNumber:
+            doc.whatsappNumber || DEFAULT_SITE_CONTACT.whatsappNumber,
+          email: doc.email || DEFAULT_SITE_CONTACT.email,
+          instagramHandle:
+            doc.instagramHandle || DEFAULT_SITE_CONTACT.instagramHandle,
+          instagramUrl: doc.instagramUrl || DEFAULT_SITE_CONTACT.instagramUrl,
+          businessAddress:
+            doc.businessAddress || DEFAULT_SITE_CONTACT.businessAddress,
+          serviceLocations:
+            doc.serviceLocations || DEFAULT_SITE_CONTACT.serviceLocations,
+        },
+        media: {
+          heroVideoUrl: doc.heroVideoUrl || DEFAULT_SITE_MEDIA.heroVideoUrl,
+          heroImageUrl: doc.heroImageUrl || DEFAULT_SITE_MEDIA.heroImageUrl,
+          essenceImageUrl:
+            doc.essenceImageUrl || DEFAULT_SITE_MEDIA.essenceImageUrl,
+          aboutHeroUrl: doc.aboutHeroUrl || DEFAULT_SITE_MEDIA.aboutHeroUrl,
+          servicesHeroUrl:
+            doc.servicesHeroUrl || DEFAULT_SITE_MEDIA.servicesHeroUrl,
+          experiencesHeroUrl:
+            doc.experiencesHeroUrl || DEFAULT_SITE_MEDIA.experiencesHeroUrl,
+          whyHeroUrl: doc.whyHeroUrl || DEFAULT_SITE_MEDIA.whyHeroUrl,
+          contactHeroUrl:
+            doc.contactHeroUrl || DEFAULT_SITE_MEDIA.contactHeroUrl,
+        },
+      };
+    } catch {
+      return { contact: DEFAULT_SITE_CONTACT, media: DEFAULT_SITE_MEDIA };
+    }
+  },
+  ["site-settings-primary"],
+  { revalidate: 60 }
+);
+
+const getSiteSettings = cache(() => fetchSiteSettingsCached());
+
+export async function getSiteContact(): Promise<SiteContactInfo> {
+  const { contact } = await getSiteSettings();
+  return contact;
 }
 
 export async function getSiteMedia(): Promise<SiteMediaInfo> {
-  const conn = await connectDB();
-  if (!conn) return DEFAULT_SITE_MEDIA;
-
-  try {
-    const doc = await SiteSettingsModel.findOne({ key: "primary" }).lean();
-    if (!doc) return DEFAULT_SITE_MEDIA;
-    return {
-      heroVideoUrl: doc.heroVideoUrl || DEFAULT_SITE_MEDIA.heroVideoUrl,
-      heroImageUrl: doc.heroImageUrl || DEFAULT_SITE_MEDIA.heroImageUrl,
-      essenceImageUrl:
-        doc.essenceImageUrl || DEFAULT_SITE_MEDIA.essenceImageUrl,
-      aboutHeroUrl: doc.aboutHeroUrl || DEFAULT_SITE_MEDIA.aboutHeroUrl,
-      servicesHeroUrl:
-        doc.servicesHeroUrl || DEFAULT_SITE_MEDIA.servicesHeroUrl,
-      experiencesHeroUrl:
-        doc.experiencesHeroUrl || DEFAULT_SITE_MEDIA.experiencesHeroUrl,
-      whyHeroUrl: doc.whyHeroUrl || DEFAULT_SITE_MEDIA.whyHeroUrl,
-      contactHeroUrl: doc.contactHeroUrl || DEFAULT_SITE_MEDIA.contactHeroUrl,
-    };
-  } catch {
-    return DEFAULT_SITE_MEDIA;
-  }
+  const { media } = await getSiteSettings();
+  return media;
 }
 
 export async function getServices(): Promise<ServiceItem[]> {
@@ -480,3 +559,29 @@ export async function getFragrances(): Promise<FragranceItem[]> {
     return DEFAULT_FRAGRANCES;
   }
 }
+
+const fetchGalleryVideosCached = unstable_cache(
+  async (): Promise<GalleryVideoItem[]> => {
+    const conn = await connectDB();
+    if (!conn) return DEFAULT_GALLERY_VIDEOS;
+
+    try {
+      const docs = await GalleryVideoModel.find({})
+        .sort({ order: 1, createdAt: 1 })
+        .lean();
+      if (!docs.length) return DEFAULT_GALLERY_VIDEOS;
+      return docs.map((d) => ({
+        id: String(d._id),
+        title: d.title,
+        type: "video" as const,
+        url: d.url,
+      }));
+    } catch {
+      return DEFAULT_GALLERY_VIDEOS;
+    }
+  },
+  ["gallery-videos"],
+  { revalidate: 60 }
+);
+
+export const getGalleryVideos = cache(() => fetchGalleryVideosCached());

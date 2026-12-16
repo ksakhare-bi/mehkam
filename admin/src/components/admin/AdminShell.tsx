@@ -8,6 +8,7 @@ import {
   Briefcase,
   Compass,
   ExternalLink,
+  Film,
   Flower2,
   LayoutDashboard,
   LogOut,
@@ -24,6 +25,7 @@ const ADMIN_NAV = [
   { href: "/fragrances", label: "Fragrances", Icon: Flower2 },
   { href: "/services", label: "Services", Icon: Briefcase },
   { href: "/experiences", label: "Experiences", Icon: Compass },
+  { href: "/videos", label: "Videos", Icon: Film },
   { href: "/settings", label: "Site Settings", Icon: Settings },
 ];
 
