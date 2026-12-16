@@ -20,7 +20,7 @@ const SMOKE_PALETTE: readonly (readonly [number, number, number])[] = [
   [255, 236, 216],
 ];
 
-const MAX_WISPS = 48;
+const MAX_WISPS = 44;
 
 function reducedMotion(): boolean {
   return (
@@ -30,10 +30,11 @@ function reducedMotion(): boolean {
 }
 
 /**
- * Ambient subtle smoke rising gently from the bottom edge of the viewport
- * on all public subpages (excluded on the home page `/`).
+ * Ambient subtle smoke rising gently from the bottom of its host section
+ * (e.g. PageHero and Footer on non-home pages). Automatically pauses when
+ * the host section is scrolled out of view.
  */
-export function PageBottomSmoke() {
+export function PageBottomSmoke({ className = "" }: { className?: string }) {
   const pathname = usePathname();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const enabled = pathname !== "/";
@@ -51,6 +52,7 @@ export function PageBottomSmoke() {
     let raf = 0;
     let last = performance.now();
     let carry = 0;
+    let inView = true;
     let wisps: SmokeWisp[] = [];
 
     const resize = () => {
@@ -84,7 +86,13 @@ export function PageBottomSmoke() {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
 
-      if (!document.hidden) {
+      if (!inView && wisps.length === 0) {
+        raf = 0;
+        ctx.clearRect(0, 0, width, height);
+        return;
+      }
+
+      if (inView && !document.hidden) {
         carry += 9 * dt;
         const n = Math.floor(carry);
         carry -= n;
@@ -124,14 +132,35 @@ export function PageBottomSmoke() {
       raf = requestAnimationFrame(frame);
     };
 
+    const startLoop = () => {
+      if (!raf) {
+        last = performance.now();
+        raf = requestAnimationFrame(frame);
+      }
+    };
+
     resize();
-    spawn(10);
-    raf = requestAnimationFrame(frame);
-    window.addEventListener("resize", resize);
+    spawn(8);
+    startLoop();
+
+    const ro = new ResizeObserver(resize);
+    ro.observe(canvas);
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        inView = Boolean(entry?.isIntersecting);
+        if (inView) {
+          startLoop();
+        }
+      },
+      { threshold: 0.01 }
+    );
+    io.observe(canvas);
 
     return () => {
-      window.removeEventListener("resize", resize);
-      cancelAnimationFrame(raf);
+      ro.disconnect();
+      io.disconnect();
+      if (raf) cancelAnimationFrame(raf);
     };
   }, [enabled]);
 
@@ -141,7 +170,7 @@ export function PageBottomSmoke() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-[25] h-44 sm:h-56 w-full"
+      className={`pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-[75%] min-h-[240px] w-full [mask-image:linear-gradient(to_top,black_0%,black_35%,transparent_100%)] ${className}`}
     />
   );
 }

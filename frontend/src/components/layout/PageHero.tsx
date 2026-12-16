@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { PageBottomSmoke } from "./PageBottomSmoke";
 
 interface PageHeroProps {
   eyebrow: string;
@@ -58,6 +59,7 @@ export function PageHero({
         className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/25"
         aria-hidden="true"
       />
+      <PageBottomSmoke />
       <div className="relative z-10 max-w-7xl w-full mx-auto px-6 pt-24 sm:pt-28 md:pt-36 pb-24 sm:pb-28 md:pb-32 text-left animate-rise">
         <p className="text-[11px] font-medium uppercase tracking-[0.32em] text-gold-light mb-5">
           {eyebrow}

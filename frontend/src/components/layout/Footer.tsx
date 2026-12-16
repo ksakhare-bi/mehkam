@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { InstagramIcon } from "./InstagramIcon";
+import { PageBottomSmoke } from "./PageBottomSmoke";
 import type { SiteContactInfo } from "@/lib/site-defaults";
 
 /**
@@ -9,8 +10,9 @@ import type { SiteContactInfo } from "@/lib/site-defaults";
  */
 export function Footer({ contact }: { contact: SiteContactInfo }) {
   return (
-    <footer className="bg-charcoal text-cream border-t border-gold/20">
-      <div className="max-w-7xl mx-auto px-6 py-12 md:py-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-12">
+    <footer className="relative overflow-hidden bg-charcoal text-cream border-t border-gold/20">
+      <PageBottomSmoke />
+      <div className="relative z-10 max-w-7xl mx-auto px-6 py-12 md:py-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-12">
         {/* Column 1: Brand */}
         <div className="lg:col-span-4 flex justify-center sm:justify-start">
           <div className="flex flex-col items-center text-center sm:items-start sm:text-left max-w-xs">
@@ -172,7 +174,7 @@ export function Footer({ contact }: { contact: SiteContactInfo }) {
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-cream/10 py-6 px-6">
+      <div className="relative z-10 border-t border-cream/10 py-6 px-6">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2.5 text-center md:text-left text-[10.5px] font-medium tracking-[0.16em] sm:tracking-[0.22em] text-cream/80 uppercase">
           <p>© {new Date().getFullYear()} {contact.brandName}</p>
           <p className="text-center md:text-right leading-relaxed">
