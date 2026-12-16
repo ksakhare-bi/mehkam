@@ -14,29 +14,22 @@ export function PreFooterCTA({
   href = "/contact-us",
 }: PreFooterCTAProps) {
   return (
-    <section className="relative overflow-hidden bg-charcoal text-cream py-20 md:py-24 px-6 border-t border-gold/25">
-      <div
-        className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-gold/10 blur-3xl"
-        aria-hidden="true"
-      />
-      <Reveal className="relative z-10 max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-8 rounded-2xl border border-gold/25 bg-white/[0.03] p-8 sm:p-12 backdrop-blur-sm">
+    <section className="bg-ivory/75 text-royal py-20 md:py-24 px-6 border-t border-royal/15">
+      <Reveal className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-8">
         <div className="max-w-2xl">
-          <p className="eyebrow-light">MEHKAM LUXE</p>
-          <h2 className="mt-3 font-display text-4xl md:text-5xl font-semibold text-cream leading-[1.06] tracking-[-0.015em]">
+          <p className="eyebrow">MEHKAM LUXE</p>
+          <h2 className="mt-3 font-display text-4xl md:text-5xl font-semibold text-royal leading-[1.06] tracking-[-0.015em]">
             {heading}
           </h2>
-          <p className="mt-3 text-sm text-ivory/80 font-normal leading-relaxed max-w-xl">
+          <p className="mt-3 text-sm text-charcoal/80 font-normal leading-relaxed max-w-xl">
             Share your venue, guest flow, and celebration dates, and our
             fragrance concierge will curate a bespoke scent plan within 24
             hours.
           </p>
         </div>
-        <Link
-          href={href}
-          className="group inline-flex items-center justify-center gap-3 shrink-0 self-start md:self-auto rounded-full bg-gold px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.22em] text-charcoal shadow-[0_14px_32px_-10px_rgba(201,158,72,0.55)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-cream hover:text-royal hover:shadow-[0_18px_38px_-10px_rgba(255,255,255,0.35)] active:scale-[0.98]"
-        >
+        <Link href={href} className="btn-royal shrink-0 self-start md:self-auto">
           <span>{buttonLabel}</span>
-          <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+          <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </Reveal>
     </section>

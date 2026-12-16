@@ -205,7 +205,7 @@ export default async function WhyChooseUsPage() {
               <Reveal
                 key={title}
                 delay={idx * 70}
-                className="group grid grid-cols-1 sm:grid-cols-12 overflow-hidden rounded-xl border border-royal/15 bg-cream shadow-[0_18px_45px_-28px_rgba(73,49,58,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/60"
+                className="group grid grid-cols-1 sm:grid-cols-12 overflow-hidden border border-royal/15 bg-cream shadow-[0_18px_45px_-28px_rgba(73,49,58,0.25)] transition-all duration-300 hover:border-gold/60"
               >
                 <div className="relative sm:col-span-5 min-h-[220px] sm:min-h-[250px] overflow-hidden bg-charcoal">
                   <HoverSwapImage
@@ -384,7 +384,7 @@ export default async function WhyChooseUsPage() {
               <Reveal
                 key={title}
                 delay={idx * 70}
-                className="group overflow-hidden rounded-xl border border-royal/15 bg-white/90 shadow-[0_14px_34px_-22px_rgba(73,49,58,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/70 hover:shadow-[0_22px_45px_-20px_rgba(107,39,55,0.25)]"
+                className="group overflow-hidden rounded-2xl border border-royal/15 bg-white/90 shadow-[0_14px_34px_-22px_rgba(73,49,58,0.22)] transition-all duration-300 hover:-translate-y-1 hover:border-gold/70 hover:shadow-[0_22px_45px_-20px_rgba(107,39,55,0.25)]"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-charcoal">
                   <HoverSwapImage

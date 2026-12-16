@@ -69,7 +69,7 @@ export function ClickBurstOverlay() {
     };
 
     const frame = (now: number) => {
-      const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
+      const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
 
       ctx.clearRect(0, 0, width, height);
@@ -78,9 +78,9 @@ export function ClickBurstOverlay() {
       for (const r of ripples) {
         r.age += dt;
         if (r.age >= r.life) continue;
-        const k = Math.max(0, Math.min(1, r.age / r.life));
+        const k = r.age / r.life;
         const ease = 1 - Math.pow(1 - k, 3);
-        const radius = Math.max(1, 6 + ease * r.maxRadius);
+        const radius = 6 + ease * r.maxRadius;
         const alpha = (1 - k) * 0.42;
 
         const grad = ctx.createRadialGradient(r.x, r.y, 0, r.x, r.y, radius);

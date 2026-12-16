@@ -79,8 +79,8 @@ export function HoverSwapImage({
 
   const hiddenTranslate =
     direction === "tr-bl"
-      ? "translate(4%, -4%) scale(1.03)"
-      : "translate(-4%, -4%) scale(1.03)";
+      ? "translate(6%, -6%) scale(1.08)"
+      : "translate(-6%, -6%) scale(1.08)";
 
   return (
     <span ref={anchorRef} className="absolute inset-0 block overflow-hidden">
@@ -89,7 +89,7 @@ export function HoverSwapImage({
         alt={alt}
         fill
         sizes={sizes}
-        className={`${className} transition-transform duration-[2000ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]`}
+        className={`${className} transition-transform duration-[2000ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105`}
       />
       <Image
         src={hoverSrc}
@@ -98,7 +98,7 @@ export function HoverSwapImage({
         sizes={sizes}
         style={{
           clipPath: swapped ? clipOpen : clipClosed,
-          transform: swapped ? "translate(0, 0) scale(1.03)" : hiddenTranslate,
+          transform: swapped ? "translate(0, 0) scale(1.05)" : hiddenTranslate,
         }}
         className={`${className} transition-[clip-path,transform,opacity] duration-[2000ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
           swapped ? "opacity-100" : "opacity-0"

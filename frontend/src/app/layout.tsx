@@ -125,12 +125,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-type="service"
       className={`${cormorant.variable} ${sans.variable} ${playfair.variable} h-full antialiased`}
     >
       <head>
-        <meta name="page-type" content="service" />
-        <meta name="site-kind" content="other" />
         <link
           rel="preconnect"
           href="https://res.cloudinary.com"

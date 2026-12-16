@@ -83,7 +83,7 @@ export function PageBottomSmoke({ className = "" }: { className?: string }) {
     };
 
     const frame = (now: number) => {
-      const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
+      const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
 
       if (!inView && wisps.length === 0) {
@@ -112,7 +112,7 @@ export function PageBottomSmoke({ className = "" }: { className?: string }) {
 
         const k = w.age / w.life;
         const s = w.size * (0.75 + k * 1.25);
-        const alpha = 0.07 * Math.sin(Math.PI * Math.min(1, k));
+        const alpha = 0.11 * Math.sin(Math.PI * Math.min(1, k));
         const [r, g, b] = SMOKE_PALETTE[w.tint]!;
 
         const grad = ctx.createRadialGradient(w.x, w.y, 0, w.x, w.y, s);
