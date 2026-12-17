@@ -49,12 +49,12 @@ export default async function FragranceExperiencesPage() {
                   className={`lg:col-span-5 ${idx % 2 === 1 ? "lg:order-2" : ""
                     }`}
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-ivory ring-1 ring-inset ring-royal/10">
+                  <div className="group relative aspect-[4/3] w-full overflow-hidden rounded bg-ivory ring-1 ring-inset ring-royal/10">
                     <Image
                       src={exp.imageUrl}
                       alt={exp.title}
                       fill
-                      className="object-cover"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 rounded"
                       sizes="(max-width: 1024px) 100vw, 40vw"
                     />
                     <div

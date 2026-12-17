@@ -131,12 +131,12 @@ export default async function OurServicesPage() {
                 className="scroll-mt-24 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center"
               >
                 <div className="lg:col-span-5">
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-ivory ring-1 ring-inset ring-royal/10">
+                  <div className="group relative aspect-[4/3] w-full overflow-hidden rounded bg-ivory ring-1 ring-inset ring-royal/10">
                     <Image
                       src={service.imageUrl}
                       alt={service.title}
                       fill
-                      className="object-cover"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 rounded"
                       sizes="(max-width: 1024px) 100vw, 40vw"
                     />
                     <div
@@ -201,7 +201,7 @@ export default async function OurServicesPage() {
               <Reveal
                 key={item.title}
                 delay={idx * 80}
-                className="group flex flex-col overflow-hidden rounded-xl bg-cream border border-royal/15 shadow-[0_18px_45px_-28px_rgba(73,49,58,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/60"
+                className="group flex flex-col overflow-hidden rounded bg-cream border border-royal/15 shadow-[0_18px_45px_-28px_rgba(73,49,58,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/60"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-charcoal">
                   <SprayImage
