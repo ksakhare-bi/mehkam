@@ -5,8 +5,7 @@ import { PageHero } from "@/components/layout/PageHero";
 import { PreFooterCTA } from "@/components/layout/PreFooterCTA";
 import { Reveal } from "@/components/layout/Reveal";
 import { BookingStepArt } from "@/components/public/BookingStepArt";
-import { CardSmokeOverlay } from "@/components/public/CardSmokeOverlay";
-import { HoverSwapImage } from "@/components/public/HoverSwapImage";
+import { SprayImage } from "@/components/public/SprayImage";
 import { HERO_MOBILE_IMAGES } from "@/lib/site-defaults";
 import { getServices, getSiteMedia } from "@/lib/content-service";
 import { buildPageMetadata } from "@/lib/seo";
@@ -205,17 +204,18 @@ export default async function OurServicesPage() {
                 className="group flex flex-col overflow-hidden rounded-xl bg-cream border border-royal/15 shadow-[0_18px_45px_-28px_rgba(73,49,58,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/60"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-charcoal">
-                  <HoverSwapImage
-                    src={item.imageUrl}
-                    hoverSrc={item.hoverImageUrl}
+                  <SprayImage
+                    images={[item.imageUrl, item.hoverImageUrl]}
                     alt={item.title}
-                    sizes="(max-width: 1024px) 100vw, 33vw"
+                    hoverOnly
+                    origin={[0, 0]}
+                    className="h-full w-full"
+                    imgClassName="transition-transform duration-[1200ms] group-hover:scale-105"
                   />
                   <div
                     className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent pointer-events-none"
                     aria-hidden="true"
                   />
-                  <CardSmokeOverlay />
                 </div>
 
                 <div className="flex flex-1 flex-col justify-between p-7">

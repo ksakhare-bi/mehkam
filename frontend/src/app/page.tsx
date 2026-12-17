@@ -5,10 +5,10 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { PreFooterCTA } from "@/components/layout/PreFooterCTA";
 import { FragranceCarousel } from "@/components/public/FragranceCarousel";
-import { CardMistOverlay } from "@/components/public/CardMistOverlay";
 import { CardSmokeOverlay } from "@/components/public/CardSmokeOverlay";
 import { HoverSwapImage } from "@/components/public/HoverSwapImage";
 import { MistStream } from "@/components/public/MistStream";
+import { SprayImage } from "@/components/public/SprayImage";
 import { Reveal } from "@/components/layout/Reveal";
 import { HeroBackgroundVideo } from "@/components/hero-background-video";
 import { mediaUrl } from "@/lib/site-defaults";
@@ -345,13 +345,15 @@ export default async function HomePage() {
               <Reveal key={item.title} delay={idx * 70}>
                 <Link href="/our-services" className="group block">
                   <div className="relative h-[240px] sm:h-[260px] w-full overflow-hidden rounded-xl bg-royal/20 ring-1 ring-inset ring-cream/10">
-                    <HoverSwapImage
-                      src={item.imageUrl}
-                      hoverSrc={item.hoverImageUrl}
+                    <SprayImage
+                      images={[item.imageUrl, item.hoverImageUrl]}
                       alt={item.title}
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      delay={idx * 900}
+                      origin={[0, 0]}
+                      className="h-full w-full"
+                      imgClassName="transition-transform duration-[1200ms] group-hover:scale-105"
                     />
-                    <CardMistOverlay />
+
                     <div
                       className="absolute inset-0 bg-gradient-to-t from-charcoal/40 via-transparent to-transparent pointer-events-none"
                       aria-hidden="true"
@@ -409,7 +411,15 @@ export default async function HomePage() {
                         alt={env.title}
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 40vw, 22vw"
                       />
-                      <CardSmokeOverlay />
+                      <MistStream
+                        onHoverOnly
+                        maxHoverMs={2000}
+                        origin={[0.5, 0.5]}
+                        angle={-Math.PI / 2}
+                        spread={Math.PI}
+                        power={0.35}
+                        className="z-10 opacity-50"
+                      />
                       <div
                         className="absolute inset-0 bg-gradient-to-t from-charcoal/40 via-transparent to-transparent pointer-events-none"
                         aria-hidden="true"

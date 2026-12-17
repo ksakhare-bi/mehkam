@@ -6,7 +6,7 @@ import { PublicShell } from "@/components/layout/PublicShell";
 import { PageHero } from "@/components/layout/PageHero";
 import { PreFooterCTA } from "@/components/layout/PreFooterCTA";
 import { Reveal } from "@/components/layout/Reveal";
-import { CardSmokeOverlay } from "@/components/public/CardSmokeOverlay";
+import { LivingSmoke } from "@/components/public/LivingSmoke";
 import { GallerySection } from "@/components/public/GallerySection";
 import { HoverSwapImage } from "@/components/public/HoverSwapImage";
 import { HERO_MOBILE_IMAGES } from "@/lib/site-defaults";
@@ -191,7 +191,9 @@ export default async function AboutUsPage() {
                   className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/10 pointer-events-none"
                   aria-hidden="true"
                 />
-                <CardSmokeOverlay />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-1/2 overflow-hidden opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+                  <LivingSmoke className="mx-auto h-full w-[35%]" />
+                </div>
                 <div className="absolute inset-x-0 bottom-0 z-20 p-6 text-left">
                   <h3 className="font-display text-xl sm:text-2xl font-semibold text-cream leading-snug">
                     {title}

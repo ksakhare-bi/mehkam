@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { CardSmokeOverlay } from "@/components/public/CardSmokeOverlay";
+import { LivingSmoke } from "@/components/public/LivingSmoke";
 import { HoverSwapImage } from "@/components/public/HoverSwapImage";
 import type { FragranceItem } from "@/lib/content-service";
 
@@ -131,7 +131,9 @@ export function FragranceCarousel({
                   } via-transparent to-transparent`}
                   aria-hidden="true"
                 />
-                <CardSmokeOverlay />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-1/2 overflow-hidden opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+                  <LivingSmoke className="mx-auto h-full w-[35%]" />
+                </div>
                 <p
                   className={`absolute bottom-3 left-3 right-3 ${
                     isHome ? "text-[10.5px]" : "text-[10px]"

@@ -18,8 +18,9 @@ import { PublicShell } from "@/components/layout/PublicShell";
 import { PageHero } from "@/components/layout/PageHero";
 import { PreFooterCTA } from "@/components/layout/PreFooterCTA";
 import { Reveal } from "@/components/layout/Reveal";
-import { CardSmokeOverlay } from "@/components/public/CardSmokeOverlay";
 import { HoverSwapImage } from "@/components/public/HoverSwapImage";
+import { MistStream } from "@/components/public/MistStream";
+import { SprayImage } from "@/components/public/SprayImage";
 import { HERO_MOBILE_IMAGES } from "@/lib/site-defaults";
 import { getSiteMedia } from "@/lib/content-service";
 import { buildPageMetadata } from "@/lib/seo";
@@ -218,7 +219,15 @@ export default async function WhyChooseUsPage() {
                     className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/20 pointer-events-none"
                     aria-hidden="true"
                   />
-                  <CardSmokeOverlay />
+                  <MistStream
+                    onHoverOnly
+                    maxHoverMs={2000}
+                    origin={[0.5, 0.5]}
+                    angle={-Math.PI / 2}
+                    spread={Math.PI}
+                    power={0.35}
+                    className="z-10 opacity-50"
+                  />
                 </div>
 
                 <div className="sm:col-span-7 p-7 sm:p-8 flex flex-col justify-center">
@@ -387,17 +396,18 @@ export default async function WhyChooseUsPage() {
                 className="group overflow-hidden rounded-xl border border-royal/15 bg-white/90 shadow-[0_14px_34px_-22px_rgba(73,49,58,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/70 hover:shadow-[0_22px_45px_-20px_rgba(107,39,55,0.25)]"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-charcoal">
-                  <HoverSwapImage
-                    src={imageUrl}
-                    hoverSrc={hoverImageUrl}
+                  <SprayImage
+                    images={[imageUrl, hoverImageUrl]}
                     alt={title}
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    delay={idx * 900}
+                    origin={[0, 0]}
+                    className="h-full w-full"
+                    imgClassName="transition-transform duration-[1200ms] group-hover:scale-105"
                   />
                   <div
                     className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent pointer-events-none"
                     aria-hidden="true"
                   />
-                  <CardSmokeOverlay />
                 </div>
 
                 <div className="p-6 sm:p-7">

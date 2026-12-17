@@ -180,6 +180,11 @@ export function MistStream({
   spread = 0.24,
   power = 1,
   delay = 0,
+  onHoverOnly = false,
+  maxHoverMs,
+  autoCycle = false,
+  cycleIntervalMs = 3000,
+  staggerMs = 0,
   imageSize,
   objectPosition = [0.5, 0.5],
   className = "",
@@ -189,6 +194,11 @@ export function MistStream({
   spread?: number;
   power?: number;
   delay?: number;
+  onHoverOnly?: boolean;
+  maxHoverMs?: number;
+  autoCycle?: boolean;
+  cycleIntervalMs?: number;
+  staggerMs?: number;
   imageSize?: [number, number];
   objectPosition?: [number, number];
   className?: string;
@@ -196,6 +206,7 @@ export function MistStream({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const engineRef = useRef<MistEngine | null>(null);
   const [visible, setVisible] = useState(false);
+  const [hovered, setHovered] = useState(false);
 
   useEffect(() => {
     const c = canvasRef.current;
@@ -209,16 +220,37 @@ export function MistStream({
       { threshold: 0.2 }
     );
     io.observe(c);
+
+    const cardEl = onHoverOnly
+      ? ((c.closest("a, [data-mist-card]") || c.parentElement) as HTMLElement | null)
+      : null;
+    const onEnter = () => setHovered(true);
+    const onLeave = () => setHovered(false);
+
+    if (cardEl) {
+      cardEl.addEventListener("mouseenter", onEnter);
+      cardEl.addEventListener("mouseleave", onLeave);
+      cardEl.addEventListener("focusin", onEnter);
+      cardEl.addEventListener("focusout", onLeave);
+    }
+
     return () => {
+      if (cardEl) {
+        cardEl.removeEventListener("mouseenter", onEnter);
+        cardEl.removeEventListener("mouseleave", onLeave);
+        cardEl.removeEventListener("focusin", onEnter);
+        cardEl.removeEventListener("focusout", onLeave);
+      }
       ro.disconnect();
       io.disconnect();
       engine.stop();
       engineRef.current = null;
     };
-  }, []);
+  }, [onHoverOnly]);
 
   useEffect(() => {
     if (!visible || reducedMotion()) return;
+    if (onHoverOnly && !autoCycle && !hovered) return;
     const puff = () => {
       const e = engineRef.current;
       if (!e || document.hidden) return;
@@ -245,6 +277,28 @@ export function MistStream({
         power,
       });
     };
+    if (hovered) {
+      puff();
+      const timer = window.setInterval(puff, 950);
+      const stopTimer = maxHoverMs
+        ? window.setTimeout(() => window.clearInterval(timer), maxHoverMs)
+        : 0;
+      return () => {
+        window.clearInterval(timer);
+        if (stopTimer) window.clearTimeout(stopTimer);
+      };
+    }
+    if (autoCycle) {
+      let timer = 0;
+      const first = window.setTimeout(() => {
+        puff();
+        timer = window.setInterval(puff, cycleIntervalMs);
+      }, 600 + staggerMs);
+      return () => {
+        window.clearTimeout(first);
+        window.clearInterval(timer);
+      };
+    }
     let timer = 0;
     const first = window.setTimeout(() => {
       puff();
@@ -254,7 +308,7 @@ export function MistStream({
       window.clearTimeout(first);
       window.clearInterval(timer);
     };
-  }, [visible, origin, angle, spread, power, delay, imageSize, objectPosition]);
+  }, [visible, hovered, onHoverOnly, maxHoverMs, autoCycle, cycleIntervalMs, staggerMs, origin, angle, spread, power, delay, imageSize, objectPosition]);
 
   return (
     <canvas
