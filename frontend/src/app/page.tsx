@@ -236,21 +236,23 @@ export default async function HomePage() {
       {/* Section 3: 50/50 Full-Bleed Split (The Essence of MEHKAM LUXE) */}
       <section className="grid grid-cols-1 lg:grid-cols-2 min-h-[640px]">
         <div className="relative min-h-[380px] lg:min-h-[540px] bg-ivory overflow-hidden">
-          <Image
-            src={mediaUrl("/images/about-fragrance-craft.jpg")}
-            alt="Fragrance being misted over a floral décor with roses and golden lanterns"
-            fill
-            className="object-cover object-right"
-            sizes="(max-width: 1024px) 100vw, 50vw"
-          />
-          <MistStream
-            origin={[0.785, 0.365]}
-            imageSize={[949, 516]}
-            objectPosition={[1, 0.5]}
-            angle={-2.72}
-            spread={0.22}
-            power={0.9}
-          />
+          <div className="absolute inset-0 scale-[1.06] origin-right">
+            <Image
+              src={mediaUrl("/images/about-fragrance-craft.jpg")}
+              alt="Fragrance being misted over a floral décor with roses and golden lanterns"
+              fill
+              className="object-cover object-right"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+            />
+            <MistStream
+              origin={[0.785, 0.365]}
+              imageSize={[949, 516]}
+              objectPosition={[1, 0.5]}
+              angle={-2.72}
+              spread={0.22}
+              power={0.9}
+            />
+          </div>
           <div
             className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none"
             aria-hidden="true"
