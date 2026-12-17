@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { Loader2, Pencil, Trash2 } from "lucide-react";
+import { Loader2, Pencil, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { CloudinaryUploadButton } from "@/components/admin/CloudinaryUploadButton";
@@ -18,6 +18,14 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
 
 const MAX_SHORT_DESC = 140;
@@ -44,6 +52,7 @@ export default function AdminServicesPage() {
   const [highlights, setHighlights] = useState("");
   const [imageUrl, setImageUrl] = useState("");
   const [saving, setSaving] = useState(false);
+  const [addOpen, setAddOpen] = useState(false);
 
   const [editing, setEditing] = useState<ServiceRow | null>(null);
   const [editHighlights, setEditHighlights] = useState("");
@@ -96,6 +105,7 @@ export default function AdminServicesPage() {
       setFullDescription("");
       setHighlights("");
       setImageUrl("");
+      setAddOpen(false);
       toast.success("Service added");
     } finally {
       setSaving(false);
@@ -168,214 +178,221 @@ export default function AdminServicesPage() {
 
   return (
     <AdminShell title="Services Management">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <Card className="lg:col-span-5 jharokha-card rounded-none h-fit shadow-none lg:sticky lg:top-0">
-          <CardHeader className="pb-2 pt-5">
-            <CardTitle className="font-display text-xl text-royal">
-              Add Service
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="pb-5">
-            <form onSubmit={handleCreate} className="space-y-3">
-              <div className="space-y-2">
-                <Label className="text-[11px] uppercase tracking-[0.16em]">
-                  Label
-                </Label>
-                <Input
-                  value={numberLabel}
-                  onChange={(e) => setNumberLabel(e.target.value)}
-                  className="rounded-none bg-white"
-                />
-              </div>
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-xs text-muted-foreground tabular-nums">
+          {items.length > 0
+            ? `${items.length} service${items.length === 1 ? "" : "s"}`
+            : "0 services"}
+        </p>
+        <Button type="button" onClick={() => setAddOpen(true)}>
+          <Plus className="h-4 w-4 mr-1.5" />
+          Add Service
+        </Button>
+      </div>
 
-              <div className="space-y-2">
-                <Label className="text-[11px] uppercase tracking-[0.16em]">
-                  Service Title *
-                </Label>
-                <Input
-                  required
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  placeholder="e.g., Destination Weddings"
-                  className="rounded-none bg-white"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <Label className="text-[11px] uppercase tracking-[0.16em]">
-                    Short Description *
-                  </Label>
-                  <span
-                    className={`text-[11px] tabular-nums ${
-                      shortDescription.length >= MAX_SHORT_DESC
-                        ? "text-red-700 font-medium"
-                        : "text-charcoal/60"
-                    }`}
-                  >
-                    {shortDescription.length} / {MAX_SHORT_DESC}
-                  </span>
-                </div>
-                <Textarea
-                  required
-                  rows={2}
-                  maxLength={MAX_SHORT_DESC}
-                  value={shortDescription}
-                  onChange={(e) =>
-                    setShortDescription(e.target.value.slice(0, MAX_SHORT_DESC))
-                  }
-                  className="rounded-none bg-white"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <Label className="text-[11px] uppercase tracking-[0.16em]">
-                    Full Description (shown on Services page)
-                  </Label>
-                  <span
-                    className={`text-[11px] tabular-nums ${
-                      fullDescription.length >= MAX_FULL_DESC
-                        ? "text-red-700 font-medium"
-                        : "text-charcoal/60"
-                    }`}
-                  >
-                    {fullDescription.length} / {MAX_FULL_DESC}
-                  </span>
-                </div>
-                <Textarea
-                  rows={2}
-                  maxLength={MAX_FULL_DESC}
-                  value={fullDescription}
-                  onChange={(e) =>
-                    setFullDescription(e.target.value.slice(0, MAX_FULL_DESC))
-                  }
-                  className="rounded-none bg-white"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label className="text-[11px] uppercase tracking-[0.16em]">
-                  Included Highlights (comma separated)
-                </Label>
-                <Input
-                  value={highlights}
-                  onChange={(e) => setHighlights(e.target.value)}
-                  placeholder="Mandap Scenting, Welcome Foyers"
-                  className="rounded-none bg-white"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label className="text-[11px] uppercase tracking-[0.16em]">
-                  Image (Cloudinary or URL) *
-                </Label>
-                <CloudinaryUploadButton
-                  folder="mehkam-luxe/services"
-                  accept="image/*"
-                  onUploaded={(res) => setImageUrl(res.url)}
-                />
-                <Input
-                  required
-                  value={imageUrl}
-                  onChange={(e) => setImageUrl(e.target.value)}
-                  placeholder="https://res.cloudinary.com/..."
-                  className="rounded-none bg-white mt-2"
-                />
-              </div>
-
-              <Button
-                type="submit"
-                disabled={saving}
-                className="btn-royal w-full h-auto disabled:opacity-60"
-              >
-                {saving ? "Saving..." : "Add Service"}
-              </Button>
-            </form>
-          </CardContent>
-        </Card>
-
-        <div className="lg:col-span-7 space-y-4">
+      <div className="space-y-4">
           {loading ? (
-            <div className="jharokha-card p-10 flex items-center justify-center gap-3 text-xs uppercase tracking-[0.18em] text-royal/80">
-              <Loader2 className="h-4 w-4 animate-spin text-gold-text" />
+            <div className="rounded-lg border bg-card text-card-foreground shadow-xs p-10 flex items-center justify-center gap-3 text-xs text-foreground">
+              <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
               <span>Loading services...</span>
             </div>
           ) : (
-            items.map((item) => (
-            <Card
-              key={item.id}
-              className="jharokha-card rounded-none shadow-none"
-            >
-              <CardContent className="p-5 flex items-start justify-between gap-4">
-                <div className="flex items-start gap-4 min-w-0">
-                  {item.imageUrl ? (
-                    <div className="relative h-24 w-28 shrink-0 overflow-hidden bg-charcoal/10 border border-gold/30">
-                      <Image
-                        src={item.imageUrl}
-                        alt={item.title}
-                        fill
-                        className="object-cover"
-                        sizes="112px"
-                      />
-                    </div>
-                  ) : null}
-                  <div className="min-w-0">
-                    <Badge
-                      variant="outline"
-                      className="rounded-none text-[10px] uppercase tracking-[0.16em] border-gold/50 text-gold-text"
-                    >
-                      {item.numberLabel}
-                    </Badge>
-                    <h3 className="mt-1 font-display text-2xl text-royal">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1 text-xs text-charcoal/80 leading-relaxed line-clamp-2">
-                      {item.fullDescription || item.shortDescription}
-                    </p>
-                    {item.highlights && item.highlights.length > 0 ? (
-                      <div className="mt-2.5 flex flex-wrap gap-1.5">
-                        {item.highlights.map((h) => (
-                          <Badge
-                            key={h}
-                            variant="outline"
-                            className="rounded-none text-[10px] border-gold/35 text-charcoal/80"
+            <div className="rounded-lg border bg-card text-card-foreground shadow-xs overflow-hidden">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead className="w-16">Image</TableHead>
+                    <TableHead className="w-20">Label</TableHead>
+                    <TableHead>Title</TableHead>
+                    <TableHead>Description</TableHead>
+                    <TableHead className="w-24 text-right">Actions</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {items.map((item) => (
+                    <TableRow key={item.id}>
+                      <TableCell>
+                        {item.imageUrl ? (
+                          <div className="relative h-12 w-16 overflow-hidden bg-muted rounded border border-border">
+                            <Image
+                              src={item.imageUrl}
+                              alt={item.title}
+                              fill
+                              className="object-cover"
+                              sizes="64px"
+                            />
+                          </div>
+                        ) : (
+                          <div className="h-12 w-16 rounded border border-border bg-muted" />
+                        )}
+                      </TableCell>
+                      <TableCell>
+                        <Badge
+                          variant="outline"
+                          className="text-[10px] border-border text-muted-foreground"
+                        >
+                          {item.numberLabel}
+                        </Badge>
+                      </TableCell>
+                      <TableCell className="font-medium text-foreground">
+                        {item.title}
+                      </TableCell>
+                      <TableCell className="max-w-xs">
+                        <p className="text-xs text-muted-foreground line-clamp-2">
+                          {item.fullDescription || item.shortDescription}
+                        </p>
+                      </TableCell>
+                      <TableCell className="text-right">
+                        <div className="inline-flex items-center justify-end gap-1">
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => openEdit(item)}
+                            aria-label="Edit service"
+                            className="text-foreground hover:bg-muted"
                           >
-                            ◆ {h}
-                          </Badge>
-                        ))}
-                      </div>
-                    ) : null}
-                  </div>
-                </div>
-                <div className="inline-flex items-center gap-1 shrink-0">
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => openEdit(item)}
-                    aria-label="Edit service"
-                    className="text-royal hover:bg-ivory/60"
-                  >
-                    <Pencil className="h-4 w-4" />
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => setDeleteTarget(item)}
-                    aria-label="Delete service"
-                    className="text-red-700 hover:bg-red-50 hover:text-red-800"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          ))
+                            <Pencil className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => setDeleteTarget(item)}
+                            aria-label="Delete service"
+                            className="text-red-700 hover:bg-red-50 hover:text-red-800"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
           )}
-        </div>
       </div>
+
+      <Dialog open={addOpen} onOpenChange={setAddOpen}>
+        <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="font-semibold text-2xl text-foreground">
+              Add Service
+            </DialogTitle>
+          </DialogHeader>
+          <form onSubmit={handleCreate} className="space-y-3">
+            <div className="space-y-2">
+              <Label>Label</Label>
+              <Input
+                value={numberLabel}
+                onChange={(e) => setNumberLabel(e.target.value)}
+                className=" bg-white"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label>Service Title *</Label>
+              <Input
+                required
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder="e.g., Destination Weddings"
+                className=" bg-white"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <Label>Short Description *</Label>
+                <span
+                  className={`text-[11px] tabular-nums ${
+                    shortDescription.length >= MAX_SHORT_DESC
+                      ? "text-red-700 font-medium"
+                      : "text-muted-foreground"
+                  }`}
+                >
+                  {shortDescription.length} / {MAX_SHORT_DESC}
+                </span>
+              </div>
+              <Textarea
+                required
+                rows={2}
+                maxLength={MAX_SHORT_DESC}
+                value={shortDescription}
+                onChange={(e) =>
+                  setShortDescription(e.target.value.slice(0, MAX_SHORT_DESC))
+                }
+                className=" bg-white"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <Label>Full Description (shown on Services page)</Label>
+                <span
+                  className={`text-[11px] tabular-nums ${
+                    fullDescription.length >= MAX_FULL_DESC
+                      ? "text-red-700 font-medium"
+                      : "text-muted-foreground"
+                  }`}
+                >
+                  {fullDescription.length} / {MAX_FULL_DESC}
+                </span>
+              </div>
+              <Textarea
+                rows={2}
+                maxLength={MAX_FULL_DESC}
+                value={fullDescription}
+                onChange={(e) =>
+                  setFullDescription(e.target.value.slice(0, MAX_FULL_DESC))
+                }
+                className=" bg-white"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label>Included Highlights (comma separated)</Label>
+              <Input
+                value={highlights}
+                onChange={(e) => setHighlights(e.target.value)}
+                placeholder="Mandap Scenting, Welcome Foyers"
+                className=" bg-white"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label>Image (Cloudinary or URL) *</Label>
+              <CloudinaryUploadButton
+                folder="mehkam-luxe/services"
+                accept="image/*"
+                onUploaded={(res) => setImageUrl(res.url)}
+              />
+              <Input
+                required
+                value={imageUrl}
+                onChange={(e) => setImageUrl(e.target.value)}
+                placeholder="https://res.cloudinary.com/..."
+                className=" bg-white mt-2"
+              />
+            </div>
+
+            <div className="flex justify-end gap-3 pt-2">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setAddOpen(false)}
+                className=" border-royal/30"
+              >
+                Cancel
+              </Button>
+              <Button type="submit" disabled={saving}>
+                {saving ? "Saving..." : "Add Service"}
+              </Button>
+            </div>
+          </form>
+        </DialogContent>
+      </Dialog>
 
       {/* Edit Service Dialog */}
       <Dialog
@@ -384,18 +401,18 @@ export default function AdminServicesPage() {
           if (!open) setEditing(null);
         }}
       >
-        <DialogContent className="bg-cream border border-gold/50 rounded-none sm:max-w-2xl max-h-[85vh] overflow-y-auto">
+        <DialogContent className="sm:sm:max-w-2xl max-h-[85vh] overflow-y-auto">
           {editing ? (
             <>
               <DialogHeader>
-                <DialogTitle className="font-display text-2xl text-royal">
+                <DialogTitle className="font-semibold text-2xl text-foreground">
                   Edit Service
                 </DialogTitle>
               </DialogHeader>
               <form onSubmit={handleUpdate} className="space-y-4 mt-2">
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1.5">
-                    <Label className="text-[11px] uppercase tracking-[0.16em]">
+                    <Label>
                       Label
                     </Label>
                     <Input
@@ -403,11 +420,11 @@ export default function AdminServicesPage() {
                       onChange={(e) =>
                         setEditing({ ...editing, numberLabel: e.target.value })
                       }
-                      className="rounded-none bg-white"
+                      className=" bg-white"
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <Label className="text-[11px] uppercase tracking-[0.16em]">
+                    <Label>
                       Display Order
                     </Label>
                     <Input
@@ -424,13 +441,13 @@ export default function AdminServicesPage() {
                               : Number(e.target.value),
                         })
                       }
-                      className="rounded-none bg-white"
+                      className=" bg-white"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label className="text-[11px] uppercase tracking-[0.16em]">
+                  <Label>
                     Service Title *
                   </Label>
                   <Input
@@ -439,20 +456,20 @@ export default function AdminServicesPage() {
                     onChange={(e) =>
                       setEditing({ ...editing, title: e.target.value })
                     }
-                    className="rounded-none bg-white"
+                    className=" bg-white"
                   />
                 </div>
 
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
-                    <Label className="text-[11px] uppercase tracking-[0.16em]">
+                    <Label>
                       Short Description *
                     </Label>
                     <span
                       className={`text-[11px] tabular-nums ${
                         editing.shortDescription.length >= MAX_SHORT_DESC
                           ? "text-red-700 font-medium"
-                          : "text-charcoal/60"
+                          : "text-muted-foreground"
                       }`}
                     >
                       {editing.shortDescription.length} / {MAX_SHORT_DESC}
@@ -472,20 +489,20 @@ export default function AdminServicesPage() {
                         ),
                       })
                     }
-                    className="rounded-none bg-white"
+                    className=" bg-white"
                   />
                 </div>
 
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
-                    <Label className="text-[11px] uppercase tracking-[0.16em]">
+                    <Label>
                       Full Description
                     </Label>
                     <span
                       className={`text-[11px] tabular-nums ${
                         (editing.fullDescription || "").length >= MAX_FULL_DESC
                           ? "text-red-700 font-medium"
-                          : "text-charcoal/60"
+                          : "text-muted-foreground"
                       }`}
                     >
                       {(editing.fullDescription || "").length} / {MAX_FULL_DESC}
@@ -501,23 +518,23 @@ export default function AdminServicesPage() {
                         fullDescription: e.target.value.slice(0, MAX_FULL_DESC),
                       })
                     }
-                    className="rounded-none bg-white"
+                    className=" bg-white"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label className="text-[11px] uppercase tracking-[0.16em]">
+                  <Label>
                     Highlights (comma separated)
                   </Label>
                   <Input
                     value={editHighlights}
                     onChange={(e) => setEditHighlights(e.target.value)}
-                    className="rounded-none bg-white"
+                    className=" bg-white"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label className="text-[11px] uppercase tracking-[0.16em]">
+                  <Label>
                     Image URL
                   </Label>
                   <CloudinaryUploadButton
@@ -532,14 +549,14 @@ export default function AdminServicesPage() {
                     onChange={(e) =>
                       setEditing({ ...editing, imageUrl: e.target.value })
                     }
-                    className="rounded-none bg-white mt-2"
+                    className=" bg-white mt-2"
                   />
                 </div>
 
                 <Button
                   type="submit"
                   disabled={updating}
-                  className="btn-royal w-full h-auto disabled:opacity-60"
+                  className="w-full"
                 >
                   {updating ? "Updating..." : "Save Changes"}
                 </Button>

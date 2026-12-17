@@ -129,6 +129,17 @@ export default function RootLayout({
       className={`${cormorant.variable} ${sans.variable} ${playfair.variable} h-full antialiased`}
     >
       <head>
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-M2TVNJSV"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`,
+          }}
+        />
         <meta name="page-type" content="service" />
         <meta name="site-kind" content="other" />
         <link

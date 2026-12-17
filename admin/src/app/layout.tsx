@@ -1,42 +1,27 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
-import { Cormorant_Garamond, Plus_Jakarta_Sans, Playfair_Display } from "next/font/google";
+import { Inter } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import { NavigationLoader } from "@/components/admin/NavigationLoader";
+import { ClickBurstOverlay } from "@/components/admin/ClickBurstOverlay";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
+const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
-
-const sans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-montserrat",
-  display: "swap",
-});
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
-  variable: "--font-playfair",
+  variable: "--font-inter",
   display: "swap",
 });
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#49313A",
+  themeColor: "#0f172a",
 };
 
 export const metadata: Metadata = {
   title: {
-    default: "MEHKAM LUXE — Admin CMS",
+    default: "MEHKAM LUXE — Admin CRM",
     template: "%s | MEHKAM LUXE Admin",
   },
   description:
@@ -51,15 +36,13 @@ export default function AdminRootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${cormorant.variable} ${sans.variable} ${playfair.variable} h-full antialiased`}
-    >
-      <body className="min-h-full bg-cream text-charcoal selection:bg-gold/30 selection:text-charcoal">
+    <html lang="en" className={`${inter.variable} h-full antialiased`}>
+      <body className="min-h-full bg-slate-50 text-slate-900 selection:bg-slate-200 selection:text-slate-900">
         <Suspense fallback={null}>
           <NavigationLoader />
         </Suspense>
         {children}
+        <ClickBurstOverlay />
         <Toaster position="top-right" richColors />
       </body>
     </html>

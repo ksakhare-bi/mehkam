@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { UploadCloud } from "lucide-react";
 import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
 
 interface UploadResult {
   url: string;
@@ -88,15 +89,16 @@ export function CloudinaryUploadButton({
         onChange={handleFileChange}
         className="hidden"
       />
-      <button
+      <Button
         type="button"
+        variant="outline"
         disabled={uploading}
         onClick={() => inputRef.current?.click()}
-        className="btn-dark-outline !py-2.5 !px-4 disabled:opacity-60"
+        className="gap-2"
       >
         <UploadCloud className="h-4 w-4" />
         <span>{uploading ? "Uploading..." : label}</span>
-      </button>
+      </Button>
     </div>
   );
 }

@@ -374,3 +374,130 @@ export const DEFAULT_GALLERY_VIDEOS = [
     order: 9,
   },
 ];
+
+
+export type SeoPageKey =
+  | "home"
+  | "services"
+  | "about"
+  | "experiences"
+  | "why"
+  | "contact";
+
+export interface SeoPageItem {
+  pageKey: SeoPageKey;
+  pageName: string;
+  path: string;
+  title: string;
+  description: string;
+  ogTitle: string;
+  ogDescription: string;
+  ogImage: string;
+  keywords: string[];
+}
+
+export const DEFAULT_SEO_PAGES: SeoPageItem[] = [
+  {
+    pageKey: "home",
+    pageName: "Home",
+    path: "/",
+    title: "MEHKAM LUXE — Where Royal Traditions Meet the Art of Fragrance",
+    description:
+      "Bespoke ambient scenting & luxury event fragrance experiences for royal weddings, corporate summits, festive galas, and private soirées across India.",
+    ogTitle: "MEHKAM LUXE — Bespoke Event Fragrance Experiences",
+    ogDescription:
+      "Transform celebrations and venues with curated botanical fragrances and discreet ambient diffusion across India.",
+    ogImage: "/images/home-hero.png",
+    keywords: [
+      "MEHKAM LUXE",
+      "wedding fragrance India",
+      "event scenting",
+      "luxury ambient fragrance",
+    ],
+  },
+  {
+    pageKey: "services",
+    pageName: "Our Services",
+    path: "/our-services",
+    title: "Our Services | MEHKAM LUXE",
+    description:
+      "Explore bespoke ambient scenting services for weddings, corporate events, festivals, and private celebrations across India.",
+    ogTitle: "Our Services | MEHKAM LUXE",
+    ogDescription:
+      "Tailored event fragrance experiences for weddings, corporate gatherings, festivals, and private soirées.",
+    ogImage: "/images/hero-our-services.jpg",
+    keywords: [
+      "wedding scenting service",
+      "corporate event fragrance",
+      "event diffusion India",
+    ],
+  },
+  {
+    pageKey: "about",
+    pageName: "About Us",
+    path: "/about-us",
+    title: "About Us | MEHKAM LUXE",
+    description:
+      "The Story Behind MEHKAM LUXE, transforming celebrations and special occasions through bespoke ambient fragrance.",
+    ogTitle: "About Us | MEHKAM LUXE",
+    ogDescription:
+      "0% alcohol, 100% pure essential oils, and Ayurvedic botanical integrity crafted for unforgettable celebrations.",
+    ogImage: "/images/hero-about-us.jpg",
+    keywords: [
+      "about MEHKAM LUXE",
+      "natural event perfumery",
+      "botanical event scenting",
+    ],
+  },
+  {
+    pageKey: "experiences",
+    pageName: "Fragrance Experiences",
+    path: "/fragrance-experiences",
+    title: "Fragrance Experiences | MEHKAM LUXE",
+    description:
+      "From grand wedding entrances to intimate dinners, each space receives a fragrance tailored to its mood.",
+    ogTitle: "Fragrance Experiences | MEHKAM LUXE",
+    ogDescription:
+      "Curated scent environments and five signature olfactory families balanced for decor and airflow.",
+    ogImage: "/images/hero-fragrance-experiences.jpg",
+    keywords: [
+      "olfactory experiences",
+      "fragrance collections",
+      "mandap fragrance",
+    ],
+  },
+  {
+    pageKey: "why",
+    pageName: "Why Choose Us",
+    path: "/why-choose-us",
+    title: "Why Choose Us | MEHKAM LUXE",
+    description:
+      "Discover why planners and hosts trust MEHKAM LUXE for non-staining, IFRA-compliant, whisper-quiet event scenting.",
+    ogTitle: "Why Choose Us | MEHKAM LUXE",
+    ogDescription:
+      "Electric motorized spraying technology, 4-5 hour aroma longevity, and zero-residue botanical formulations.",
+    ogImage: "/images/hero-why-choose-us.jpg",
+    keywords: [
+      "why MEHKAM LUXE",
+      "safe event fragrance",
+      "non-staining scenting",
+    ],
+  },
+  {
+    pageKey: "contact",
+    pageName: "Contact Us",
+    path: "/contact-us",
+    title: "Contact Us | MEHKAM LUXE",
+    description:
+      "Book a bespoke fragrance consultation for your wedding, corporate event, or private celebration in Indore and across India.",
+    ogTitle: "Contact Us | MEHKAM LUXE",
+    ogDescription:
+      "Connect with MEHKAM LUXE to plan your bespoke celebration fragrance experience.",
+    ogImage: "/images/hero-contact-us.jpg",
+    keywords: [
+      "contact MEHKAM LUXE",
+      "book event fragrance",
+      "Indore event scenting",
+    ],
+  },
+];

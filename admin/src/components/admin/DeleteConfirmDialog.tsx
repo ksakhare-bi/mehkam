@@ -35,15 +35,13 @@ export function DeleteConfirmDialog({
         if (!loading) onOpenChange(nextOpen);
       }}
     >
-      <DialogContent className="bg-cream border border-gold/50 rounded-none sm:max-w-md">
+      <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle className="font-display text-2xl text-royal">
-            {title}
-          </DialogTitle>
-          <DialogDescription className="text-xs text-charcoal/80 leading-relaxed">
+          <DialogTitle>{title}</DialogTitle>
+          <DialogDescription>
             Are you sure you want to delete{" "}
             {itemName ? (
-              <span className="font-medium text-royal">“{itemName}”</span>
+              <span className="font-medium text-foreground">“{itemName}”</span>
             ) : (
               "this item"
             )}
@@ -56,7 +54,6 @@ export function DeleteConfirmDialog({
             variant="outline"
             disabled={loading}
             onClick={() => onOpenChange(false)}
-            className="rounded-none border-gold/45 text-xs"
           >
             Cancel
           </Button>

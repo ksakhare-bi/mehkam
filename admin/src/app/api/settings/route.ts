@@ -3,6 +3,26 @@ import { connectDB } from "@/lib/db";
 import { SiteSettingsModel } from "@/models/SiteSettings";
 import { DEFAULT_SITE_CONTACT } from "@/lib/defaults";
 
+const ALLOWED_FIELDS = [
+  "brandName",
+  "tagline",
+  "phone",
+  "whatsappNumber",
+  "email",
+  "instagramHandle",
+  "instagramUrl",
+  "businessAddress",
+  "serviceLocations",
+  "heroVideoUrl",
+  "heroImageUrl",
+  "essenceImageUrl",
+  "aboutHeroUrl",
+  "servicesHeroUrl",
+  "experiencesHeroUrl",
+  "whyHeroUrl",
+  "contactHeroUrl",
+] as const;
+
 export async function GET() {
   const conn = await connectDB();
   if (!conn) {
@@ -26,29 +46,17 @@ export async function PUT(request: Request) {
       { status: 503 }
     );
   }
-  const body = await request.json();
+  const body = (await request.json()) as Record<string, unknown>;
+  const patch: Record<string, unknown> = { key: "primary" };
+  for (const field of ALLOWED_FIELDS) {
+    if (body[field] !== undefined) {
+      patch[field] = body[field] ?? "";
+    }
+  }
+
   const updated = await SiteSettingsModel.findOneAndUpdate(
     { key: "primary" },
-    {
-      key: "primary",
-      brandName: body.brandName,
-      tagline: body.tagline,
-      phone: body.phone,
-      whatsappNumber: body.whatsappNumber,
-      email: body.email,
-      instagramHandle: body.instagramHandle,
-      instagramUrl: body.instagramUrl,
-      businessAddress: body.businessAddress,
-      serviceLocations: body.serviceLocations,
-      heroVideoUrl: body.heroVideoUrl || "",
-      heroImageUrl: body.heroImageUrl || "",
-      essenceImageUrl: body.essenceImageUrl || "",
-      aboutHeroUrl: body.aboutHeroUrl || "",
-      servicesHeroUrl: body.servicesHeroUrl || "",
-      experiencesHeroUrl: body.experiencesHeroUrl || "",
-      whyHeroUrl: body.whyHeroUrl || "",
-      contactHeroUrl: body.contactHeroUrl || "",
-    },
+    { $set: patch },
     { upsert: true, new: true }
   ).lean();
   return NextResponse.json({ settings: updated });

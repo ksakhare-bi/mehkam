@@ -33,9 +33,9 @@ export function PreFooterCTA({
         </div>
         <Link
           href={href}
-          className="group inline-flex items-center justify-center gap-3 shrink-0 self-start md:self-auto rounded-full bg-gold px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.22em] text-charcoal shadow-[0_14px_32px_-10px_rgba(201,158,72,0.55)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-cream hover:text-royal hover:shadow-[0_18px_38px_-10px_rgba(255,255,255,0.35)] active:scale-[0.98]"
+          className="group inline-flex items-center justify-center gap-3 shrink-0 self-start md:self-auto rounded-full bg-gray-100 px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.22em] text-black shadow-[0_14px_32px_-10px_rgba(255,255,255,0.05)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-cream hover:text-royal hover:shadow-[0_18px_38px_-10px_rgba(255,255,255,0.5)] active:scale-[0.98]"
         >
-          <span>{buttonLabel}</span>
+          <span className="font-bold">{buttonLabel}</span>
           <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
         </Link>
       </Reveal>

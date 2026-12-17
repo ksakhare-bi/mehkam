@@ -1,13 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Film, Loader2, Pencil, Trash2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, Film, Loader2, Pencil, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { CloudinaryUploadButton } from "@/components/admin/CloudinaryUploadButton";
 import { DeleteConfirmDialog } from "@/components/admin/DeleteConfirmDialog";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Dialog,
   DialogContent,
@@ -16,6 +15,14 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 
 interface VideoRow {
   id: string;
@@ -24,13 +31,18 @@ interface VideoRow {
   order?: number;
 }
 
+const PAGE_SIZE = 9;
+
 export default function AdminVideosPage() {
   const [items, setItems] = useState<VideoRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [title, setTitle] = useState("");
   const [url, setUrl] = useState("");
+  const [order, setOrder] = useState("");
   const [cloudinaryPublicId, setCloudinaryPublicId] = useState("");
   const [saving, setSaving] = useState(false);
+  const [addOpen, setAddOpen] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
 
   const [editing, setEditing] = useState<VideoRow | null>(null);
   const [updating, setUpdating] = useState(false);
@@ -56,6 +68,7 @@ export default function AdminVideosPage() {
           title,
           url,
           cloudinaryPublicId,
+          ...(order ? { order: Number(order) } : {}),
         }),
       });
       const data = await res.json();
@@ -66,7 +79,9 @@ export default function AdminVideosPage() {
       setItems(data.items || [...items, data.item]);
       setTitle("");
       setUrl("");
+      setOrder("");
       setCloudinaryPublicId("");
+      setAddOpen(false);
       toast.success("Video added");
     } finally {
       setSaving(false);
@@ -120,139 +135,246 @@ export default function AdminVideosPage() {
 
   return (
     <AdminShell title="About Us Videos">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start lg:h-full">
-        <Card className="lg:col-span-5 jharokha-card rounded-none shadow-none lg:sticky lg:top-0">
-          <CardHeader className="pb-4">
-            <CardTitle className="font-display text-2xl text-royal">
-              Add Gallery Video
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleCreate} className="space-y-4">
-              <div className="space-y-2">
-                <Label className="text-[11px] uppercase tracking-[0.16em]">
-                  Video Title *
-                </Label>
-                <Input
-                  required
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  placeholder="e.g. Mandap & Courtyard Scenting"
-                  className="rounded-none bg-white"
-                />
-              </div>
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-xs text-muted-foreground tabular-nums">
+          {items.length > 0
+            ? `${items.length} video${items.length === 1 ? "" : "s"}`
+            : "0 videos"}
+        </p>
+        <Button type="button" onClick={() => setAddOpen(true)}>
+          <Plus className="h-4 w-4 mr-1.5" />
+          Add Video
+        </Button>
+      </div>
 
-              <div className="space-y-2">
-                <Label className="text-[11px] uppercase tracking-[0.16em]">
-                  Video File (Cloudinary or URL) *
-                </Label>
-                <CloudinaryUploadButton
-                  folder="mehkam-luxe/videos"
-                  accept="video/*"
-                  label="Upload Video"
-                  onUploaded={(res) => {
-                    setUrl(res.url);
-                    setCloudinaryPublicId(res.publicId);
-                  }}
-                />
-                <Input
-                  required
-                  value={url}
-                  onChange={(e) => setUrl(e.target.value)}
-                  placeholder="https://res.cloudinary.com/.../video.mp4"
-                  className="rounded-none bg-white mt-2"
-                />
-              </div>
-
-              <Button
-                type="submit"
-                disabled={saving}
-                className="btn-royal w-full h-auto disabled:opacity-60"
-              >
-                {saving ? "Saving..." : "Add Video"}
-              </Button>
-            </form>
-          </CardContent>
-        </Card>
-
-        <div className="lg:col-span-7 lg:h-full lg:overflow-y-auto lg:pr-2 space-y-4">
+      <div className="space-y-4">
           {loading ? (
-            <div className="jharokha-card p-10 flex items-center justify-center gap-3 text-xs uppercase tracking-[0.18em] text-royal/80">
-              <Loader2 className="h-4 w-4 animate-spin text-gold-text" />
+            <div className="rounded-lg border bg-card text-card-foreground shadow-xs p-10 flex items-center justify-center gap-3 text-xs text-foreground">
+              <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
               <span>Loading videos...</span>
             </div>
           ) : (
-            items.map((item) => (
-              <Card
-                key={item.id}
-                className="jharokha-card rounded-none shadow-none"
-              >
-                <CardContent className="p-4 flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-4 min-w-0">
-                    <div className="relative h-20 w-32 shrink-0 overflow-hidden bg-charcoal/10 border border-gold/30">
-                      <video
-                        src={item.url}
-                        muted
-                        playsInline
-                        preload="metadata"
-                        className="h-full w-full object-cover"
-                      />
-                      <span className="absolute top-1.5 left-1.5 inline-flex items-center gap-1 rounded-full bg-royal/90 px-2 py-0.5 text-[9px] uppercase tracking-[0.12em] text-white">
-                        <Film className="h-2.5 w-2.5" /> Video
-                      </span>
-                    </div>
-                    <div className="min-w-0">
-                      <h3 className="font-display text-xl text-royal truncate">
-                        {item.title}
-                      </h3>
-                      <p className="mt-1 text-[11px] text-charcoal/65 truncate">
-                        {item.url}
+            (() => {
+              const sorted = [...items].sort(
+                (a, b) =>
+                  (a.order ?? Number.MAX_SAFE_INTEGER) -
+                  (b.order ?? Number.MAX_SAFE_INTEGER)
+              );
+              const totalPages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
+              const safePage = Math.min(currentPage, totalPages);
+              const paginated = sorted.slice(
+                (safePage - 1) * PAGE_SIZE,
+                safePage * PAGE_SIZE
+              );
+
+              return (
+                <>
+                  <div className="rounded-lg border bg-card text-card-foreground shadow-xs overflow-hidden">
+                    <Table>
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead className="w-16">Order</TableHead>
+                          <TableHead className="w-28">Preview</TableHead>
+                          <TableHead>Title</TableHead>
+                          <TableHead className="w-24 text-right">Actions</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {paginated.map((item, idx) => (
+                          <TableRow key={item.id}>
+                            <TableCell className="font-medium text-muted-foreground">
+                              #{item.order ?? (safePage - 1) * PAGE_SIZE + idx + 1}
+                            </TableCell>
+                            <TableCell>
+                              <div className="relative h-12 w-20 overflow-hidden bg-muted rounded border border-border">
+                                <video
+                                  src={item.url}
+                                  muted
+                                  playsInline
+                                  preload="metadata"
+                                  className="h-full w-full object-cover"
+                                />
+                                <span className="absolute top-1 left-1 inline-flex items-center rounded-full bg-primary/90 p-1 text-white">
+                                  <Film className="h-2.5 w-2.5" />
+                                </span>
+                              </div>
+                            </TableCell>
+                            <TableCell className="max-w-xs">
+                              <div className="font-medium text-foreground truncate">
+                                {item.title}
+                              </div>
+                              <div className="text-[11px] text-muted-foreground truncate">
+                                {item.url}
+                              </div>
+                            </TableCell>
+                            <TableCell className="text-right">
+                              <div className="inline-flex items-center justify-end gap-1">
+                                <Button
+                                  type="button"
+                                  variant="ghost"
+                                  size="icon"
+                                  onClick={() => setEditing({ ...item })}
+                                  aria-label="Edit video"
+                                  className="text-foreground hover:bg-muted"
+                                >
+                                  <Pencil className="h-4 w-4" />
+                                </Button>
+                                <Button
+                                  type="button"
+                                  variant="ghost"
+                                  size="icon"
+                                  onClick={() => setDeleteTarget(item)}
+                                  aria-label="Delete video"
+                                  className="text-muted-foreground hover:text-red-700 hover:bg-red-50"
+                                >
+                                  <Trash2 className="h-4 w-4" />
+                                </Button>
+                              </div>
+                            </TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </div>
+
+                  {sorted.length > 0 ? (
+                    <div className="flex items-center justify-between pt-2">
+                      <p className="text-xs text-muted-foreground">
+                        Showing {(safePage - 1) * PAGE_SIZE + 1}–
+                        {Math.min(safePage * PAGE_SIZE, sorted.length)} of{" "}
+                        {sorted.length}
                       </p>
+                      <div className="flex items-center gap-1.5">
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="icon"
+                          onClick={() =>
+                            setCurrentPage((p) => Math.max(1, p - 1))
+                          }
+                          disabled={safePage <= 1}
+                          aria-label="Previous page"
+                        >
+                          <ChevronLeft className="h-4 w-4" />
+                        </Button>
+                        {Array.from(
+                          { length: totalPages },
+                          (_, i) => i + 1
+                        ).map((page) => (
+                          <Button
+                            key={page}
+                            type="button"
+                            variant={page === safePage ? "default" : "outline"}
+                            size="sm"
+                            onClick={() => setCurrentPage(page)}
+                            aria-current={page === safePage ? "page" : undefined}
+                          >
+                            {page}
+                          </Button>
+                        ))}
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="icon"
+                          onClick={() =>
+                            setCurrentPage((p) => Math.min(totalPages, p + 1))
+                          }
+                          disabled={safePage >= totalPages}
+                          aria-label="Next page"
+                        >
+                          <ChevronRight className="h-4 w-4" />
+                        </Button>
+                      </div>
                     </div>
-                  </div>
-                  <div className="inline-flex items-center gap-1 shrink-0">
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon"
-                      onClick={() => setEditing({ ...item })}
-                      aria-label="Edit video"
-                      className="text-royal hover:bg-ivory/60"
-                    >
-                      <Pencil className="h-4 w-4" />
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon"
-                      onClick={() => setDeleteTarget(item)}
-                      aria-label="Delete video"
-                      className="text-charcoal/60 hover:text-red-700 hover:bg-red-50"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-            ))
+                  ) : null}
+                </>
+              );
+            })()
           )}
-        </div>
       </div>
+
+      <Dialog open={addOpen} onOpenChange={setAddOpen}>
+        <DialogContent className="sm:max-w-2xl">
+          <DialogHeader>
+            <DialogTitle className="font-semibold text-2xl text-foreground">
+              Add Gallery Video
+            </DialogTitle>
+          </DialogHeader>
+          <form onSubmit={handleCreate} className="space-y-4">
+            <div className="space-y-2">
+              <Label>Video Title *</Label>
+              <Input
+                required
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder="e.g. Mandap & Courtyard Scenting"
+                className=" bg-white"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label>Video File (Cloudinary or URL) *</Label>
+              <CloudinaryUploadButton
+                folder="mehkam-luxe/videos"
+                accept="video/*"
+                label="Upload Video"
+                onUploaded={(res) => {
+                  setUrl(res.url);
+                  setCloudinaryPublicId(res.publicId);
+                }}
+              />
+              <Input
+                required
+                value={url}
+                onChange={(e) => setUrl(e.target.value)}
+                placeholder="https://res.cloudinary.com/.../video.mp4"
+                className=" bg-white mt-2"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label>Display Order</Label>
+              <Input
+                type="number"
+                min={1}
+                value={order}
+                onChange={(e) => setOrder(e.target.value)}
+                placeholder={`e.g. ${items.length + 1}`}
+                className=" bg-white"
+              />
+            </div>
+
+            <div className="flex justify-end gap-3 pt-2">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setAddOpen(false)}
+                className=" border-royal/30"
+              >
+                Cancel
+              </Button>
+              <Button type="submit" disabled={saving}>
+                {saving ? "Saving..." : "Add Video"}
+              </Button>
+            </div>
+          </form>
+        </DialogContent>
+      </Dialog>
 
       <Dialog
         open={Boolean(editing)}
         onOpenChange={(open) => !open && setEditing(null)}
       >
-        <DialogContent className="bg-cream border-gold/40 rounded-none max-w-lg">
+        <DialogContent className="sm:max-w-2xl">
           <DialogHeader>
-            <DialogTitle className="font-display text-2xl text-royal">
+            <DialogTitle className="font-semibold text-2xl text-foreground">
               Edit Video
             </DialogTitle>
           </DialogHeader>
           {editing ? (
             <form onSubmit={handleUpdate} className="space-y-4">
               <div className="space-y-2">
-                <Label className="text-[11px] uppercase tracking-[0.16em]">
+                <Label>
                   Video Title *
                 </Label>
                 <Input
@@ -261,12 +383,12 @@ export default function AdminVideosPage() {
                   onChange={(e) =>
                     setEditing({ ...editing, title: e.target.value })
                   }
-                  className="rounded-none bg-white"
+                  className=" bg-white"
                 />
               </div>
 
               <div className="space-y-2">
-                <Label className="text-[11px] uppercase tracking-[0.16em]">
+                <Label>
                   Display Order
                 </Label>
                 <Input
@@ -279,12 +401,12 @@ export default function AdminVideosPage() {
                       order: Number(e.target.value) || 1,
                     })
                   }
-                  className="rounded-none bg-white"
+                  className=" bg-white"
                 />
               </div>
 
               <div className="space-y-2">
-                <Label className="text-[11px] uppercase tracking-[0.16em]">
+                <Label>
                   Video File (Cloudinary or URL) *
                 </Label>
                 <CloudinaryUploadButton
@@ -304,7 +426,7 @@ export default function AdminVideosPage() {
                   onChange={(e) =>
                     setEditing({ ...editing, url: e.target.value })
                   }
-                  className="rounded-none bg-white mt-2"
+                  className=" bg-white mt-2"
                 />
               </div>
 
@@ -313,14 +435,14 @@ export default function AdminVideosPage() {
                   type="button"
                   variant="outline"
                   onClick={() => setEditing(null)}
-                  className="rounded-none border-royal/30"
+                  className=" border-royal/30"
                 >
                   Cancel
                 </Button>
                 <Button
                   type="submit"
                   disabled={updating}
-                  className="btn-royal h-auto"
+                  
                 >
                   {updating ? "Updating..." : "Save Changes"}
                 </Button>

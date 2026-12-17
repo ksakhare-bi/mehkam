@@ -22,19 +22,29 @@ export function GallerySection({
   showFilters = true,
   eyebrow,
   heading,
+  pageSize = 9,
 }: {
   items: GalleryCardItem[];
   showFilters?: boolean;
   eyebrow?: string;
   heading?: string;
+  pageSize?: number;
 }) {
   const [activeType, setActiveType] = useState<"all" | "image" | "video">("all");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [currentPage, setCurrentPage] = useState(1);
 
   const filtered =
     activeType === "all"
       ? items
       : items.filter((item) => item.type === activeType);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginated = filtered.slice(
+    (safePage - 1) * pageSize,
+    safePage * pageSize
+  );
 
   const activeItem = activeIndex !== null ? filtered[activeIndex] : undefined;
 
@@ -87,6 +97,7 @@ export function GallerySection({
                   type="button"
                   onClick={() => {
                     setActiveType(tab.id);
+                    setCurrentPage(1);
                     setActiveIndex(null);
                   }}
                   className={`rounded-full px-6 py-2.5 text-[11px] font-medium uppercase tracking-[0.2em] transition-all duration-300 cursor-pointer ${
@@ -103,11 +114,11 @@ export function GallerySection({
         ) : null}
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((item, idx) => (
+          {paginated.map((item, idx) => (
             <button
               key={item.id}
               type="button"
-              onClick={() => setActiveIndex(idx)}
+              onClick={() => setActiveIndex((safePage - 1) * pageSize + idx)}
               aria-label={
                 item.type === "video"
                   ? `Play ${item.title}`
@@ -168,6 +179,51 @@ export function GallerySection({
             </button>
           ))}
         </div>
+
+        {filtered.length > 0 ? (
+          <nav
+            aria-label="Gallery pagination"
+            className="mt-10 flex items-center justify-center gap-2"
+          >
+            <button
+              type="button"
+              onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+              disabled={safePage <= 1}
+              aria-label="Previous page"
+              className="grid size-10 place-items-center rounded-full border border-royal/20 bg-white/90 text-royal transition-all duration-300 hover:border-gold hover:bg-white disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+            >
+              <ChevronLeft className="size-4" />
+            </button>
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => {
+              const active = page === safePage;
+              return (
+                <button
+                  key={page}
+                  type="button"
+                  onClick={() => setCurrentPage(page)}
+                  aria-label={`Page ${page}`}
+                  aria-current={active ? "page" : undefined}
+                  className={`grid size-10 place-items-center rounded-full text-xs font-medium transition-all duration-300 cursor-pointer ${
+                    active
+                      ? "bg-royal text-cream shadow-[0_10px_24px_-10px_rgba(107,39,55,0.65)]"
+                      : "border border-royal/20 bg-white/90 text-charcoal/75 hover:border-gold hover:bg-white hover:text-royal"
+                  }`}
+                >
+                  {page}
+                </button>
+              );
+            })}
+            <button
+              type="button"
+              onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+              disabled={safePage >= totalPages}
+              aria-label="Next page"
+              className="grid size-10 place-items-center rounded-full border border-royal/20 bg-white/90 text-royal transition-all duration-300 hover:border-gold hover:bg-white disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+            >
+              <ChevronRight className="size-4" />
+            </button>
+          </nav>
+        ) : null}
       </div>
 
       {activeItem && activeIndex !== null ? (

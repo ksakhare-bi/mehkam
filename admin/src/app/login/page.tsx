@@ -40,83 +40,65 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="min-h-screen jali-bg-charcoal flex items-center justify-center px-6 py-12">
-      <Card className="w-full max-w-md bg-cream border-gold/50 rounded-none shadow-2xl">
+    <div className="min-h-screen bg-slate-900 flex items-center justify-center px-6 py-12">
+      <Card className="w-full max-w-md shadow-xl">
         <CardContent className="p-8 sm:p-10">
-        <div className="text-center">
-          <div className="mx-auto flex items-center justify-center gap-3">
-            <Image
-              src="/images/main-logo.png"
-              alt="MEHKAM LUXE"
-              width={64}
-              height={64}
-              priority
-              className="h-14 w-14 object-contain"
-            />
-            <span className="flex flex-col items-start text-left leading-none">
-              <span className="font-display text-2xl font-semibold tracking-[0.22em] uppercase text-royal">
-                MEHKAM
+          <div className="text-center">
+            <div className="mx-auto flex items-center justify-center gap-3">
+              <Image
+                src="/images/main-logo.png"
+                alt="MEHKAM LUXE"
+                width={52}
+                height={52}
+                priority
+                className="h-12 w-12 object-contain"
+              />
+              <span className="flex flex-col items-start text-left leading-tight">
+                <span className="text-lg font-semibold tracking-wide">
+                  MEHKAM LUXE
+                </span>
+                <span className="text-xs text-muted-foreground">
+                  Admin CRM
+                </span>
               </span>
-              <span className="mt-1 text-[10px] font-medium tracking-[0.42em] uppercase text-gold-text">
-                LUXE
-              </span>
-            </span>
-          </div>
-          <h1 className="mt-5 font-display text-3xl font-semibold text-royal">
-            Admin Portal
-          </h1>
-          <p className="mt-2 text-xs text-charcoal/75">
-            Sign in to manage enquiries, fragrances, services, experiences, and
-            site settings.
-          </p>
-        </div>
-
-        <form onSubmit={handleSubmit} className="mt-8 space-y-5">
-          <div className="space-y-2">
-            <Label
-              htmlFor="email"
-              className="text-[11px] uppercase tracking-[0.18em] text-royal"
-            >
-              Admin Email
-            </Label>
-            <Input
-              id="email"
-              type="email"
-              required
-              placeholder="Enter Your Email Address"
-              value={email}
-              disabled={loading}
-              onChange={(e) => setEmail(e.target.value)}
-              className="rounded-none bg-white border-gold/45 disabled:opacity-60 disabled:cursor-not-allowed placeholder:text-gray-400"
-            />
+            </div>
+            <h1 className="mt-5 text-2xl font-semibold">Admin Portal</h1>
+            <p className="mt-1.5 text-sm text-muted-foreground">
+              Sign in to manage enquiries, fragrances, services, experiences,
+              and site settings.
+            </p>
           </div>
 
-          <div className="space-y-2">
-            <Label
-              htmlFor="password"
-              className="text-[11px] uppercase tracking-[0.18em] text-royal"
-            >
-              Password
-            </Label>
-            <Input
-              id="password"
-              type="password"
-              required
-              value={password}
-              disabled={loading}
-              onChange={(e) => setPassword(e.target.value)}
-              className="rounded-none bg-white border-gold/45 disabled:opacity-60 disabled:cursor-not-allowed "
-            />
-          </div>
+          <form onSubmit={handleSubmit} className="mt-7 space-y-4">
+            <div className="space-y-1.5">
+              <Label htmlFor="email">Admin Email</Label>
+              <Input
+                id="email"
+                type="email"
+                required
+                placeholder="Enter your email address"
+                value={email}
+                disabled={loading}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+            </div>
 
-          <Button
-            type="submit"
-            disabled={loading}
-            className="btn-royal w-full h-auto disabled:opacity-60"
-          >
-            {loading ? "Signing In..." : "Sign In"}
-          </Button>
-        </form>
+            <div className="space-y-1.5">
+              <Label htmlFor="password">Password</Label>
+              <Input
+                id="password"
+                type="password"
+                required
+                value={password}
+                disabled={loading}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+            </div>
+
+            <Button type="submit" disabled={loading} className="w-full">
+              {loading ? "Signing In..." : "Sign In"}
+            </Button>
+          </form>
         </CardContent>
       </Card>
     </div>

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { Loader2, Pencil, Trash2 } from "lucide-react";
+import { Loader2, Pencil, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { CloudinaryUploadButton } from "@/components/admin/CloudinaryUploadButton";
@@ -18,6 +18,14 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
 
 const MAX_EXP_DESC = 200;
@@ -43,6 +51,7 @@ export default function AdminExperiencesPage() {
   const [imageUrl, setImageUrl] = useState("");
   const [cloudinaryPublicId, setCloudinaryPublicId] = useState("");
   const [saving, setSaving] = useState(false);
+  const [addOpen, setAddOpen] = useState(false);
 
   const [editing, setEditing] = useState<ExperienceRow | null>(null);
   const [editEvents, setEditEvents] = useState("");
@@ -90,6 +99,7 @@ export default function AdminExperiencesPage() {
       setSelectionApproach("");
       setImageUrl("");
       setCloudinaryPublicId("");
+      setAddOpen(false);
       toast.success("Experience added");
     } finally {
       setSaving(false);
@@ -161,211 +171,223 @@ export default function AdminExperiencesPage() {
 
   return (
     <AdminShell title="Fragrance Experiences">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <Card className="lg:col-span-5 jharokha-card rounded-none h-fit shadow-none lg:sticky lg:top-0">
-          <CardHeader className="pb-2 pt-5">
-            <CardTitle className="font-display text-xl text-royal">
-              Add Experience
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="pb-5">
-            <form onSubmit={handleCreate} className="space-y-3">
-              <div className="space-y-2">
-                <Label className="text-[11px] uppercase tracking-[0.16em]">
-                  Experience Title *
-                </Label>
-                <Input
-                  required
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  placeholder="e.g. Heritage Courtyard Scenting"
-                  className="rounded-none bg-white"
-                />
-              </div>
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-xs text-muted-foreground tabular-nums">
+          {items.length > 0
+            ? `${items.length} experience${items.length === 1 ? "" : "s"}`
+            : "0 experiences"}
+        </p>
+        <Button type="button" onClick={() => setAddOpen(true)}>
+          <Plus className="h-4 w-4 mr-1.5" />
+          Add Experience
+        </Button>
+      </div>
 
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <Label className="text-[11px] uppercase tracking-[0.16em]">
-                    Description *
-                  </Label>
-                  <span
-                    className={`text-[11px] tabular-nums ${
-                      description.length >= MAX_EXP_DESC
-                        ? "text-red-700 font-medium"
-                        : "text-charcoal/60"
-                    }`}
-                  >
-                    {description.length} / {MAX_EXP_DESC}
-                  </span>
-                </div>
-                <Textarea
-                  required
-                  rows={2}
-                  maxLength={MAX_EXP_DESC}
-                  value={description}
-                  onChange={(e) =>
-                    setDescription(e.target.value.slice(0, MAX_EXP_DESC))
-                  }
-                  className="rounded-none bg-white"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label className="text-[11px] uppercase tracking-[0.16em]">
-                  Suitable Event Types (comma-separated)
-                </Label>
-                <Input
-                  value={suitableEvents}
-                  onChange={(e) => setSuitableEvents(e.target.value)}
-                  placeholder="Palace Weddings, Heritage Havelis, Destination Resorts"
-                  className="rounded-none bg-white"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <Label className="text-[11px] uppercase tracking-[0.16em]">
-                    Fragrance Selection Approach
-                  </Label>
-                  <span
-                    className={`text-[11px] tabular-nums ${
-                      selectionApproach.length >= MAX_APPROACH
-                        ? "text-red-700 font-medium"
-                        : "text-charcoal/60"
-                    }`}
-                  >
-                    {selectionApproach.length} / {MAX_APPROACH}
-                  </span>
-                </div>
-                <Textarea
-                  rows={2}
-                  maxLength={MAX_APPROACH}
-                  value={selectionApproach}
-                  onChange={(e) =>
-                    setSelectionApproach(e.target.value.slice(0, MAX_APPROACH))
-                  }
-                  placeholder="Matched to floral decor, time of day, and airflow."
-                  className="rounded-none bg-white"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label className="text-[11px] uppercase tracking-[0.16em]">
-                  Experience Image *
-                </Label>
-                <div className="flex flex-col gap-2">
-                  <CloudinaryUploadButton
-                    folder="mehkam-luxe/experiences"
-                    accept="image/*"
-                    label="Upload to Cloudinary"
-                    onUploaded={({ url, publicId }) => {
-                      setImageUrl(url);
-                      setCloudinaryPublicId(publicId);
-                    }}
-                  />
-                  <Input
-                    value={imageUrl}
-                    onChange={(e) => setImageUrl(e.target.value)}
-                    placeholder="https://res.cloudinary.com/..."
-                    className="rounded-none bg-white text-xs"
-                  />
-                </div>
-              </div>
-
-              <Button
-                type="submit"
-                disabled={saving}
-                className="btn-royal w-full h-auto disabled:opacity-60"
-              >
-                {saving ? "Saving..." : "Save Experience"}
-              </Button>
-            </form>
-          </CardContent>
-        </Card>
-
-        <div className="lg:col-span-7 space-y-4">
+      <div className="space-y-4">
           {loading ? (
-            <div className="jharokha-card p-10 flex items-center justify-center gap-3 text-xs uppercase tracking-[0.18em] text-royal/80">
-              <Loader2 className="h-4 w-4 animate-spin text-gold-text" />
+            <div className="rounded-lg border bg-card text-card-foreground shadow-xs p-10 flex items-center justify-center gap-3 text-xs text-foreground">
+              <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
               <span>Loading experiences...</span>
             </div>
           ) : (
-            items.map((item) => (
-            <Card
-              key={item.id}
-              className="jharokha-card rounded-none shadow-none"
-            >
-              <CardContent className="p-5 flex items-start justify-between gap-4">
-                <div className="flex items-start gap-4 min-w-0">
-                  {item.imageUrl ? (
-                    <div className="relative h-24 w-28 shrink-0 overflow-hidden bg-charcoal/10 border border-gold/30">
-                      <Image
-                        src={item.imageUrl}
-                        alt={item.title}
-                        fill
-                        className="object-cover"
-                        sizes="112px"
-                      />
-                    </div>
-                  ) : null}
-                  <div className="min-w-0">
-                    <h3 className="font-display text-2xl text-royal">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1 text-xs text-charcoal/80 leading-relaxed">
-                      {item.description}
-                    </p>
-                    {item.selectionApproach ? (
-                      <p className="mt-2 text-[11px] text-charcoal/75">
-                        <span className="uppercase tracking-[0.14em] text-gold-text font-medium">
-                          Approach:{" "}
-                        </span>
-                        {item.selectionApproach}
-                      </p>
-                    ) : null}
-                    {item.suitableEvents && item.suitableEvents.length > 0 ? (
-                      <div className="mt-2 flex flex-wrap gap-1.5">
-                        {item.suitableEvents.map((ev) => (
-                          <Badge
-                            key={ev}
-                            variant="outline"
-                            className="rounded-none text-[10px] border-gold/40 text-gold-text"
+            <div className="rounded-lg border bg-card text-card-foreground shadow-xs overflow-hidden">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead className="w-16">Image</TableHead>
+                    <TableHead>Title</TableHead>
+                    <TableHead>Description</TableHead>
+                    <TableHead className="w-24 text-right">Actions</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {items.map((item) => (
+                    <TableRow key={item.id}>
+                      <TableCell>
+                        {item.imageUrl ? (
+                          <div className="relative h-12 w-16 overflow-hidden bg-muted rounded border border-border">
+                            <Image
+                              src={item.imageUrl}
+                              alt={item.title}
+                              fill
+                              className="object-cover"
+                              sizes="64px"
+                            />
+                          </div>
+                        ) : (
+                          <div className="h-12 w-16 rounded border border-border bg-muted" />
+                        )}
+                      </TableCell>
+                      <TableCell className="font-medium text-foreground">
+                        <div>{item.title}</div>
+                        {item.suitableEvents &&
+                        item.suitableEvents.length > 0 ? (
+                          <div className="mt-1 flex flex-wrap gap-1">
+                            {item.suitableEvents.slice(0, 2).map((ev) => (
+                              <Badge
+                                key={ev}
+                                variant="outline"
+                                className="text-[10px] border-border text-muted-foreground"
+                              >
+                                {ev}
+                              </Badge>
+                            ))}
+                          </div>
+                        ) : null}
+                      </TableCell>
+                      <TableCell className="max-w-xs">
+                        <p className="text-xs text-muted-foreground line-clamp-2">
+                          {item.description}
+                        </p>
+                      </TableCell>
+                      <TableCell className="text-right">
+                        <div className="inline-flex items-center justify-end gap-1">
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => openEdit(item)}
+                            className="text-foreground hover:bg-muted"
+                            aria-label="Edit experience"
                           >
-                            ◆ {ev}
-                          </Badge>
-                        ))}
-                      </div>
-                    ) : null}
-                  </div>
-                </div>
-                <div className="inline-flex items-center gap-1 shrink-0">
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => openEdit(item)}
-                    className="text-royal hover:bg-ivory/60"
-                    aria-label="Edit experience"
-                  >
-                    <Pencil className="h-4 w-4" />
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => setDeleteTarget(item)}
-                    className="text-red-700 hover:bg-red-50 hover:text-red-800"
-                    aria-label="Delete experience"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          ))
+                            <Pencil className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => setDeleteTarget(item)}
+                            className="text-red-700 hover:bg-red-50 hover:text-red-800"
+                            aria-label="Delete experience"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
           )}
-        </div>
       </div>
+
+      <Dialog open={addOpen} onOpenChange={setAddOpen}>
+        <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="font-semibold text-2xl text-foreground">
+              Add Experience
+            </DialogTitle>
+          </DialogHeader>
+          <form onSubmit={handleCreate} className="space-y-3">
+            <div className="space-y-2">
+              <Label>Experience Title *</Label>
+              <Input
+                required
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder="e.g. Heritage Courtyard Scenting"
+                className=" bg-white"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <Label>Description *</Label>
+                <span
+                  className={`text-[11px] tabular-nums ${
+                    description.length >= MAX_EXP_DESC
+                      ? "text-red-700 font-medium"
+                      : "text-muted-foreground"
+                  }`}
+                >
+                  {description.length} / {MAX_EXP_DESC}
+                </span>
+              </div>
+              <Textarea
+                required
+                rows={2}
+                maxLength={MAX_EXP_DESC}
+                value={description}
+                onChange={(e) =>
+                  setDescription(e.target.value.slice(0, MAX_EXP_DESC))
+                }
+                className=" bg-white"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label>Suitable Event Types (comma-separated)</Label>
+              <Input
+                value={suitableEvents}
+                onChange={(e) => setSuitableEvents(e.target.value)}
+                placeholder="Palace Weddings, Heritage Havelis, Destination Resorts"
+                className=" bg-white"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <Label>Fragrance Selection Approach</Label>
+                <span
+                  className={`text-[11px] tabular-nums ${
+                    selectionApproach.length >= MAX_APPROACH
+                      ? "text-red-700 font-medium"
+                      : "text-muted-foreground"
+                  }`}
+                >
+                  {selectionApproach.length} / {MAX_APPROACH}
+                </span>
+              </div>
+              <Textarea
+                rows={2}
+                maxLength={MAX_APPROACH}
+                value={selectionApproach}
+                onChange={(e) =>
+                  setSelectionApproach(e.target.value.slice(0, MAX_APPROACH))
+                }
+                placeholder="Matched to floral decor, time of day, and airflow."
+                className=" bg-white"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label>Experience Image *</Label>
+              <div className="flex flex-col gap-2">
+                <CloudinaryUploadButton
+                  folder="mehkam-luxe/experiences"
+                  accept="image/*"
+                  label="Upload to Cloudinary"
+                  onUploaded={({ url, publicId }) => {
+                    setImageUrl(url);
+                    setCloudinaryPublicId(publicId);
+                  }}
+                />
+                <Input
+                  value={imageUrl}
+                  onChange={(e) => setImageUrl(e.target.value)}
+                  placeholder="https://res.cloudinary.com/..."
+                  className=" bg-white text-xs"
+                />
+              </div>
+            </div>
+
+            <div className="flex justify-end gap-3 pt-2">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setAddOpen(false)}
+                className=" border-royal/30"
+              >
+                Cancel
+              </Button>
+              <Button type="submit" disabled={saving}>
+                {saving ? "Saving..." : "Save Experience"}
+              </Button>
+            </div>
+          </form>
+        </DialogContent>
+      </Dialog>
 
       {/* Edit Experience Dialog */}
       <Dialog
@@ -374,18 +396,18 @@ export default function AdminExperiencesPage() {
           if (!open) setEditing(null);
         }}
       >
-        <DialogContent className="bg-cream border border-gold/50 rounded-none sm:max-w-lg max-h-[85vh] overflow-y-auto">
+        <DialogContent className="sm:sm:max-w-2xl max-h-[85vh] overflow-y-auto">
           {editing ? (
             <>
               <DialogHeader>
-                <DialogTitle className="font-display text-2xl text-royal">
+                <DialogTitle className="font-semibold text-2xl text-foreground">
                   Edit Experience
                 </DialogTitle>
               </DialogHeader>
               <form onSubmit={handleUpdate} className="space-y-4 mt-2">
                 <div className="grid grid-cols-3 gap-3">
                   <div className="col-span-2 space-y-1.5">
-                    <Label className="text-[11px] uppercase tracking-[0.16em]">
+                    <Label>
                       Experience Title *
                     </Label>
                     <Input
@@ -394,11 +416,11 @@ export default function AdminExperiencesPage() {
                       onChange={(e) =>
                         setEditing({ ...editing, title: e.target.value })
                       }
-                      className="rounded-none bg-white"
+                      className=" bg-white"
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <Label className="text-[11px] uppercase tracking-[0.16em]">
+                    <Label>
                       Order
                     </Label>
                     <Input
@@ -415,21 +437,21 @@ export default function AdminExperiencesPage() {
                               : Number(e.target.value),
                         })
                       }
-                      className="rounded-none bg-white"
+                      className=" bg-white"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
-                    <Label className="text-[11px] uppercase tracking-[0.16em]">
+                    <Label>
                       Description *
                     </Label>
                     <span
                       className={`text-[11px] tabular-nums ${
                         editing.description.length >= MAX_EXP_DESC
                           ? "text-red-700 font-medium"
-                          : "text-charcoal/60"
+                          : "text-muted-foreground"
                       }`}
                     >
                       {editing.description.length} / {MAX_EXP_DESC}
@@ -446,31 +468,31 @@ export default function AdminExperiencesPage() {
                         description: e.target.value.slice(0, MAX_EXP_DESC),
                       })
                     }
-                    className="rounded-none bg-white"
+                    className=" bg-white"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label className="text-[11px] uppercase tracking-[0.16em]">
+                  <Label>
                     Suitable Event Types (comma-separated)
                   </Label>
                   <Input
                     value={editEvents}
                     onChange={(e) => setEditEvents(e.target.value)}
-                    className="rounded-none bg-white"
+                    className=" bg-white"
                   />
                 </div>
 
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
-                    <Label className="text-[11px] uppercase tracking-[0.16em]">
+                    <Label>
                       Fragrance Selection Approach
                     </Label>
                     <span
                       className={`text-[11px] tabular-nums ${
                         (editing.selectionApproach || "").length >= MAX_APPROACH
                           ? "text-red-700 font-medium"
-                          : "text-charcoal/60"
+                          : "text-muted-foreground"
                       }`}
                     >
                       {(editing.selectionApproach || "").length} / {MAX_APPROACH}
@@ -486,12 +508,12 @@ export default function AdminExperiencesPage() {
                         selectionApproach: e.target.value.slice(0, MAX_APPROACH),
                       })
                     }
-                    className="rounded-none bg-white"
+                    className=" bg-white"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label className="text-[11px] uppercase tracking-[0.16em]">
+                  <Label>
                     Image URL
                   </Label>
                   <CloudinaryUploadButton
@@ -506,14 +528,14 @@ export default function AdminExperiencesPage() {
                     onChange={(e) =>
                       setEditing({ ...editing, imageUrl: e.target.value })
                     }
-                    className="rounded-none bg-white mt-2"
+                    className=" bg-white mt-2"
                   />
                 </div>
 
                 <Button
                   type="submit"
                   disabled={updating}
-                  className="btn-royal w-full h-auto disabled:opacity-60"
+                  className="w-full"
                 >
                   {updating ? "Updating..." : "Save Changes"}
                 </Button>

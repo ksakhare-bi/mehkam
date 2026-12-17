@@ -56,80 +56,72 @@ export default async function AdminOverviewPage() {
 
   return (
     <AdminShell title="Dashboard Overview">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <Link href="/enquiries" className="block group">
-          <Card className="jharokha-card rounded-none h-full shadow-none">
+          <Card className="h-full transition-colors group-hover:border-foreground/30">
             <CardHeader className="pb-2">
-              <CardDescription className="eyebrow">
-                Total Enquiries
-              </CardDescription>
-              <CardTitle className="font-display text-4xl text-royal">
+              <CardDescription>Total Enquiries</CardDescription>
+              <CardTitle className="text-3xl font-semibold tabular-nums">
                 {counts.enquiries}
               </CardTitle>
             </CardHeader>
-            <CardContent className="pt-0 text-xs text-charcoal/70">
+            <CardContent className="pt-0 text-xs text-muted-foreground">
               {counts.newEnquiries} new awaiting response
             </CardContent>
           </Card>
         </Link>
 
         <Link href="/fragrances" className="block group">
-          <Card className="jharokha-card rounded-none h-full shadow-none">
+          <Card className="h-full transition-colors group-hover:border-foreground/30">
             <CardHeader className="pb-2">
-              <CardDescription className="eyebrow">
-                Fragrance Profiles
-              </CardDescription>
-              <CardTitle className="font-display text-4xl text-royal">
+              <CardDescription>Fragrance Profiles</CardDescription>
+              <CardTitle className="text-3xl font-semibold tabular-nums">
                 {counts.fragrances}
               </CardTitle>
             </CardHeader>
-            <CardContent className="pt-0 text-xs text-charcoal/70">
+            <CardContent className="pt-0 text-xs text-muted-foreground">
               Across 5 scent families
             </CardContent>
           </Card>
         </Link>
 
         <Link href="/services" className="block group">
-          <Card className="jharokha-card rounded-none h-full shadow-none">
+          <Card className="h-full transition-colors group-hover:border-foreground/30">
             <CardHeader className="pb-2">
-              <CardDescription className="eyebrow">
-                Active Services
-              </CardDescription>
-              <CardTitle className="font-display text-4xl text-royal">
+              <CardDescription>Active Services</CardDescription>
+              <CardTitle className="text-3xl font-semibold tabular-nums">
                 {counts.services}
               </CardTitle>
             </CardHeader>
-            <CardContent className="pt-0 text-xs text-charcoal/70">
+            <CardContent className="pt-0 text-xs text-muted-foreground">
               Weddings, corporate, private &amp; festivals
             </CardContent>
           </Card>
         </Link>
 
         <Link href="/experiences" className="block group">
-          <Card className="jharokha-card rounded-none h-full shadow-none">
+          <Card className="h-full transition-colors group-hover:border-foreground/30">
             <CardHeader className="pb-2">
-              <CardDescription className="eyebrow">Experiences</CardDescription>
-              <CardTitle className="font-display text-4xl text-royal">
+              <CardDescription>Experiences</CardDescription>
+              <CardTitle className="text-3xl font-semibold tabular-nums">
                 {counts.experiences}
               </CardTitle>
             </CardHeader>
-            <CardContent className="pt-0 text-xs text-charcoal/70">
+            <CardContent className="pt-0 text-xs text-muted-foreground">
               Venue &amp; threshold scenting zones
             </CardContent>
           </Card>
         </Link>
 
         <Link href="/videos" className="block group">
-          <Card className="jharokha-card rounded-none h-full shadow-none">
+          <Card className="h-full transition-colors group-hover:border-foreground/30">
             <CardHeader className="pb-2">
-              <CardDescription className="eyebrow">
-                About Us Videos
-              </CardDescription>
-              <CardTitle className="font-display text-4xl text-royal">
+              <CardDescription>About Us Videos</CardDescription>
+              <CardTitle className="text-3xl font-semibold tabular-nums">
                 {counts.videos}
               </CardTitle>
             </CardHeader>
-            <CardContent className="pt-0 text-xs text-charcoal/70">
+            <CardContent className="pt-0 text-xs text-muted-foreground">
               Moments Scented by MEHKAM LUXE
             </CardContent>
           </Card>

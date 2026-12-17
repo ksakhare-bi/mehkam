@@ -152,14 +152,14 @@ export default function AdminEnquiriesPage() {
   return (
     <AdminShell title="Enquiries & Consultation Requests">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs text-charcoal/75 tabular-nums">
+        <p className="text-xs text-muted-foreground tabular-nums">
           {total > 0
             ? `Showing ${startIdx}–${endIdx} of ${total} enquiries`
             : "0 enquiries"}
         </p>
 
         <div className="flex items-center gap-2">
-          <span className="text-[10.5px] uppercase tracking-[0.16em] text-gold-text font-medium">
+          <span className="text-[10.5px] text-muted-foreground font-medium">
             Filter:
           </span>
           <Select
@@ -172,10 +172,10 @@ export default function AdminEnquiriesPage() {
               }
             }}
           >
-            <SelectTrigger className="h-8 w-[140px] rounded-none border-gold/40 bg-white text-xs">
+            <SelectTrigger className="h-8 w-[140px]  border-border bg-white text-xs">
               <SelectValue />
             </SelectTrigger>
-            <SelectContent className="bg-cream border-gold/40 rounded-none">
+            <SelectContent className="bg-background border-border ">
               <SelectItem value="all">All Statuses</SelectItem>
               {STATUS_OPTIONS.map((opt) => (
                 <SelectItem key={opt.value} value={opt.value}>
@@ -188,17 +188,17 @@ export default function AdminEnquiriesPage() {
       </div>
 
       {loading ? (
-        <p className="text-sm text-charcoal/70">Loading enquiries...</p>
+        <p className="text-sm text-muted-foreground">Loading enquiries...</p>
       ) : items.length === 0 ? (
-        <div className="jharokha-card p-10 text-center">
-          <p className="font-display text-2xl text-royal">No enquiries yet</p>
-          <p className="mt-2 text-xs text-charcoal/75">
+        <div className="rounded-lg border bg-card text-card-foreground shadow-xs p-10 text-center">
+          <p className="font-semibold text-2xl text-foreground">No enquiries yet</p>
+          <p className="mt-2 text-xs text-muted-foreground">
             Submitted consultation requests from the frontend website will
             appear here.
           </p>
         </div>
       ) : (
-        <div className="jharokha-card overflow-x-auto">
+        <div className="rounded-lg border bg-card text-card-foreground shadow-xs overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
@@ -218,9 +218,9 @@ export default function AdminEnquiriesPage() {
                 return (
                   <TableRow key={item.id}>
                     <TableCell className="align-top">
-                      <p className="font-medium text-royal">{item.fullName}</p>
-                      <p className="text-xs text-charcoal/75">{item.mobile}</p>
-                      <p className="text-xs text-charcoal/75">{item.email}</p>
+                      <p className="font-medium text-foreground">{item.fullName}</p>
+                      <p className="text-xs text-muted-foreground">{item.mobile}</p>
+                      <p className="text-xs text-muted-foreground">{item.email}</p>
                     </TableCell>
                     <TableCell className="align-top">
                       {item.eventType &&
@@ -233,12 +233,12 @@ export default function AdminEnquiriesPage() {
                     </TableCell>
                     <TableCell className="align-top">
                       <p className="text-xs">{item.eventDate || "Flexible"}</p>
-                      <p className="text-xs text-charcoal/75">
+                      <p className="text-xs text-muted-foreground">
                         {item.eventLocation}
                       </p>
                     </TableCell>
                     <TableCell className="align-top max-w-[260px] whitespace-normal">
-                      <p className="text-xs text-charcoal/80 line-clamp-2 break-words">
+                      <p className="text-xs text-muted-foreground line-clamp-2 break-words">
                         {msg || "—"}
                       </p>
                       {hasLongMessage ? (
@@ -247,7 +247,7 @@ export default function AdminEnquiriesPage() {
                           variant="link"
                           size="sm"
                           onClick={() => setSelectedEnquiry(item)}
-                          className="h-auto p-0 mt-1 text-[11px] uppercase tracking-[0.14em] text-royal hover:text-gold"
+                          className="h-auto p-0 mt-1 text-[11px] text-foreground hover:text-gold"
                         >
                           Read Full Message
                         </Button>
@@ -257,7 +257,7 @@ export default function AdminEnquiriesPage() {
                       <div className="flex flex-col gap-1.5">
                         <Badge
                           variant="outline"
-                          className="w-fit uppercase text-[10px] border-gold/60"
+                          className="w-fit uppercase text-[10px] border-border"
                         >
                           {item.status}
                         </Badge>
@@ -267,10 +267,10 @@ export default function AdminEnquiriesPage() {
                             if (val) updateStatus(item.id, val);
                           }}
                         >
-                          <SelectTrigger className="h-8 w-[128px] rounded-none border-gold/40 bg-white text-xs">
+                          <SelectTrigger className="h-8 w-[128px]  border-border bg-white text-xs">
                             <SelectValue />
                           </SelectTrigger>
-                          <SelectContent className="bg-cream border-gold/40 rounded-none">
+                          <SelectContent className="bg-background border-border ">
                             {STATUS_OPTIONS.map((opt) => (
                               <SelectItem key={opt.value} value={opt.value}>
                                 {opt.label}
@@ -289,7 +289,7 @@ export default function AdminEnquiriesPage() {
                           onClick={() => setSelectedEnquiry(item)}
                           aria-label="View enquiry details"
                           title="View enquiry details"
-                          className="h-8 w-8 text-royal hover:bg-ivory/60"
+                          className="h-8 w-8 text-foreground hover:bg-muted"
                         >
                           <Eye className="h-4 w-4" />
                         </Button>
@@ -313,8 +313,8 @@ export default function AdminEnquiriesPage() {
           </Table>
 
           {totalPages > 1 ? (
-            <div className="flex items-center justify-between gap-3 border-t border-gold/25 px-4 py-3 bg-cream/40">
-              <p className="text-xs text-charcoal/75 tabular-nums">
+            <div className="flex items-center justify-between gap-3 border-t border-border px-4 py-3 bg-background/40">
+              <p className="text-xs text-muted-foreground tabular-nums">
                 Page {page} of {totalPages}
               </p>
               <div className="flex items-center gap-2">
@@ -327,7 +327,7 @@ export default function AdminEnquiriesPage() {
                     setLoading(true);
                     setPage((p) => Math.max(1, p - 1));
                   }}
-                  className="rounded-none border-gold/45 text-xs h-8"
+                  className=" border-border text-xs h-8"
                 >
                   <ChevronLeft className="h-3.5 w-3.5 mr-1" />
                   Previous
@@ -341,7 +341,7 @@ export default function AdminEnquiriesPage() {
                     setLoading(true);
                     setPage((p) => Math.min(totalPages, p + 1));
                   }}
-                  className="rounded-none border-gold/45 text-xs h-8"
+                  className=" border-border text-xs h-8"
                 >
                   Next
                   <ChevronRight className="h-3.5 w-3.5 ml-1" />
@@ -359,66 +359,66 @@ export default function AdminEnquiriesPage() {
           if (!open) setSelectedEnquiry(null);
         }}
       >
-        <DialogContent className="bg-cream border border-gold/50 rounded-none sm:max-w-2xl max-h-[85vh] overflow-y-auto">
+        <DialogContent className="sm:max-w-2xl max-h-[85vh] overflow-y-auto">
           {selectedEnquiry ? (
             <>
               <DialogHeader>
-                <DialogTitle className="font-display text-2xl text-royal">
+                <DialogTitle className="font-semibold text-2xl text-foreground">
                   {selectedEnquiry.fullName}
                 </DialogTitle>
-                <DialogDescription className="text-xs text-charcoal/75">
+                <DialogDescription className="text-xs text-muted-foreground">
                   {selectedEnquiry.eventType} · {selectedEnquiry.serviceRequired}
                 </DialogDescription>
               </DialogHeader>
 
               <div className="mt-2 space-y-4 text-xs">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 border-y border-gold/25 py-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 border-y border-border py-3">
                   <div>
-                    <p className="text-[10px] uppercase tracking-[0.16em] text-gold-text">
+                    <p className="text-[10px] text-muted-foreground">
                       Mobile
                     </p>
-                    <p className="mt-0.5 font-medium text-charcoal">
+                    <p className="mt-0.5 font-medium text-muted-foreground">
                       {selectedEnquiry.mobile}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[10px] uppercase tracking-[0.16em] text-gold-text">
+                    <p className="text-[10px] text-muted-foreground">
                       Email
                     </p>
-                    <p className="mt-0.5 font-medium text-charcoal break-all">
+                    <p className="mt-0.5 font-medium text-muted-foreground break-all">
                       {selectedEnquiry.email}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[10px] uppercase tracking-[0.16em] text-gold-text">
+                    <p className="text-[10px] text-muted-foreground">
                       Event Date
                     </p>
-                    <p className="mt-0.5 font-medium text-charcoal">
+                    <p className="mt-0.5 font-medium text-muted-foreground">
                       {selectedEnquiry.eventDate || "Flexible"}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[10px] uppercase tracking-[0.16em] text-gold-text">
+                    <p className="text-[10px] text-muted-foreground">
                       Event Location
                     </p>
-                    <p className="mt-0.5 font-medium text-charcoal">
+                    <p className="mt-0.5 font-medium text-muted-foreground">
                       {selectedEnquiry.eventLocation}
                     </p>
                   </div>
                 </div>
 
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.16em] text-gold-text mb-1.5">
+                  <p className="text-[10px] text-muted-foreground mb-1.5">
                     Message
                   </p>
-                  <div className="p-3.5 bg-white border border-gold/30 text-sm text-charcoal leading-relaxed whitespace-pre-wrap break-words max-h-60 overflow-y-auto">
+                  <div className="p-3.5 bg-white border border-border text-sm text-muted-foreground leading-relaxed whitespace-pre-wrap break-words max-h-60 overflow-y-auto">
                     {selectedEnquiry.message?.trim() || "No message provided."}
                   </div>
                 </div>
 
                 <div className="flex items-center justify-between gap-3 pt-2">
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] uppercase tracking-[0.16em] text-gold-text">
+                    <span className="text-[10px] text-muted-foreground">
                       Status:
                     </span>
                     <Select
@@ -427,10 +427,10 @@ export default function AdminEnquiriesPage() {
                         if (val) updateStatus(selectedEnquiry.id, val);
                       }}
                     >
-                      <SelectTrigger className="h-8 w-[135px] rounded-none border-gold/40 bg-white text-xs">
+                      <SelectTrigger className="h-8 w-[135px]  border-border bg-white text-xs">
                         <SelectValue />
                       </SelectTrigger>
-                      <SelectContent className="bg-cream border-gold/40 rounded-none">
+                      <SelectContent className="bg-background border-border ">
                         {STATUS_OPTIONS.map((opt) => (
                           <SelectItem key={opt.value} value={opt.value}>
                             {opt.label}
@@ -445,7 +445,7 @@ export default function AdminEnquiriesPage() {
                     variant="destructive"
                     size="sm"
                     onClick={() => setDeleteTarget(selectedEnquiry)}
-                    className="rounded-none text-xs"
+                    className=" text-xs"
                   >
                     <Trash2 className="h-3.5 w-3.5 mr-1.5" />
                     Delete
