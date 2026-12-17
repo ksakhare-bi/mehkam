@@ -51,14 +51,14 @@ const SHOWCASE_CARDS = [
   {
     title: "Festivals & Celebrations",
     subtitle: "Festive occasions and gatherings.",
-    imageUrl: mediaUrl("/images/festivals-celebrations.png"),
-    hoverImageUrl: mediaUrl("/images/festivals-celebration.jpg"),
+    imageUrl: mediaUrl("/images/festivals-celebrations-opt.jpg"),
+    hoverImageUrl: mediaUrl("/images/festivals-celebration-opt.jpg"),
   },
   {
     title: "Private Parties",
     subtitle: "Birthdays, anniversaries and private dinners.",
-    imageUrl: mediaUrl("/images/private-parties.png"),
-    hoverImageUrl: mediaUrl("/images/service-private.jpg"),
+    imageUrl: mediaUrl("/images/private-parties.jpg"),
+    hoverImageUrl: mediaUrl("/images/service-private-opt.jpg"),
   },
 ];
 
