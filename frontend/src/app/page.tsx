@@ -243,7 +243,14 @@ export default async function HomePage() {
             className="object-cover object-right"
             sizes="(max-width: 1024px) 100vw, 50vw"
           />
-          <MistStream origin={[0.744, 0.36]} angle={-2.77} spread={0.28} power={0.9} />
+          <MistStream
+            origin={[0.785, 0.365]}
+            imageSize={[949, 516]}
+            objectPosition={[1, 0.5]}
+            angle={-2.72}
+            spread={0.22}
+            power={0.9}
+          />
           <div
             className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none"
             aria-hidden="true"

@@ -97,8 +97,8 @@ class MistEngine {
         e.power *
         scale;
       this.particles.push({
-        x: e.x + (Math.random() - 0.5) * 3,
-        y: e.y + (Math.random() - 0.5) * 3,
+        x: e.x + (Math.random() - 0.5) * 1.5,
+        y: e.y + (Math.random() - 0.5) * 1.5,
         vx: Math.cos(a) * speed,
         vy: Math.sin(a) * speed,
         age: 0,
@@ -113,7 +113,7 @@ class MistEngine {
   }
 
   private frame = (now: number) => {
-    const dt = Math.min(0.05, (now - this.last) / 1000);
+    const dt = Math.max(0, Math.min(0.05, (now - this.last) / 1000));
     this.last = now;
 
     for (const e of this.emitters) {
@@ -173,13 +173,15 @@ class MistEngine {
   };
 }
 
-/** A gentle, continuous mist spray from a fixed nozzle (fractions of the container). */
+/** A gentle, continuous mist spray locked to a nozzle in an object-cover image. */
 export function MistStream({
   origin,
   angle,
-  spread = 0.3,
+  spread = 0.24,
   power = 1,
   delay = 0,
+  imageSize,
+  objectPosition = [0.5, 0.5],
   className = "",
 }: {
   origin: [number, number];
@@ -187,6 +189,8 @@ export function MistStream({
   spread?: number;
   power?: number;
   delay?: number;
+  imageSize?: [number, number];
+  objectPosition?: [number, number];
   className?: string;
 }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -219,9 +223,21 @@ export function MistStream({
       const e = engineRef.current;
       if (!e || document.hidden) return;
       const { w, h } = e.size;
+      let sx = origin[0] * w;
+      let sy = origin[1] * h;
+      if (imageSize && w > 0 && h > 0) {
+        const [imgW, imgH] = imageSize;
+        const scale = Math.max(w / imgW, h / imgH);
+        const rw = imgW * scale;
+        const rh = imgH * scale;
+        const ox = (w - rw) * objectPosition[0];
+        const oy = (h - rh) * objectPosition[1];
+        sx = ox + origin[0] * rw;
+        sy = oy + origin[1] * rh;
+      }
       e.spray({
-        x: origin[0] * w,
-        y: origin[1] * h,
+        x: sx,
+        y: sy,
         angle,
         spread,
         duration: 1400,
@@ -238,7 +254,7 @@ export function MistStream({
       window.clearTimeout(first);
       window.clearInterval(timer);
     };
-  }, [visible, origin, angle, spread, power, delay]);
+  }, [visible, origin, angle, spread, power, delay, imageSize, objectPosition]);
 
   return (
     <canvas
