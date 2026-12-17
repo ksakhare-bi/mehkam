@@ -3,7 +3,6 @@ import { Suspense } from "react";
 import { Inter } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import { NavigationLoader } from "@/components/admin/NavigationLoader";
-import { ClickBurstOverlay } from "@/components/admin/ClickBurstOverlay";
 import "./globals.css";
 
 const inter = Inter({
@@ -42,7 +41,6 @@ export default function AdminRootLayout({
           <NavigationLoader />
         </Suspense>
         {children}
-        <ClickBurstOverlay />
         <Toaster position="top-right" richColors />
       </body>
     </html>

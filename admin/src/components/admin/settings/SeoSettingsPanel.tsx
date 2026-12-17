@@ -163,14 +163,15 @@ export function SeoSettingsPanel() {
 
   return (
     <>
-      <Card className="max-w-2xl">
-        <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3 border-b">
-          <div className="flex items-center gap-3">
-            <Label>Page</Label>
-            <Select value={activeKey} onValueChange={handleSelectPage}>
-              <SelectTrigger className="min-w-[280px] w-auto">
-                <SelectValue />
-              </SelectTrigger>
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+        <Card className="lg:col-span-7 xl:col-span-8">
+          <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3 border-b">
+            <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+              <Label>Page</Label>
+              <Select value={activeKey} onValueChange={handleSelectPage}>
+                <SelectTrigger className="w-full sm:w-auto sm:min-w-[280px]">
+                  <SelectValue />
+                </SelectTrigger>
               <SelectContent>
                 {pages.map((p) => (
                   <SelectItem key={p.pageKey} value={p.pageKey}>
@@ -277,24 +278,6 @@ export function SeoSettingsPanel() {
               />
             </div>
 
-            {activePage && (
-              <div className="rounded-lg border bg-muted/40 p-3.5">
-                <p className="text-xs font-medium text-muted-foreground mb-1.5">
-                  Search Preview
-                </p>
-                <p className="truncate font-mono text-[11px] text-muted-foreground">
-                  https://mehkamluxe.com
-                  {activePage.path === "/" ? "" : activePage.path}
-                </p>
-                <p className="mt-0.5 line-clamp-1 text-sm font-medium text-[#1a0dab]">
-                  {title || "Page Title"}
-                </p>
-                <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">
-                  {description || "Page description preview..."}
-                </p>
-              </div>
-            )}
-
             <div className="pt-1">
               <Button
                 type="submit"
@@ -312,6 +295,29 @@ export function SeoSettingsPanel() {
           </form>
         </CardContent>
       </Card>
+
+      {activePage && (
+        <Card className="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-6">
+          <CardHeader className="border-b pb-3">
+            <p className="text-sm font-medium">Search Preview</p>
+          </CardHeader>
+          <CardContent className="pt-4">
+            <div className="rounded-lg border bg-muted/40 p-4">
+              <p className="truncate font-mono text-[11px] text-muted-foreground">
+                https://mehkamluxe.com
+                {activePage.path === "/" ? "" : activePage.path}
+              </p>
+              <p className="mt-1 line-clamp-1 text-base font-medium text-[#1a0dab]">
+                {title || "Page Title"}
+              </p>
+              <p className="mt-1 line-clamp-3 text-xs leading-relaxed text-muted-foreground">
+                {description || "Page description preview..."}
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+    </div>
 
       <Dialog
         open={confirmResetOpen}

@@ -40,24 +40,14 @@ function formatResponse(doc: {
 }
 
 export async function GET() {
-  const conn = await connectDB();
-  if (!conn) {
-    return NextResponse.json({
-      ...formatResponse(null),
-      dbConnected: false,
-    });
-  }
-  const doc = await AnalyticsSettingsModel.findOne({ key: "primary" }).lean();
+  const configured = Boolean(
+    process.env.GA_PROPERTY_ID?.trim() &&
+      process.env.GA_CLIENT_EMAIL?.trim() &&
+      process.env.GA_PRIVATE_KEY?.trim()
+  );
   return NextResponse.json({
-    ...formatResponse(
-      doc as {
-        measurementId?: string;
-        propertyId?: string;
-        clientEmail?: string;
-        encryptedPrivateKey?: string;
-      } | null
-    ),
-    dbConnected: true,
+    configured,
+    source: "env",
   });
 }
 

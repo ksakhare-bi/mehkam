@@ -154,7 +154,7 @@ export function AnalyticsSettingsPanel() {
       .then((res) => {
         const isConfigured = Boolean(res.configured);
         setConfigured(isConfigured);
-        setShowConfigForm(!isConfigured);
+        setShowConfigForm(false);
         setMeasurementId(res.measurementId || "");
         setPropertyId(res.propertyId || "");
         setClientEmail(res.clientEmail || "");
@@ -296,17 +296,6 @@ export function AnalyticsSettingsPanel() {
                 </Button>
               </>
             )}
-
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => setShowConfigForm((s) => !s)}
-              className="gap-1.5"
-            >
-              <Settings2 className="size-3.5" />
-              {showConfigForm ? "Hide Credentials" : "Credentials"}
-            </Button>
           </div>
         </CardHeader>
 
@@ -315,7 +304,8 @@ export function AnalyticsSettingsPanel() {
             <div className="rounded-lg border bg-muted/50 p-4">
               <p className="text-sm font-medium">GA4 Data API not connected</p>
               <p className="mt-1 text-xs text-muted-foreground">
-                Add your GA4 Property ID and Service Account credentials below
+                Set <code>GA_PROPERTY_ID</code>, <code>GA_CLIENT_EMAIL</code>,
+                and <code>GA_PRIVATE_KEY</code> in <code>admin/.env.local</code>{" "}
                 to view live traffic, channels, devices, countries, events, and
                 top pages.
               </p>

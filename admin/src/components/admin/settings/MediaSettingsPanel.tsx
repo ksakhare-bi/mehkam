@@ -93,7 +93,7 @@ export function MediaSettingsPanel() {
   }
 
   return (
-    <Card className="max-w-3xl">
+    <Card className="max-w-6xl">
       <CardContent className="p-6">
         <form onSubmit={handleSubmit} className="space-y-5">
           <div className="grid gap-4 sm:grid-cols-2">

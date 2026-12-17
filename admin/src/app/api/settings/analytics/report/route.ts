@@ -131,25 +131,17 @@ export async function GET(request: Request) {
     dailyTrend: [],
   };
 
-  const conn = await connectDB();
-  if (!conn) return NextResponse.json(emptyPayload);
+  const propertyId = process.env.GA_PROPERTY_ID?.trim() || "";
+  const clientEmail = process.env.GA_CLIENT_EMAIL?.trim() || "";
+  const privateKey = process.env.GA_PRIVATE_KEY?.trim() || "";
 
-  const doc = (await AnalyticsSettingsModel.findOne({
-    key: "primary",
-  }).lean()) as {
-    propertyId?: string;
-    clientEmail?: string;
-    encryptedPrivateKey?: string;
-  } | null;
-
-  if (!doc?.propertyId || !doc.clientEmail || !doc.encryptedPrivateKey) {
+  if (!propertyId || !clientEmail || !privateKey) {
     return NextResponse.json(emptyPayload);
   }
 
   try {
-    const privateKey = decryptPem(doc.encryptedPrivateKey);
-    const accessToken = await fetchGoogleAccessToken(doc.clientEmail, privateKey);
-    const base = `https://analyticsdata.googleapis.com/v1beta/properties/${encodeURIComponent(doc.propertyId)}`;
+    const accessToken = await fetchGoogleAccessToken(clientEmail, privateKey);
+    const base = `https://analyticsdata.googleapis.com/v1beta/properties/${encodeURIComponent(propertyId)}`;
     const headers = {
       Authorization: `Bearer ${accessToken}`,
       "Content-Type": "application/json",

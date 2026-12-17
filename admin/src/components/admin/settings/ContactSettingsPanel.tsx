@@ -84,7 +84,7 @@ export function ContactSettingsPanel() {
   }
 
   return (
-    <Card className="max-w-2xl">
+    <Card className="max-w-6xl">
       <CardContent className="p-6">
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">
