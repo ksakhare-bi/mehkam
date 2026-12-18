@@ -1,0 +1,26 @@
+{
+  "skills": {
+    "interface-design": {
+      "commit": "2f9be3206855bcb2d1d0af262c8bae25cba6658d",
+      "computedHash": "1491bb966a2c289550e0d6eb25c19b0570ead479240f6b2ba5766d94599ea744",
+      "skillPath": ".claude/skills/interface-design/SKILL.md",
+      "source": "Dammyjay93/interface-design",
+      "sourceType": "github"
+    },
+    "scenario-admin-analytics": {
+      "commit": "ba5474f9524b504f77834029e88bc6eac863325d",
+      "computedHash": "07826de7c08db9d6967c6b6f4ddb2e9023927d3c63e758cf25b2bc1702846bc7",
+      "skillPath": "skills/scenario-admin-analytics/SKILL.md",
+      "source": "scenario-labs/skills",
+      "sourceType": "github"
+    },
+    "ui-craft-dense-dashboard": {
+      "commit": "7899ade2076bb3e2adbfc6be051f1f55c4ab6987",
+      "computedHash": "966301437243347e91c0e74dc9d70638542b304e4c5184883d0a2b1b69b23ad3",
+      "skillPath": "skills/ui-craft-dense-dashboard/SKILL.md",
+      "source": "educlopez/ui-craft",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

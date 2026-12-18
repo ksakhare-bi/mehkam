@@ -76,7 +76,7 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
             key={href}
             href={href}
             onClick={onNavigate}
-            className={`flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
+            className={`flex items-center gap-4 rounded-md px-3 py-3 text-sm font-medium whitespace-nowrap transition-colors ${
               active
                 ? "bg-white/10 text-white"
                 : "text-slate-300 hover:text-white hover:bg-white/5"
@@ -119,7 +119,7 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
                   key={tab}
                   href={href}
                   onClick={onNavigate}
-                  className={`flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-[13px] font-medium whitespace-nowrap transition-colors ${
+                  className={`flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] font-medium whitespace-nowrap transition-colors ${
                     active
                       ? "bg-white/10 text-white"
                       : "text-slate-400 hover:text-white hover:bg-white/5"
@@ -284,7 +284,7 @@ export function AdminShell({
       ) : null}
 
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto w-60 bg-slate-900 text-white border-r border-slate-800 flex-col justify-between shrink-0">
+      <aside className="hidden lg:flex lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto w-68 bg-slate-900 text-white border-r border-slate-800 flex-col justify-between shrink-0">
         <div>
           <div className="px-5 py-4 border-b border-slate-800">
             <Link href="/" className="flex items-center gap-2.5 leading-tight">
@@ -305,14 +305,14 @@ export function AdminShell({
             </Link>
           </div>
 
-          <nav className="p-3 flex flex-col gap-1" aria-label="Admin Sidebar">
+          <nav className="p-4 flex flex-col ml-2 gap-1" aria-label="Admin Sidebar">
             <Suspense fallback={null}>
               <SidebarNav />
             </Suspense>
           </nav>
         </div>
 
-        <div className="p-3 border-t border-slate-800 flex flex-col gap-1">
+        <div className="p-3 border-t ml-2 border-slate-800 flex flex-col gap-1">
           <a
             href={publicUrl}
             target="_blank"
@@ -335,14 +335,14 @@ export function AdminShell({
       </aside>
 
       <main className="flex-1 flex flex-col min-w-0 lg:h-screen lg:overflow-hidden">
-        <div className="sticky top-16 z-20 lg:static lg:shrink-0 bg-white border-b border-slate-200 px-5 sm:px-8 py-4">
+        <div className="sticky top-16 z-20 lg:static lg:shrink-0 bg-white border-b border-slate-200 px-4 sm:px-6 py-4">
           <div className="max-w-6xl mx-auto">
             <h1 className="text-xl sm:text-2xl font-semibold text-slate-900">
               {title}
             </h1>
           </div>
         </div>
-        <div className="flex-1 lg:overflow-y-auto px-5 sm:px-8 py-6">
+        <div className="flex-1 lg:overflow-y-auto px-4 sm:px-6 py-6">
           <div className="max-w-6xl mx-auto">{children}</div>
         </div>
       </main>

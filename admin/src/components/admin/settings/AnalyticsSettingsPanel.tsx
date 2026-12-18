@@ -406,6 +406,176 @@ export function AnalyticsSettingsPanel() {
                 </Card>
               </div>
 
+              {/* Daily Traffic Graph */}
+              {report.dailyTrend.length > 0 && (() => {
+                const maxViews = Math.max(
+                  1,
+                  ...report.dailyTrend.map((d) => d.views)
+                );
+                const chartW = 720;
+                const chartH = 160;
+                const padX = 12;
+                const padY = 14;
+                const innerW = chartW - padX * 2;
+                const innerH = chartH - padY * 2;
+                const len = report.dailyTrend.length;
+
+                const viewPoints = report.dailyTrend.map((d, i) => {
+                  const x =
+                    len === 1
+                      ? padX + innerW / 2
+                      : padX + (i / (len - 1)) * innerW;
+                  const y =
+                    padY + innerH - (d.views / maxViews) * innerH;
+                  return { x, y, ...d };
+                });
+
+                const userPoints = report.dailyTrend.map((d, i) => {
+                  const x =
+                    len === 1
+                      ? padX + innerW / 2
+                      : padX + (i / (len - 1)) * innerW;
+                  const y =
+                    padY + innerH - (d.activeUsers / maxViews) * innerH;
+                  return { x, y, ...d };
+                });
+
+                const viewLine = viewPoints
+                  .map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`)
+                  .join(" ");
+                const viewArea = `${viewLine} L ${
+                  viewPoints[viewPoints.length - 1].x
+                } ${padY + innerH} L ${viewPoints[0].x} ${padY + innerH} Z`;
+
+                const userLine = userPoints
+                  .map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`)
+                  .join(" ");
+
+                return (
+                  <Card>
+                    <CardHeader className="pb-3 border-b flex flex-row items-center justify-between gap-4">
+                      <div>
+                        <CardTitle className="text-sm">
+                          Daily Traffic (Last 14 Days)
+                        </CardTitle>
+                        <CardDescription className="text-xs">
+                          Page views and active users trend
+                        </CardDescription>
+                      </div>
+                      <div className="flex items-center gap-4 text-xs text-muted-foreground">
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="size-2 rounded-full bg-slate-900" />
+                          Page Views
+                        </span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="size-2 rounded-full bg-blue-600" />
+                          Active Users
+                        </span>
+                      </div>
+                    </CardHeader>
+                    <CardContent className="p-4 bg-slate-50/40">
+                      <div className="w-full overflow-hidden">
+                        <svg
+                          viewBox={`0 0 ${chartW} ${chartH}`}
+                          className="h-44 w-full overflow-visible"
+                          role="img"
+                          aria-label="Daily traffic trend chart"
+                        >
+                          <defs>
+                            <linearGradient
+                              id="viewsAreaGrad"
+                              x1="0"
+                              y1="0"
+                              x2="0"
+                              y2="1"
+                            >
+                              <stop
+                                offset="0%"
+                                stopColor="#0f172a"
+                                stopOpacity="0.16"
+                              />
+                              <stop
+                                offset="100%"
+                                stopColor="#0f172a"
+                                stopOpacity="0"
+                              />
+                            </linearGradient>
+                          </defs>
+                          {[0, 0.5, 1].map((t) => {
+                            const y = padY + innerH * (1 - t);
+                            const val = Math.round(maxViews * t);
+                            return (
+                              <g key={t}>
+                                <line
+                                  x1={padX}
+                                  y1={y}
+                                  x2={chartW - padX}
+                                  y2={y}
+                                  stroke="#e2e8f0"
+                                  strokeDasharray="3 3"
+                                />
+                                <text
+                                  x={padX}
+                                  y={y - 4}
+                                  fontSize="10"
+                                  fill="#64748b"
+                                >
+                                  {val.toLocaleString("en-IN")}
+                                </text>
+                              </g>
+                            );
+                          })}
+                          <path d={viewArea} fill="url(#viewsAreaGrad)" />
+                          <path
+                            d={viewLine}
+                            fill="none"
+                            stroke="#0f172a"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                          <path
+                            d={userLine}
+                            fill="none"
+                            stroke="#2563eb"
+                            strokeWidth="1.75"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                          {viewPoints.map((p) => (
+                            <circle
+                              key={`v-${p.date}`}
+                              cx={p.x}
+                              cy={p.y}
+                              r="3"
+                              fill="#0f172a"
+                            >
+                              <title>{`${p.date}: ${p.views} views, ${p.activeUsers} users`}</title>
+                            </circle>
+                          ))}
+                        </svg>
+                        <div className="mt-1 flex justify-between px-2 text-[11px] text-muted-foreground font-mono">
+                          <span>{report.dailyTrend[0]?.date}</span>
+                          <span>
+                            {
+                              report.dailyTrend[
+                                Math.floor(report.dailyTrend.length / 2)
+                              ]?.date
+                            }
+                          </span>
+                          <span>
+                            {
+                              report.dailyTrend[report.dailyTrend.length - 1]
+                                ?.date
+                            }
+                          </span>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                );
+              })()}
+
               {/* Top Pages & Traffic Sources */}
               <div className="grid gap-5 lg:grid-cols-2">
                 <Card>
@@ -645,9 +815,9 @@ export function AnalyticsSettingsPanel() {
                         ))}
                       </TableBody>
                     </Table>
-                  </CardContent>
-                </Card>
-              )}
+                    </CardContent>
+                  </Card>
+                )}
             </div>
           ) : null}
         </CardContent>
